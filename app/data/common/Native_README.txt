@@ -5,7 +5,7 @@ Exit a game: hold the console Home button (or PS button on a DualSense) for abou
 Each game writes <name>.err and launch.log next to itself; send those if something fails.
 Needs firmware v251 or newer.
 
-Super Mario 64: console pad = see sm64config.txt / joymap.txt in its folder (Puppycam 2 build).
+Super Mario 64, Star Fox 64: built-in pad layout (see README.txt in the folder), settings in the .ini file.
 Super Smash Bros., Diddy Kong Racing, Banjo-Kazooie, Mario Kart 64, Ocarina of Time, Doom 64: see README.txt in each folder.
 
 Button remapping: a buttons.txt in a game's folder (made by the converter's Controls tab) replaces that game's pad layout; delete it for the built-in one.

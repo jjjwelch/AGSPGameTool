@@ -101,8 +101,7 @@ def run(C):
     out = tk.StringVar(value=S.get('out') or os.path.join(os.path.expanduser('~'), 'Desktop', 'ConsoleSD'))
     labels = {'sm64': 'Super Mario 64 (US) ROM', 'ssb': 'Super Smash Bros. (US) ROM', 'dkr': 'Diddy Kong Racing (US, v1.0 or v1.1) ROM',
               'bk': 'Banjo-Kazooie (US, Rev 1) ROM', 'mk64': 'Mario Kart 64 (US, v1.0) ROM', 'oot': 'Legend of Zelda Ocarina of Time (US, Rev 2 / 1.2) ROM', 'doom64': 'Doom 64 (US, v1.0 or v1.1) ROM', 'mm': "Legend of Zelda Majora's Mask (US, 1.0) ROM", 'sf64': 'Star Fox 64 (US, v1.1) ROM'}
-    CAMERAS = {'sm64': ("Super Mario 64 camera", "Free camera (Puppycam 2)", "Stock camera (original)", "free"),
-               'bk': ("Banjo-Kazooie camera", "Free camera (Select + D-pad)", "Original camera", 'stock')}
+    CAMERAS = {'bk': ("Banjo-Kazooie camera", "Free camera (Select + D-pad)", "Original camera", 'stock')}
     camvars = {k: tk.StringVar(value=S.get('cams', {}).get(k, CAMERAS[k][3])) for k in CAMERAS}
     ttk.Label(games_tab, text="Pick your own ROM for each game you want (leave a row empty to skip it).", style='Head.TLabel').grid(row=0, column=0, columnspan=3, sticky='w', **pad)
     r = 1
@@ -378,7 +377,7 @@ def run(C):
         for k, p in jobs:
             if not os.path.isfile(p): messagebox.showerror("Missing file", p); nb.select(games_tab); return
         if not out.get().strip(): messagebox.showerror("Output", "Choose an output folder on the Games tab."); nb.select(games_tab); return
-        opts = {'camera': camvars['sm64'].get(), 'bk_camera': camvars['bk'].get()}
+        opts = {'bk_camera': camvars['bk'].get()}
         if use_custom.get():
             opts['pads'] = {k: pads_saved.get(k, {}) for k, _ in jobs}
         persist()

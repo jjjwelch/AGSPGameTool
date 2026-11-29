@@ -38,7 +38,7 @@ GAMES = {
     'sf64': ('Star Fox 64', 12*1024*1024),
 }
 # the games the Controls tab can remap (Star Fox 64 has its own fixed layout so far)
-CONTROLS_GAMES = [k for k in GAMES if k != 'sf64']
+CONTROLS_GAMES = [k for k in GAMES if k not in ('sf64', 'sm64')]
 
 def identify(path):
     n = os.path.getsize(path)
@@ -75,15 +75,12 @@ def convert_one(kind, rom, out_root, log, cancel=None, opts=None):
     t0 = time.time()
     if kind == 'sm64':
         d = os.path.join(DATA, 'sm64')
-        old = os.path.join(dest, 'sm64.arm')
-        if os.path.exists(old): os.remove(old)
+        for stale in ('sm64.arm', 'joymap.txt'):                    # the earlier build's files
+            if os.path.exists(os.path.join(dest, stale)): os.remove(os.path.join(dest, stale))
         sm64_conv.build(rom, d, os.path.join(dest, 'Super Mario 64.arm'), log)
-        for f in ('sm64config.txt', 'joymap.txt'):
-            if not os.path.exists(os.path.join(dest, f)):     # keep the user's own edits
+        for f in ('sm64.ini', 'README.txt'):
+            if f == 'README.txt' or not os.path.exists(os.path.join(dest, f)):     # keep the user's own edits to the ini
                 shutil.copy2(os.path.join(d, f), os.path.join(dest, f))
-        if opts.get('camera') in ('free', 'stock'):
-            set_config_key(os.path.join(dest, 'sm64config.txt'), 'camera_free', 1 if opts['camera'] == 'free' else 0)
-            log("  camera: %s" % ('free (Puppycam 2)' if opts['camera'] == 'free' else 'stock (Lakitu)'))
     elif kind == 'dkr':
         dkr_conv.build(rom, os.path.join(DATA, 'dkr'), dest, log)
     elif kind == 'mk64':
@@ -159,7 +156,7 @@ def cli(argv):
     ap.add_argument('--rom', action='append', default=[], help="a ROM file (SM64 US or Doom 64 8 MB, DKR or Mario Kart 64 US 12 MB, SSB64 or Banjo-Kazooie US 16 MB; game is detected automatically); repeat for each game")
     ap.add_argument('--sm64'); ap.add_argument('--ssb'); ap.add_argument('--dkr'); ap.add_argument('--bk'); ap.add_argument('--mk64'); ap.add_argument('--oot'); ap.add_argument('--doom64'); ap.add_argument('--mm'); ap.add_argument('--sf64')
     ap.add_argument('--custom-buttons', '--custom-joymap', dest='custom_buttons', action='store_true', help="write the button mappings saved by the Controls tab (buttons.txt) into the converted games")
-    ap.add_argument('--camera', choices=['free', 'stock'], help="Super Mario 64 camera: free (Puppycam 2, default) or stock (original Lakitu camera)")
+    ap.add_argument('--camera', choices=['free', 'stock'], help="ignored (the console build has the original camera only)")
     ap.add_argument('--bk-camera', dest='bk_camera', choices=['free', 'stock'], help="Banjo-Kazooie camera: free (Select + D-pad swings it, off by default) or stock (original)")
     ap.add_argument('--out', required=True, help="output folder, e.g. the SD card root (creates Games/Native/...)")
     a = ap.parse_args(argv)
