@@ -147,12 +147,13 @@ def _defaults():
         'console': dict(_cat({'a': 'j1', 'b': 'j3', 'z': 'j17', 'r': 'j0', 'start': 'j6',
                               'cu': 'hu+j7', 'cd': 'hd+j7', 'cl': 'hl+j7', 'cr': 'hr+j7'}, _HAT), stick='hat'),
     }
+    # Super Mario 64 (this port's built-in layout; the right stick turns the Puppycam camera as well as being C buttons)
     D['sm64'] = {
-        'pad': dict({'a': 'a', 'b': 'x', 'start': 'start', 'r': 'lb rb', 'z': 'lt rt',
-                     'cl': 'rsl', 'cr': 'rsr', 'cu': 'rsu', 'cd': 'rsd'}, stick='left'),
-        'ps4': dict({'a': 'j3', 'b': 'j0', 'start': 'j7', 'r': 'j8 j9', 'z': 'lt rt',
-                     'cl': 'rsl', 'cr': 'rsr', 'cu': 'rsu', 'cd': 'rsd'}, stick='left'),
-        'console': dict({'a': 'j1', 'b': 'j3', 'z': 'j17', 'r': 'j0', 'start': 'j6'}, stick='hat'),
+        'pad': dict({'a': 'a', 'b': 'x', 'z': 'lt rt', 'l': 'lb', 'r': 'rb', 'start': 'start',
+                     'cu': 'y rsu du', 'cd': 'rsd dd', 'cl': 'rsl dl', 'cr': 'b rsr dr'}, stick='left'),
+        'ps4': dict({'a': 'j3', 'b': 'j0', 'z': 'lt rt', 'l': 'j8', 'r': 'j9', 'start': 'j7',
+                     'cu': 'j14 rsu j16', 'cd': 'rsd j19', 'cl': 'rsl j17', 'cr': 'j1 rsr j18'}, stick='left'),
+        'console': dict({'a': 'j1', 'b': 'j3', 'z': 'j7', 'cl': 'j17', 'cr': 'j0', 'start': 'j6'}, stick='hat'),
     }
     D['dkr'] = {
         'pad': dict(_cat({'a': 'a', 'b': 'x', 'z': 'b lt lb', 'r': 'rt rb', 'l': 'ls', 'start': 'start', 'sel': 'back',
@@ -218,6 +219,7 @@ def buttons_text(game, sections):
         lines.append("[%s]   # %s" % (sec, titles[sec]))
         lines.append("stick = %s" % s.get('stick', 'left'))
         if game == 'doom64' and sec != 'console': lines.append("stick2 = right")
+        if game == 'sm64': lines.append("stick2 = %s" % ('none' if sec == 'console' else 'right'))      # what turns the Puppycam camera
         for a in (DOOM_ORDER if game == 'doom64' else ACTIONS):
             if a not in acts: continue
             lines.append("%-5s = %s" % (a, " ".join(s.get(a, [])) or "none"))
