@@ -38,7 +38,7 @@ GAMES = {
     'sf64': ('Star Fox 64', 12*1024*1024),
 }
 # the games the Controls tab can remap (Star Fox 64 has its own fixed layout so far)
-CONTROLS_GAMES = [k for k in GAMES if k != 'sf64']
+CONTROLS_GAMES = list(GAMES)
 
 def identify(path):
     n = os.path.getsize(path)

@@ -28,6 +28,7 @@ def label(game, a):
 # which of them each game reads, and what a few of them do there (only what is certain)
 GAME_ACTIONS = {
     'sm64': (['a', 'b', 'z', 'l', 'r', 'start', 'cu', 'cd', 'cl', 'cr'], {'a': "jump", 'b': "punch / dive", 'z': "crouch / ground pound", 'start': "pause"}),
+    'sf64': (['a', 'b', 'z', 'l', 'r', 'start', 'cu', 'cd', 'cl', 'cr'], {'a': "shoot", 'b': "bomb", 'start': "pause"}),
     'ssb':  (STD, {'a': "attack", 'b': "special", 'z': "shield", 'r': "grab", 'start': "pause", 'cu': "jump", 'cd': "jump"}),
     'dkr':  (STD + ['sel'], {'a': "accelerate", 'b': "brake / reverse", 'start': "pause", 'sel': "menu"}),
     'bk':   (STD + ['sel'], {'a': "jump", 'b': "attack", 'z': "crouch", 'start': "pause", 'sel': "free camera, if on"}),
@@ -154,6 +155,14 @@ def _defaults():
         'ps4': dict({'a': 'j3', 'b': 'j0', 'z': 'lt rt', 'l': 'j8', 'r': 'j9', 'start': 'j7',
                      'cu': 'j14 rsu j16', 'cd': 'rsd j19', 'cl': 'rsl j17', 'cr': 'j1 rsr j18'}, stick='left'),
         'console': dict({'a': 'j1', 'b': 'j3', 'z': 'j7', 'cl': 'j17', 'cr': 'j0', 'start': 'j6'}, stick='hat'),
+    }
+    # Star Fox 64: the stick flies the Arwing; the right stick, the D-pad and two face buttons are the C buttons
+    D['sf64'] = {
+        'pad': dict({'a': 'a', 'b': 'x', 'z': 'lt rt', 'l': 'lb', 'r': 'rb', 'start': 'start',
+                     'cu': 'du rsu', 'cd': 'b rsd', 'cl': 'y rsl', 'cr': 'dr rsr'}, stick='left'),
+        'ps4': dict({'a': 'j3', 'b': 'j0', 'z': 'lt rt', 'l': 'j8', 'r': 'j9', 'start': 'j7',
+                     'cu': 'j16 rsu', 'cd': 'j1 rsd', 'cl': 'j14 rsl', 'cr': 'j18 rsr'}, stick='left'),
+        'console': dict({'a': 'j1', 'b': 'j3', 'z': 'j7', 'l': 'j17', 'r': 'j0', 'start': 'j6'}, stick='hat'),
     }
     D['dkr'] = {
         'pad': dict(_cat({'a': 'a', 'b': 'x', 'z': 'b lt lb', 'r': 'rt rb', 'l': 'ls', 'start': 'start', 'sel': 'back',
