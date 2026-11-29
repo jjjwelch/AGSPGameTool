@@ -1,0 +1,128 @@
+AGSP Game Tool
+==============
+Turns YOUR OWN game ROMs into the folders the console's "Native Launcher" runs.
+No ROM, texture, sound or model of the games is included in this program;
+all of that is read from the ROM files you supply, on your PC, offline.
+
+Games supported (US releases):
+  - Super Mario 64 (US, 8 MB, SHA-1 9bef1128717f958171a4afac3ed78ee2bb4e86ce)  - Puppycam 2 build
+      original source: https://github.com/sm64-port/sm64-port
+  - Super Smash Bros. (US v1.0, 16 MB, SHA-1 e2929e10fccc0aa84e5776227e798abc07cedabf)  - SSB-X port
+      original source: https://github.com/Team-Resurgent/SSB-X
+  - Diddy Kong Racing (US v1.0 SHA-1 0cb115d8716dbbc2922fda38e533b9fe63bb9670, or v1.1 SHA-1 6d96743d46f8c0cd0edb0ec5600b003c89b93755; 12 MB)
+      original source: https://github.com/Team-Resurgent/Diddy-Kong-Racing-X
+  - Banjo-Kazooie (US Rev 1, 16 MB, SHA-1 ded6ee166e740ad1bc810fd678a84b48e245ab80)  - Banjo-Kazooie-X / Lighthouse port
+      original source: https://github.com/Team-Resurgent/Banjo-Kazooie-X
+      (its data is extracted from your ROM by torch.exe, included here; takes a minute or two)
+  - Mario Kart 64 (US v1.0, 12 MB, MD5 3a67d9986f54eb282924fca4cd5f6dff)  - Mario Kart 64 X port
+      original source: https://github.com/Team-Resurgent/Mario-Kart-64-X
+      (its data is rebuilt from your ROM with the small tools included here (torch.exe, a tiny C compiler, packers);
+       takes about 10-20 minutes and a few hundred MB of temporary disk space; long quiet stretches are normal)
+  - Legend of Zelda Ocarina of Time (US Rev 2 / 1.2, 32 MB, SHA-1 41b3bdc48d98c48529219919015a1af22f5057c2)  - Ocarina-Of-Time-X / Ship of Harkinian port
+      original source: https://github.com/Team-Resurgent/Ocarina-Of-Time-X
+      (its data is extracted from your ROM by soh-torch.exe, included here; takes a few minutes; renders at 360 lines by default)
+  - Doom 64 (US v1.0 SHA-1 799a588d73da3fcce8031026a8187da92b91c817, or v1.1 SHA-1 6fb0ce9c75bbe54b6e1ede337652b0221e5f2aad; 8 MB)  - Doom-64-DC-X port
+      original source: https://github.com/Team-Resurgent/Doom-64-DC-X
+      (its levels, textures and sprites are extracted from your ROM by wadtool.exe, included here; takes about a minute.
+       The port's own files (music as Ogg Opus, sound effects, bump maps) come with the program. Tested with v1.1.)
+  - Legend of Zelda Majora's Mask (US 1.0 N64, 32 MB, SHA-1 d6133ace5afaa0882cf214cf88daba39e266c078)  - Majoras-X / 2Ship2Harkinian port
+      original source: https://github.com/Team-Resurgent/Majoras-X
+      (its data is extracted from your ROM by ZAPD.exe, included here; takes about a minute. 2ship.o2r, the port's own
+       extras, comes with the program. New and not yet tuned on the console.)
+  - Star Fox 64 (US v1.1 / Rev 1, 12 MB, SHA-1 f7475fb11e7e6830f82883412638e8390791ab87)  - Star-Fox-64-X port
+      original source: https://github.com/Team-Resurgent/Star-Fox-64-X
+      (its data is extracted from your ROM by torch.exe, with a tiny C compiler and an audio encoder, all included here;
+       takes a few minutes. NEW and not yet tried on the console: please send back sf64.log. It has no Controls-tab
+       remapping yet; its layout is fixed, see the game's README.)
+  (GoldenEye 007 is not in this version.)
+ROMs may be .z64, .v64 or .n64 byte order; the program fixes the order itself.
+A wrong/modified ROM is refused with a message (the SHA-1 must match).
+
+How to use (Windows 10/11, 64-bit)
+  1. Unzip this folder anywhere (keep the path short, e.g. C:\AGSPGameTool).
+  2. Double-click  Convert.bat
+  3. Games tab: pick your Super Mario 64, Banjo-Kazooie, Diddy Kong Racing, Mario Kart 64, Star Fox 64, Legend of Zelda Ocarina of Time,
+     Legend of Zelda Majora's Mask, Doom 64 and/or Super Smash Bros. ROM and the output folder (the SD card root, e.g. E:\ ).
+     Convert tab: press Convert.  (Controls tab: optional button remapping, see below.)
+     Mario takes a couple of seconds, Smash a few minutes (about 1 GB of free disk during the run).
+  4. Put the SD card in the console. Games appear under  Games\Native\<game>\
+     In RetroArch: Load Content -> Games/Native/<game>/<name>.arm
+     Exit a game: hold Home ~1 second.   Needs firmware v251 or newer.
+
+Command line (same thing, no window):
+  Convert-CLI.bat --rom "C:\roms\sm64.z64" --rom "C:\roms\smash.z64" --camera free --out E:\
+
+Super Mario 64 options
+  Camera: "Free camera (Puppycam 2)" (default) or "Stock camera" (the original Lakitu camera, C-buttons).
+          It is the line  camera_free 1  (free) or  camera_free 0  (stock)  in sm64config.txt, so you can
+          also change it later by editing that file on the SD card.
+  Resolution: the game now renders at 480 lines by default. To change it, create a text file res.txt next to
+          the game .arm containing just a number (e.g. 360 for faster, 480 for sharper).
+
+Banjo-Kazooie options
+  Camera: "Original camera" (default) or "Free camera (Select + D-pad)", which swings the camera around Banjo.
+          It is the line  freelook=0 / 1  in bk.ini on the SD card, so you can change it later. bk.ini also has
+          freelook_invert_x / freelook_invert_y, followcam, renderheight (360) and aspect (16:9).
+
+What gets written
+  Games\Native\Doom 64\  Doom 64.arm  doom64.ini  README.txt  data\ (about 186 files, ~70 MB)
+  Games\Native\Legend of Zelda Ocarina of Time\  Legend of Zelda Ocarina of Time.arm  oot.o2r  soh.o2r  oot.ini  README.txt
+  Games\Native\Legend of Zelda Majora's Mask\  Legend of Zelda Majora's Mask.arm  mm.o2r  2ship.o2r  mm.ini  joymap.txt  README.txt
+  Games\Native\Banjo-Kazooie\    Banjo-Kazooie.arm  bk.o2r  lighthouse.o2r  bk.ini  joymap.txt  README.txt
+  Games\Native\Super Mario 64\    Super Mario 64.arm  sm64config.txt  joymap.txt
+  Games\Native\Super Smash Bros\  Super Smash Bros.arm  ssbx.ini  joymap.txt  README.txt  data\ (91 files, ~49 MB)
+  Games\Native\Diddy Kong Racing\  Diddy Kong Racing.arm  dkr.ini  joymap.txt  README.txt  data\ (2 files, ~11 MB)
+  Games\Native\README.txt
+A buttons.txt appears next to a game only when you remapped it. Existing sm64config.txt / joymap.txt / dkr.ini are kept if you already edited them.
+
+How it works
+  Diddy Kong Racing: slices the game's data out of the ROM (a second) and picks the build for your ROM version.
+  Smash: runs the port's own exporter scripts (Python + numpy + pygfxd) on your ROM -> data\ folder.
+  Mario: the game program is shipped with every ROM-derived byte range blanked out (textures, demo
+         inputs, sound banks and samples, music sequences). Those ranges are rebuilt from your ROM and
+         the result is checked against a known SHA-1 before it is written.
+         The program itself (code, level geometry and scripts compiled from the sm64 decompilation) is
+         part of the shipped template, as in any decomp-based port.
+  A portable Python 3.12 runtime is bundled in the "python" folder; nothing is installed on your PC.
+
+Troubleshooting
+  - "not the US release": your dump is another region/revision or modified.
+  - Antivirus quarantining python\*.exe: add an exception for this folder.
+  - Send the text from the log window if a step fails.
+Both outputs were verified byte-for-byte against the packages previously tested on the console.
+
+
+The window
+  Games    your ROMs, the camera options and the output folder.
+  Controls full button remapping for every game.  Pick the game and the pad (the console's own pad, a PlayStation 4/5
+           pad, an Xbox pad, a Switch Pro pad; the console's own stock joystick has A, B, Menu (left bumper),
+           Trigger (right bumper), Start, Select and the stick, and Home leaves the game), click a game button in the list (for the N64 games A, B, Z, L, R, Start, the C buttons,
+           the D-pad, Select where the game uses it; Doom 64 is written for an Xbox pad, so its buttons are
+           A, B, X, Y, White, Black, Back, Start, the triggers, the stick clicks and the D-pad), then click the pad button that should press it, on the
+           controller picture or on the icon row under it.  Click a pad button again to take it off; several pad
+           buttons can press the same game button (L2 and R2 both Z, say) but one pad button presses one game button.
+           "The N64 stick comes from" chooses the left stick, the right stick, none, or (console pad) the D-pad.
+           Every game starts with its own layout shown, so you only change what you want.  Mappings are kept per
+           game and per kind of pad.  The Xbox and Switch pictures cover any pad the console knows as a standard
+           controller; the PlayStation picture is for PS4 / PS5 pads.
+           A few buttons on other pads (the PlayStation stick clicks) have no known number: the first time you click one
+           it asks for the number the console reports.
+           Reset this pad / Reset game go back to the built-in layouts.  "Save buttons.txt..." writes the file for one
+           game so you can drop it into that game's folder on the SD card at any time.
+           The Home / PS / Xbox button always leaves the game (hold ~1 s) and cannot be mapped.
+           Doom 64: left stick walks and strafes, right stick turns, right trigger fires, A uses, X / White = previous
+           weapon, Y / Black = next weapon, Back = automap, left trigger = run.  It is meant for a gamepad: the stock
+           console joystick has no second stick to turn with.
+           Smash: a custom mapping replaces its built-in extras (jump on the bottom button, the smash flick).
+  Convert  the Convert button and the log.  "Use my custom button mapping" writes buttons.txt for the games you
+           changed (command line: --custom-buttons).  Games you did not change get no buttons.txt.
+  Dark mode (top right) switches the window between light and dark; the choice is remembered.
+  Settings are kept in  .agsp_game_tool.json  in your user folder (settings from the tool's old name are picked up).
+  Window icon: to use your own, replace  app\data\icon.ico  (and icon.png).
+
+buttons.txt (for editing by hand)
+  Three sections: [console] (the console's own pad: j0..j63 and the hat hu hd hl hr), [ps4] (a PlayStation 4/5 pad:
+  j-numbers, plus lt rt and the stick words) and [pad] (Xbox, Switch Pro and other standard pads: a b x y back start
+  ls rs lb rb lt rt du dd dl dr and the stick words lsu lsd lsl lsr rsu rsd rsl rsr).  A line  name = source source
+  puts those buttons on the game button (N64 games: a b z l r start cu cd cl cr du dd dl dr sel; Doom 64: a b x y white black back start lt rt ls rs du dd dl dr); "j7+hu" means both held;
+  none = nothing.  stick = left | right | none  (console: hat | none).  Doom 64 also has stick2 (its turning stick) = right | left | none.  Delete the file for the built-in layout.

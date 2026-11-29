@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+python/
+app/data/doom64/static/
+*.z64
+*.n64
+*.v64
+*.wad

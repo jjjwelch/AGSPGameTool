@@ -1,0 +1,376 @@
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter Fox --out src/game/ssb64/romdisk/fox.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter Mario --out src/game/ssb64/romdisk/mario.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter Donkey --out src/game/ssb64/romdisk/donkey.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter Samus --out src/game/ssb64/romdisk/samus.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter Luigi --out src/game/ssb64/romdisk/luigi.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter Link --out src/game/ssb64/romdisk/link.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter Yoshi --out src/game/ssb64/romdisk/yoshi.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter Captain --out src/game/ssb64/romdisk/captain.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter Kirby --out src/game/ssb64/romdisk/kirby.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter Pikachu --out src/game/ssb64/romdisk/pikachu.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter Purin --out src/game/ssb64/romdisk/purin.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter Ness --out src/game/ssb64/romdisk/ness.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter GDonkey --out src/game/ssb64/romdisk/gdonkey.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter MMario --out src/game/ssb64/romdisk/mmario.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter NMario --out src/game/ssb64/romdisk/nmario.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter NFox --out src/game/ssb64/romdisk/nfox.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter NDonkey --out src/game/ssb64/romdisk/ndonkey.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter NSamus --out src/game/ssb64/romdisk/nsamus.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter NLuigi --out src/game/ssb64/romdisk/nluigi.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter NLink --out src/game/ssb64/romdisk/nlink.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter NYoshi --out src/game/ssb64/romdisk/nyoshi.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter NCaptain --out src/game/ssb64/romdisk/ncaptain.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter NKirby --out src/game/ssb64/romdisk/nkirby.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter NPikachu --out src/game/ssb64/romdisk/npikachu.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter NPurin --out src/game/ssb64/romdisk/npurin.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter NNess --out src/game/ssb64/romdisk/nness.pack
+tools/export/ssb_packexport.py --rom baserom.z64 --fighter Boss --out src/game/ssb64/romdisk/boss.pack
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Jungle --out src/game/ssb64/romdisk/jungle.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Castle --out src/game/ssb64/romdisk/castle.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Zebes --out src/game/ssb64/romdisk/zebes.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Hyrule --out src/game/ssb64/romdisk/hyrule.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Sector --out src/game/ssb64/romdisk/sector.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Yoster --out src/game/ssb64/romdisk/yoster.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Pupupu --out src/game/ssb64/romdisk/pupupu.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Yamabuki --out src/game/ssb64/romdisk/yamabuki.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Inishie --out src/game/ssb64/romdisk/inishie.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Last --out src/game/ssb64/romdisk/last.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Zako --out src/game/ssb64/romdisk/zako.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Metal --out src/game/ssb64/romdisk/metal.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage YosterSmall --out src/game/ssb64/romdisk/yostersmall.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Bonus1Mario --out src/game/ssb64/romdisk/bonus1mario.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Bonus1Fox --out src/game/ssb64/romdisk/bonus1fox.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Bonus1Donkey --out src/game/ssb64/romdisk/bonus1donkey.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Bonus1Samus --out src/game/ssb64/romdisk/bonus1samus.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Bonus1Luigi --out src/game/ssb64/romdisk/bonus1luigi.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Bonus1Link --out src/game/ssb64/romdisk/bonus1link.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Bonus1Yoshi --out src/game/ssb64/romdisk/bonus1yoshi.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Bonus1Captain --out src/game/ssb64/romdisk/bonus1captain.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Bonus1Kirby --out src/game/ssb64/romdisk/bonus1kirby.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Bonus1Pikachu --out src/game/ssb64/romdisk/bonus1pikachu.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Bonus1Purin --out src/game/ssb64/romdisk/bonus1purin.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Bonus1Ness --out src/game/ssb64/romdisk/bonus1ness.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Bonus2Mario --out src/game/ssb64/romdisk/bonus2mario.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Bonus2Fox --out src/game/ssb64/romdisk/bonus2fox.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Bonus2Donkey --out src/game/ssb64/romdisk/bonus2donkey.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Bonus2Samus --out src/game/ssb64/romdisk/bonus2samus.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Bonus2Luigi --out src/game/ssb64/romdisk/bonus2luigi.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Bonus2Link --out src/game/ssb64/romdisk/bonus2link.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Bonus2Yoshi --out src/game/ssb64/romdisk/bonus2yoshi.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Bonus2Captain --out src/game/ssb64/romdisk/bonus2captain.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Bonus2Kirby --out src/game/ssb64/romdisk/bonus2kirby.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Bonus2Pikachu --out src/game/ssb64/romdisk/bonus2pikachu.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Bonus2Purin --out src/game/ssb64/romdisk/bonus2purin.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Bonus2Ness --out src/game/ssb64/romdisk/bonus2ness.stg
+tools/export/ssb_stageexport.py --rom baserom.z64 --platforms --out src/game/ssb64/romdisk/bonus2plat.pak
+tools/export/ssb_stageexport.py --rom baserom.z64 --stage Bonus3 --out src/game/ssb64/romdisk/bonus3.stg
+tools/export/ssb_itemexport.py --rom baserom.z64 --out src/game/ssb64/romdisk/itcommon.itp
+tools/export/ssb_bgmpack.py --rom baserom.z64 --out src/game/ssb64/romdisk/bgm.pak
+tools/export/ssb_fgmexport.py --rom baserom.z64 --outdir src/game/ssb64/romdisk
+tools/export/ssb_sndsets.py --rom baserom.z64 --out src/game/ssb64/romdisk/sndsets.bin
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 167 --out src/game/ssb64/romdisk/mntitle.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 168 --out src/game/ssb64/romdisk/mntitlefire.spr
+tools/export/ssb_transexport.py --rom baserom.z64 --name TitleLabels --out src/game/ssb64/romdisk/mntitlelabels.tra
+tools/export/ssb_transexport.py --rom baserom.z64 --name TitlePressStart --out src/game/ssb64/romdisk/mntitlepress.tra
+tools/export/ssb_transexport.py --rom baserom.z64 --name TitleLogo --out src/game/ssb64/romdisk/mntitlelogo.tra
+tools/export/ssb_transexport.py --rom baserom.z64 --name TitleFire --out src/game/ssb64/romdisk/mntitlefiretree.tra
+tools/export/ssb_effectexport.py --rom baserom.z64 --what titleslash --out src/game/ssb64/romdisk/mntitleslash.mdl
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 164 --out src/game/ssb64/romdisk/ifdamage.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 36 --out src/game/ssb64/romdisk/ifdigits.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 38 --out src/game/ssb64/romdisk/iftags.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 82 --out src/game/ssb64/romdisk/ifstatus.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 165 --out src/game/ssb64/romdisk/iftimer.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 37 --out src/game/ssb64/romdisk/ifannounce.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 197 --out src/game/ssb64/romdisk/ifpause.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 87 --out src/game/ssb64/romdisk/ifcommonitem.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 29 --only ArrowL\,ArrowR\,AttackText\,AttackText2\,BeamSwordText\,BeamSwordText2\,BobOmbText\,BobOmbText2\,BoxBottom\,BoxLeft\,BoxRight\,BoxTop\,BumperText\,BumperText2\,CPColonText\,CloseUpText\,ClosingBracket\,ComboColonText\,DamageColonText\,Digit0\,Digit1\,Digit2\,Digit3\,Digit4\,Digit5\,Digit6\,Digit7\,Digit8\,Digit9\,EnemyColonText\,EvadeText\,EvadeText2\,ExitText\,FanText\,FanText2\,FireFlowerText\,FireFlowerText2\,GreenShellText\,GreenShellText2\,HammerText\,HammerText2\,HeartText\,HeartText2\,HomerunBatText\,HomerunBatText2\,ItemColonText\,JumpText\,JumpText2\,MaximTomatoText\,MaximTomatoText2\,MotionSensorBomb\,MotionSensorBomb2\,NoneText\,NoneText2\,NormalText\,OneSlashFourText\,OneSlashFourText2\,OneSlashOneText\,OneSlashOneText2\,OneSlashTwoText\,OneSlashTwoText2\,OpeningBracket\,PercentageSign\,PokeballText\,PokeballText2\,RayGunText\,RayGunText2\,RedShellText\,RedShellText2\,RedSphere\,ResetText\,SpeedColonText\,SpeedText\,StandText\,StandText2\,StarRodText\,StarRodText2\,StarText\,StarText2\,TwoSlashThreeText\,TwoSlashThreeText2\,ViewColonText\,WalkText\,WalkText2 --out src/game/ssb64/romdisk/sc1ptrain.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 26 --out src/game/ssb64/romdisk/grwptrainingblack.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 27 --out src/game/ssb64/romdisk/grwptrainingyellow.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 28 --out src/game/ssb64/romdisk/grwptrainingblue.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 0 --only SmashBrosCollage\,OptionTabLeft\,OptionTabMiddle\,OptionTabRight\,DecalPaper\,SmashLogo\,GameModeText\,Digit0\,Digit1\,Digit2\,Digit3\,Digit4\,Digit5\,Digit6\,Digit7\,Digit8\,Digit9\,Infinity\,ArrowR\,ArrowL\,Colon\,OnText\,OffText\,AutoText\,Slash\,Percentage --out src/game/ssb64/romdisk/mncommon.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 1 --out src/game/ssb64/romdisk/mnmain.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 2 --only OptionTab\,1PGameText\,ControllerIconDark\,1PText\,TrainingModeText\,Bonus1PracticeText\,Bonus2PracticeText --out src/game/ssb64/romdisk/mn1p.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 6 --only VSStartText\,RulePeriodText\,TimeText\,StockText\,TeamText\,TimePeriodText\,MinText\,StockPeriodText\,VSOptionsText\,ConsoleIconDark\,VSText --out src/game/ssb64/romdisk/mnvsmode.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 7 --only VSOptionsText\,Bubble\,HandicapText\,TeamAttackText\,StageSelectText\,ItemSwitchText\,DamageText\,ConsoleIconDark --out src/game/ssb64/romdisk/mnvsoptions.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 17 --luts RedCard=GateMan1P\,GateMan2P\,GateMan3P\,GateMan4P\,GateCom1P\,GateCom2P\,GateCom3P\,GateCom4P --out src/game/ssb64/romdisk/mnplayers.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 23 --only RedCard\,1PlayerGameText\,ClosingParenthesis\,OpeningParenthesis\,LevelColonText\,StockColonText\,OptionOutline\,SmashLogo\,OptionText\,BestTimeText\,TotalBestTimeText\,TargetsText\,PlatformsText\,Sec\,CSec --luts RedCard=GateCP\,17:GateMan1P\,17:GateMan2P\,17:GateMan3P\,17:GateMan4P --out src/game/ssb64/romdisk/mn1pselect.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 24 --out src/game/ssb64/romdisk/mn1pdiff.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 25 --out src/game/ssb64/romdisk/ftstockszako.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 20 --out src/game/ssb64/romdisk/ftemblems.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 21 --out src/game/ssb64/romdisk/mnselect.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 18 --out src/game/ssb64/romdisk/mngamemodes.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 19 --out src/game/ssb64/romdisk/mnportraits.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 30 --out src/game/ssb64/romdisk/mnmaps.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 33 --out src/game/ssb64/romdisk/mnfonts.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 34 --only TKOText\,PlaceText\,KOsText\,PtsText\,1PArrow\,2PArrow\,3PArrow\,4PArrow\,Wallpaper\,Winner --out src/game/ssb64/romdisk/mnresults.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 9 --out src/game/ssb64/romdisk/mnmessage.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 8 --only LabelVSOptions\,LabelItemSwitch\,AppearanceNone\,AppearanceVeryLow\,AppearanceLow\,AppearanceMiddle\,AppearanceHigh\,AppearanceVeryHigh\,ToggleOn\,ToggleOff\,ToggleSlash\,DecalButton\,ItemList\,Cursor --out src/game/ssb64/romdisk/mnitemswitch.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 4 --only StereoText\,MonoText\,SoundText\,ScreenAdjustText\,BackupClearText\,OptionText\,SettingsIconDark --out src/game/ssb64/romdisk/mnoption.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 15 --out src/game/ssb64/romdisk/mnscreenadjust.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 77 --only HeaderBackupClear\,OptionNewcomers\,Option1PHighScore\,OptionVSRecord\,OptionBonusStageTime\,OptionPrize\,OptionAllDataClear\,OptionCircle\,IsOkayText\,AreYouSureText\,OptionYes\,OptionNo --luts OptionYes=OptionYesHighlight\,OptionYesNot\,OptionConfirm\;OptionNo=OptionNoHighlight\,OptionNoNot --out src/game/ssb64/romdisk/mnbackupclear.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 78 --out src/game/ssb64/romdisk/mnbackupclearheader.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 5 --only CharactersText\,VSRecordText\,SoundTestText\,DataText\,DataIconDark --out src/game/ssb64/romdisk/mndata.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 31 --out src/game/ssb64/romdisk/mnvsrecord.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 32 --out src/game/ssb64/romdisk/mndatacommon.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 16 --out src/game/ssb64/romdisk/mncharacters.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 196 --out src/game/ssb64/romdisk/mnsoundtest.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 186 --out src/game/ssb64/romdisk/mncongramariobottom.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 187 --out src/game/ssb64/romdisk/mncongramariotop.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 190 --out src/game/ssb64/romdisk/mncongrafoxbottom.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 191 --out src/game/ssb64/romdisk/mncongrafoxtop.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 184 --out src/game/ssb64/romdisk/mncongradonkeybottom.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 185 --out src/game/ssb64/romdisk/mncongradonkeytop.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 176 --out src/game/ssb64/romdisk/mncongrasamusbottom.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 177 --out src/game/ssb64/romdisk/mncongrasamustop.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 188 --out src/game/ssb64/romdisk/mncongraluigibottom.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 189 --out src/game/ssb64/romdisk/mncongraluigitop.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 178 --out src/game/ssb64/romdisk/mncongralinkbottom.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 179 --out src/game/ssb64/romdisk/mncongralinktop.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 172 --out src/game/ssb64/romdisk/mncongrayoshibottom.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 173 --out src/game/ssb64/romdisk/mncongrayoshitop.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 182 --out src/game/ssb64/romdisk/mncongracaptainbottom.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 183 --out src/game/ssb64/romdisk/mncongracaptaintop.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 170 --out src/game/ssb64/romdisk/mncongrakirbybottom.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 171 --out src/game/ssb64/romdisk/mncongrakirbytop.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 174 --out src/game/ssb64/romdisk/mncongrapikachubottom.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 175 --out src/game/ssb64/romdisk/mncongrapikachutop.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 180 --out src/game/ssb64/romdisk/mncongrapurinbottom.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 181 --out src/game/ssb64/romdisk/mncongrapurintop.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 192 --out src/game/ssb64/romdisk/mncongranessbottom.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 193 --out src/game/ssb64/romdisk/mncongranesstop.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 169 --out src/game/ssb64/romdisk/mnnocontroller.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 198 --out src/game/ssb64/romdisk/scexplaingraphics.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 195 --out src/game/ssb64/romdisk/scstaffrollgraphics.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 12 --out src/game/ssb64/romdisk/characternames.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 11 --out src/game/ssb64/romdisk/sc1pintro.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 13 --out src/game/ssb64/romdisk/bonuspicture.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 14 --out src/game/ssb64/romdisk/bonuspictureplatform.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 10 --out src/game/ssb64/romdisk/sc1pchallenger.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 80 --out src/game/ssb64/romdisk/sc1pstageclear1.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 81 --out src/game/ssb64/romdisk/sc1pstageclear2.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 151 --out src/game/ssb64/romdisk/sc1pstageclear3.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 79 --out src/game/ssb64/romdisk/mn1pcontinue.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 90 --out src/game/ssb64/romdisk/mvopeningroomwallpaper.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 55 --out src/game/ssb64/romdisk/mvopeningrun.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 70 --out src/game/ssb64/romdisk/mvopeningcliff.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 71 --out src/game/ssb64/romdisk/mvopeningyamabuki.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 93 --out src/game/ssb64/romdisk/mvopeningyoster.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 73 --out src/game/ssb64/romdisk/mvopeningsector.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 74 --out src/game/ssb64/romdisk/mvopeningsectorwallpaper.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 194 --out src/game/ssb64/romdisk/n64logo.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 53 --out src/game/ssb64/romdisk/mvopeningportraitsset1.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 54 --out src/game/ssb64/romdisk/mvopeningportraitsset2.spr
+tools/export/ssb_roomwipeexport.py --rom baserom.z64 --out src/game/ssb64/romdisk/mvroomwipe.bin
+tools/export/ssb_itemmodelexport.py --rom baserom.z64 --all --outdir src/game/ssb64/romdisk
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter Mario --out src/game/ssb64/romdisk/ftmario.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter Fox --out src/game/ssb64/romdisk/ftfox.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter Donkey --out src/game/ssb64/romdisk/ftdonkey.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter Samus --out src/game/ssb64/romdisk/ftsamus.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter Luigi --out src/game/ssb64/romdisk/ftluigi.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter Link --out src/game/ssb64/romdisk/ftlink.spr
+tools/export/ssb_itemmodelexport.py --rom baserom.z64 --effect boxsmash --out src/game/ssb64/romdisk/itboxsmash.mdl
+tools/export/ssb_itemmodelexport.py --rom baserom.z64 --effect tarubombsmash --out src/game/ssb64/romdisk/ittarubombsmash.mdl
+tools/export/ssb_itemmodelexport.py --rom baserom.z64 --weapons --outdir src/game/ssb64/romdisk
+tools/export/ssb_itemmodelexport.py --rom baserom.z64 --stage-items --outdir src/game/ssb64/romdisk
+tools/export/ssb_itemmodelexport.py --rom baserom.z64 --alts --outdir src/game/ssb64/romdisk
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter Yoshi --out src/game/ssb64/romdisk/ftyoshi.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter Captain --out src/game/ssb64/romdisk/ftcaptain.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter Kirby --out src/game/ssb64/romdisk/ftkirby.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter Pikachu --out src/game/ssb64/romdisk/ftpikachu.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter Purin --out src/game/ssb64/romdisk/ftpurin.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter Ness --out src/game/ssb64/romdisk/ftness.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter GDonkey --out src/game/ssb64/romdisk/ftgdonkey.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter MMario --out src/game/ssb64/romdisk/ftmmario.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter NMario --out src/game/ssb64/romdisk/ftnmario.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter NFox --out src/game/ssb64/romdisk/ftnfox.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter NDonkey --out src/game/ssb64/romdisk/ftndonkey.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter NSamus --out src/game/ssb64/romdisk/ftnsamus.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter NLuigi --out src/game/ssb64/romdisk/ftnluigi.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter NLink --out src/game/ssb64/romdisk/ftnlink.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter NYoshi --out src/game/ssb64/romdisk/ftnyoshi.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter NCaptain --out src/game/ssb64/romdisk/ftncaptain.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter NKirby --out src/game/ssb64/romdisk/ftnkirby.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter NPikachu --out src/game/ssb64/romdisk/ftnpikachu.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter NPurin --out src/game/ssb64/romdisk/ftnpurin.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter NNess --out src/game/ssb64/romdisk/ftnness.spr
+tools/export/ssb_spriteexport.py --rom baserom.z64 --fighter Boss --out src/game/ssb64/romdisk/ftboss.spr
+tools/export/ssb_transexport.py --rom baserom.z64 --name Check --out src/game/ssb64/romdisk/check.tra
+tools/export/ssb_transexport.py --rom baserom.z64 --name Aeroplane --out src/game/ssb64/romdisk/aeroplane.tra
+tools/export/ssb_transexport.py --rom baserom.z64 --name Gakubuthi --out src/game/ssb64/romdisk/gakubuthi.tra
+tools/export/ssb_transexport.py --rom baserom.z64 --name Kannon --out src/game/ssb64/romdisk/kannon.tra
+tools/export/ssb_transexport.py --rom baserom.z64 --name Star --out src/game/ssb64/romdisk/star.tra
+tools/export/ssb_transexport.py --rom baserom.z64 --name Sudare1 --out src/game/ssb64/romdisk/sudare1.tra
+tools/export/ssb_transexport.py --rom baserom.z64 --name Sudare2 --out src/game/ssb64/romdisk/sudare2.tra
+tools/export/ssb_transexport.py --rom baserom.z64 --name Camera --out src/game/ssb64/romdisk/camera.tra
+tools/export/ssb_transexport.py --rom baserom.z64 --name Block --out src/game/ssb64/romdisk/block.tra
+tools/export/ssb_transexport.py --rom baserom.z64 --name RotScale --out src/game/ssb64/romdisk/rotscale.tra
+tools/export/ssb_transexport.py --rom baserom.z64 --name Curtain --out src/game/ssb64/romdisk/curtain.tra
+tools/export/ssb_emblemexport.py --rom baserom.z64 --name Mario --out src/game/ssb64/romdisk/mario.mdl
+tools/export/ssb_emblemexport.py --rom baserom.z64 --name Fox --out src/game/ssb64/romdisk/fox.mdl
+tools/export/ssb_emblemexport.py --rom baserom.z64 --name Donkey --out src/game/ssb64/romdisk/donkey.mdl
+tools/export/ssb_emblemexport.py --rom baserom.z64 --name Metroid --out src/game/ssb64/romdisk/metroid.mdl
+tools/export/ssb_emblemexport.py --rom baserom.z64 --name Zelda --out src/game/ssb64/romdisk/zelda.mdl
+tools/export/ssb_emblemexport.py --rom baserom.z64 --name Yoshi --out src/game/ssb64/romdisk/yoshi.mdl
+tools/export/ssb_emblemexport.py --rom baserom.z64 --name FZero --out src/game/ssb64/romdisk/fzero.mdl
+tools/export/ssb_emblemexport.py --rom baserom.z64 --name Kirby --out src/game/ssb64/romdisk/kirby.mdl
+tools/export/ssb_emblemexport.py --rom baserom.z64 --name PMonsters --out src/game/ssb64/romdisk/pmonsters.mdl
+tools/export/ssb_emblemexport.py --rom baserom.z64 --name Mother --out src/game/ssb64/romdisk/mother.mdl
+tools/export/ssb_camanimexport.py --rom baserom.z64 --bank OpeningRoom --out src/game/ssb64/romdisk/mvopeningroom.cam
+tools/export/ssb_camanimexport.py --rom baserom.z64 --bank OpeningCommon --out src/game/ssb64/romdisk/mvopeningcommon.cam
+tools/export/ssb_camanimexport.py --rom baserom.z64 --bank Ending --out src/game/ssb64/romdisk/mvending.cam
+tools/export/ssb_camanimexport.py --rom baserom.z64 --bank OpeningRun --out src/game/ssb64/romdisk/mvopeningrun.cam
+tools/export/ssb_camanimexport.py --rom baserom.z64 --bank OpeningCliff --out src/game/ssb64/romdisk/mvopeningcliff.cam
+tools/export/ssb_camanimexport.py --rom baserom.z64 --bank OpeningYamabuki --out src/game/ssb64/romdisk/mvopeningyamabuki.cam
+tools/export/ssb_camanimexport.py --rom baserom.z64 --bank OpeningJungle --out src/game/ssb64/romdisk/mvopeningjungle.cam
+tools/export/ssb_camanimexport.py --rom baserom.z64 --bank OpeningSector --out src/game/ssb64/romdisk/mvopeningsector.cam
+tools/export/ssb_camanimexport.py --rom baserom.z64 --bank OpeningYoster --out src/game/ssb64/romdisk/mvopeningyoster.cam
+tools/export/ssb_camanimexport.py --rom baserom.z64 --bank OpeningStandoff --out src/game/ssb64/romdisk/mvopeningstandoff.cam
+tools/export/ssb_camanimexport.py --rom baserom.z64 --bank OpeningClash --out src/game/ssb64/romdisk/mvopeningclash.cam
+tools/export/ssb_camanimexport.py --rom baserom.z64 --bank SC1PIntro --out src/game/ssb64/romdisk/sc1pintro.cam
+tools/export/ssb_camanimexport.py --rom baserom.z64 --bank Boss --out src/game/ssb64/romdisk/sc1pgameboss.cam
+tools/export/ssb_spotexport.py --rom baserom.z64 --out src/game/ssb64/romdisk/spotlite.mdl
+tools/export/ssb_arrowexport.py --rom baserom.z64 --out src/game/ssb64/romdisk/ifarrows.mdl
+tools/export/ssb_magnifyexport.py --rom baserom.z64 --out src/game/ssb64/romdisk/ifmagnify.mdl
+tools/export/ssb_shadowexport.py --rom baserom.z64 --out src/game/ssb64/romdisk/ftshadow.mdl
+tools/export/ssb_vmuart.py --rom baserom.z64 --out src/game/ssb64/romdisk/vmuart.bin --preview src/game/ssb64/vmuart-preview.png
+tools/export/ssb_spriteexport.py --rom baserom.z64 --file 195 --only TextBoxAUpper\,TextBoxALower\,TextBoxBUpper\,TextBoxBLower\,TextBoxCUpper\,TextBoxCLower\,TextBoxDUpper\,TextBoxDLower\,TextBoxEUpper\,TextBoxELower\,TextBoxFUpper\,TextBoxFLower\,TextBoxGUpper\,TextBoxGLower\,TextBoxHUpper\,TextBoxHLower\,TextBoxIUpper\,TextBoxILower\,TextBoxJUpper\,TextBoxJLower\,TextBoxKUpper\,TextBoxKLower\,TextBoxLUpper\,TextBoxLLower\,TextBoxMUpper\,TextBoxMLower\,TextBoxNUpper\,TextBoxNLower\,TextBoxOUpper\,TextBoxOLower\,TextBoxPUpper\,TextBoxPLower\,TextBoxQUpper\,TextBoxQLower\,TextBoxRUpper\,TextBoxRLower\,TextBoxSUpper\,TextBoxSLower\,TextBoxTUpper\,TextBoxTLower\,TextBoxUUpper\,TextBoxULower\,TextBoxVUpper\,TextBoxVLower\,TextBoxWUpper\,TextBoxWLower\,TextBoxXUpper\,TextBoxXLower\,TextBoxYUpper\,TextBoxYLower\,TextBoxZUpper\,TextBoxZLower\,TextBoxColon\,TextBoxComma\,TextBoxPeriod\,TextBoxDash\,TextBox1\,TextBox2\,TextBox3\,TextBox4\,TextBox5\,TextBox6\,TextBox7\,TextBox8\,TextBox9\,TextBox0\,TextBoxQuote\,TextBoxAmpers\,TextBoxSlash\,TextBoxApostrophe\,TextBoxQuestion\,TextBoxBracketOpen\,TextBoxBracketClose\,TextBoxEAccent --out src/game/ssb64/romdisk/dcfont.spr
+tools/export/ssb_explainexport.py --rom baserom.z64 --what tapspark --out src/game/ssb64/romdisk/scspark.mdl
+tools/export/ssb_staffrollexport.py --rom baserom.z64 --what glyphs0 --out src/game/ssb64/romdisk/scglyphs0.mdl
+tools/export/ssb_explainexport.py --rom baserom.z64 --what stick --out src/game/ssb64/romdisk/scstick.mdl
+tools/export/ssb_explainexport.py --rom baserom.z64 --what rgb --out src/game/ssb64/romdisk/scrgb.mdl
+tools/export/ssb_staffrollexport.py --rom baserom.z64 --what glyphs1 --out src/game/ssb64/romdisk/scglyphs1.mdl
+tools/export/ssb_staffrollexport.py --rom baserom.z64 --what plaque --out src/game/ssb64/romdisk/scplaque.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 68 --dobjdesc 0x37a0 --name CliffHil --noz --out src/game/ssb64/romdisk/mvopeningcliffhills.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 68 --dobjdesc 0x67a0 --animjoint 0x6850 --name CliffOca --out src/game/ssb64/romdisk/mvopeningcliffocarina.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 71 --dobjdesc 0x9548 --animjoint 0x98c0 --name YamLegs --out src/game/ssb64/romdisk/mvopeningyamabukilegs.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 71 --dobjdesc 0xb2b0 --animjoint 0xb390 --dllinks --name YamShad --out src/game/ssb64/romdisk/mvopeningyamabukilegsshadow.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 71 --dobjdesc 0xc9e0 --animjoint 0xcac0 --dllinks --name YamBall --out src/game/ssb64/romdisk/mvopeningyamabukimball.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 67 --dobjdesc 0x9808 --dllinks --entries 0-38 --name YosNest --out src/game/ssb64/romdisk/mvopeningyosternest.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 67 --dobjdesc 0x9808 --dllinks --entries 0\,4\,39-72 --name YosNstB --out src/game/ssb64/romdisk/mvopeningyosternestrest.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 67 --dobjdesc 0xb990 --animjoint 0xbf70 --dllinks --name YosGrnd --out src/game/ssb64/romdisk/mvopeningyosterground.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 73 --dobjdesc 0xd820 --animjoint 0xda10 --dllinks --name SecFox --out src/game/ssb64/romdisk/mvopeningsectorgreatfox.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 161 --dobjdesc 0x2c30 --dllinks --anim 0xe110@73 --anim 0xe910@73 --anim 0xf1c0@73 --name SecArw --out src/game/ssb64/romdisk/mvopeningsectorarwing.mdl
+tools/export/ssb_effectexport.py --rom baserom.z64 --what standoffground --out src/game/ssb64/romdisk/mvopeningstandoffground.mdl
+tools/export/ssb_effectexport.py --rom baserom.z64 --what standofflight --out src/game/ssb64/romdisk/mvopeningstandofflightning.mdl
+tools/export/ssb_effectexport.py --rom baserom.z64 --what clashwallll --out src/game/ssb64/romdisk/mvopeningclashwallll.mdl
+tools/export/ssb_effectexport.py --rom baserom.z64 --what clashwalllr --out src/game/ssb64/romdisk/mvopeningclashwalllr.mdl
+tools/export/ssb_effectexport.py --rom baserom.z64 --what clashwallul --out src/game/ssb64/romdisk/mvopeningclashwallul.mdl
+tools/export/ssb_effectexport.py --rom baserom.z64 --what clashwallur --out src/game/ssb64/romdisk/mvopeningclashwallur.mdl
+tools/export/ssb_effectexport.py --rom baserom.z64 --what newcomerspurin --out src/game/ssb64/romdisk/mvopeningncpurin.mdl
+tools/export/ssb_effectexport.py --rom baserom.z64 --what newcomerspurinhide --out src/game/ssb64/romdisk/mvopeningncpurinhide.mdl
+tools/export/ssb_effectexport.py --rom baserom.z64 --what runcrash --out src/game/ssb64/romdisk/mvopeningruncrash.mdl
+tools/export/ssb_effectexport.py --rom baserom.z64 --what newcomerscaptain --out src/game/ssb64/romdisk/mvopeningnccaptain.mdl
+tools/export/ssb_effectexport.py --rom baserom.z64 --what newcomerscaptainhide --out src/game/ssb64/romdisk/mvopeningnccaptainhide.mdl
+tools/export/ssb_effectexport.py --rom baserom.z64 --what newcomersluigi --out src/game/ssb64/romdisk/mvopeningncluigi.mdl
+tools/export/ssb_effectexport.py --rom baserom.z64 --what newcomersluigihide --out src/game/ssb64/romdisk/mvopeningncluigihide.mdl
+tools/export/ssb_effectexport.py --rom baserom.z64 --what newcomersness --out src/game/ssb64/romdisk/mvopeningncness.mdl
+tools/export/ssb_effectexport.py --rom baserom.z64 --what newcomersnesshide --out src/game/ssb64/romdisk/mvopeningncnesshide.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 52 --dobjdesc 0x8df8 --name RoomDesk --out src/game/ssb64/romdisk/mvopeningroomdesk.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 52 --dobjdesc 0xa6f8 --animjoint 0xa7b0 --name RoomBook --out src/game/ssb64/romdisk/mvopeningroombooks.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 52 --dobjdesc 0xaeb8 --animjoint 0xaf70 --name RoomPenc --out src/game/ssb64/romdisk/mvopeningroompencils.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 52 --dobjdesc 0xbdc0 --animjoint 0xbea0 --name RoomLamp --out src/game/ssb64/romdisk/mvopeningroomlamp.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 52 --dl 0x24708 --dllinks --name RoomSun --out src/game/ssb64/romdisk/mvopeningroomsunlight.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 52 --dl 0x24200 --dllinks --name RoomOut --out src/game/ssb64/romdisk/mvopeningroomoutside.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 52 --dl 0x098f8 --dllinks --name RoomHaze --out src/game/ssb64/romdisk/mvopeningroomhaze.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 52 --dl 0x0c690 --animdl 0x0c884 --name RoomTiss --out src/game/ssb64/romdisk/mvopeningroomtissues.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 52 --dl 0x1f790 --dlhead 1 --animdl 0x1f924 --name RoomShad --out src/game/ssb64/romdisk/mvopeningroombossshadow.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 52 --dobjdesc 0x22440 --dllinks --mobjsub 0x20480 --matanim 0x225cc --name RoomDGnd --out src/game/ssb64/romdisk/mvopeningroomdeskground.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 52 --dobjdesc 0x1c4a8 --dllinks --mobjsub 0x1bc60 --matanim 0x1c52c --name RoomLogo --out src/game/ssb64/romdisk/mvopeningroomlogo.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 52 --dobjdesc 0x07e98 --dllinks --entries 0-17 --name RoomBg0 --out src/game/ssb64/romdisk/mvopeningroombackground0.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 52 --dobjdesc 0x07e98 --dllinks --entries 0\,18-50 --mobjsub 0x042f8 --matanim 0x08788 --name RoomBg1 --out src/game/ssb64/romdisk/mvopeningroombackground1.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 52 --dobjdesc 0x1ca68 --dllinks --animjoint 0x1caf0 --name RoomSnap --out src/game/ssb64/romdisk/mvopeningroomsnap.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 52 --dobjdesc 0x1df28 --dllinks --animjoint 0x1e010 --mobjsub 0x1dca0 --matanim 0x1dfd8 --name RoomCUA --out src/game/ssb64/romdisk/mvopeningroomcloseupair.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 52 --dobjdesc 0x1f270 --dllinks --animjoint 0x1f330 --mobjsub 0x1f0f8 --matanim 0x1f2f4 --name RoomCUG --out src/game/ssb64/romdisk/mvopeningroomcloseupground.mdl
+tools/export/ssb_scenemodelexport.py --rom baserom.z64 --file 52 --dl 0x22e18 --dlhead 1 --mobjsub 0x22c90 --matanim 0x22f10 --name RoomSpot --out src/game/ssb64/romdisk/mvopeningroomspotlight.mdl
+tools/export/ssb_effectexport.py --rom baserom.z64 --out src/game/ssb64/romdisk/efhalo.mdl
+tools/export/ssb_effectexport.py --rom baserom.z64 --what mballrays --out src/game/ssb64/romdisk/efmballrays.mdl
+tools/export/ssb_effectexport.py --rom baserom.z64 --what itemgetswirl --out src/game/ssb64/romdisk/efswirl.mdl
+tools/export/ssb_effectexport.py --what quake --rom baserom.z64 --out src/game/ssb64/romdisk/efquake.mdl
+tools/export/ssb_effectexport.py --what orbs --rom baserom.z64 --out src/game/ssb64/romdisk/eforbs.mdl
+tools/export/ssb_effectexport.py --what spark --rom baserom.z64 --out src/game/ssb64/romdisk/efspark.mdl
+tools/export/ssb_effectexport.py --what mdust --rom baserom.z64 --out src/game/ssb64/romdisk/efmdust.mdl
+tools/export/ssb_effectexport.py --what deadexplode --rom baserom.z64 --out src/game/ssb64/romdisk/efdexp.mdl
+tools/export/ssb_effectexport.py --what shield --rom baserom.z64 --out src/game/ssb64/romdisk/efshield.mdl
+tools/export/ssb_effectexport.py --what yoshiegg --rom baserom.z64 --out src/game/ssb64/romdisk/efyegg.mdl
+tools/export/ssb_effectexport.py --what shock --rom baserom.z64 --out src/game/ssb64/romdisk/efshock.mdl
+tools/export/ssb_effectexport.py --what firespark --rom baserom.z64 --out src/game/ssb64/romdisk/effirespark.mdl
+tools/export/ssb_effectexport.py --what impactwave --rom baserom.z64 --out src/game/ssb64/romdisk/efimpactwave.mdl
+tools/export/ssb_effectexport.py --what fireball --rom baserom.z64 --out src/game/ssb64/romdisk/wpmariofireball.mdl
+tools/export/ssb_effectexport.py --what blaster --rom baserom.z64 --out src/game/ssb64/romdisk/wpfoxblaster.mdl
+tools/export/ssb_effectexport.py --what arwinglaser --rom baserom.z64 --out src/game/ssb64/romdisk/wparwinglaser.mdl
+tools/export/ssb_effectexport.py --what chargeshot --rom baserom.z64 --out src/game/ssb64/romdisk/wpsamuschargeshot.mdl
+tools/export/ssb_effectexport.py --what thunderjolt --rom baserom.z64 --out src/game/ssb64/romdisk/wppikachujolt.mdl
+tools/export/ssb_effectexport.py --what yoshistar --rom baserom.z64 --out src/game/ssb64/romdisk/wpyoshistar.mdl
+tools/export/ssb_effectexport.py --what yoshieggthrow --rom baserom.z64 --out src/game/ssb64/romdisk/wpyoshieggthrow.mdl
+tools/export/ssb_effectexport.py --what lgunammo --rom baserom.z64 --out src/game/ssb64/romdisk/wplgunammo.mdl
+tools/export/ssb_effectexport.py --what samusbomb --rom baserom.z64 --out src/game/ssb64/romdisk/wpsamusbomb.mdl
+tools/export/ssb_effectexport.py --what boomerang --rom baserom.z64 --out src/game/ssb64/romdisk/wplinkboomerang.mdl
+tools/export/ssb_effectexport.py --what cutter --rom baserom.z64 --out src/game/ssb64/romdisk/wpkirbycutter.mdl
+tools/export/ssb_effectexport.py --what bossbullet --rom baserom.z64 --out src/game/ssb64/romdisk/wpbossbullet.mdl
+tools/export/ssb_effectexport.py --what groundjolt --rom baserom.z64 --out src/game/ssb64/romdisk/wppikachugjolt.mdl
+tools/export/ssb_effectexport.py --what thunder --rom baserom.z64 --out src/game/ssb64/romdisk/wppikachuthunder.mdl
+tools/export/ssb_effectexport.py --what pkfire --rom baserom.z64 --out src/game/ssb64/romdisk/wpnesspkfire.mdl
+tools/export/ssb_effectexport.py --what pkthunder --rom baserom.z64 --out src/game/ssb64/romdisk/wpnesspkthunder.mdl
+tools/export/ssb_effectexport.py --what pkthundertrail --rom baserom.z64 --out src/game/ssb64/romdisk/wpnesspktrail.mdl
+tools/export/ssb_effectexport.py --what spinattack --rom baserom.z64 --out src/game/ssb64/romdisk/wplinkspin.mdl
+tools/export/ssb_effectexport.py --what spin --rom baserom.z64 --out src/game/ssb64/romdisk/efspin.mdl
+tools/export/ssb_effectexport.py --what vulcanjab --rom baserom.z64 --out src/game/ssb64/romdisk/efvulcan.mdl
+tools/export/ssb_effectexport.py --what psimagnet --rom baserom.z64 --out src/game/ssb64/romdisk/efpsimagnet.mdl
+tools/export/ssb_effectexport.py --what pkwave --rom baserom.z64 --out src/game/ssb64/romdisk/efpkwave.mdl
+tools/export/ssb_effectexport.py --what pktrail --rom baserom.z64 --out src/game/ssb64/romdisk/efpktrail.mdl
+tools/export/ssb_effectexport.py --what reflectbreak --rom baserom.z64 --out src/game/ssb64/romdisk/efreflectbreak.mdl
+tools/export/ssb_effectexport.py --what catchswirl --rom baserom.z64 --out src/game/ssb64/romdisk/efcatchswirl.mdl
+tools/export/ssb_effectexport.py --what grapplebeam --rom baserom.z64 --out src/game/ssb64/romdisk/efgrapplebeam.mdl
+tools/export/ssb_effectexport.py --what reflector --rom baserom.z64 --out src/game/ssb64/romdisk/efreflector.mdl
+tools/export/ssb_effectexport.py --what falconkick --rom baserom.z64 --out src/game/ssb64/romdisk/effalconkick.mdl
+tools/export/ssb_effectexport.py --what falconpunch --rom baserom.z64 --out src/game/ssb64/romdisk/effalconpunch.mdl
+tools/export/ssb_effectexport.py --what sing --rom baserom.z64 --out src/game/ssb64/romdisk/efsing.mdl
+tools/export/ssb_effectexport.py --what mballthrown --rom baserom.z64 --out src/game/ssb64/romdisk/efmballthrown.mdl
+tools/export/ssb_effectexport.py --what joltspark --rom baserom.z64 --out src/game/ssb64/romdisk/efjoltspark.mdl
+tools/export/ssb_effectexport.py --what thundertrail --rom baserom.z64 --out src/game/ssb64/romdisk/efthundertrail.mdl
+tools/export/ssb_effectexport.py --what kirbystar --rom baserom.z64 --out src/game/ssb64/romdisk/efkirbystar.mdl
+tools/export/ssb_effectexport.py --what thundershock --rom baserom.z64 --out src/game/ssb64/romdisk/efthundershock.mdl
+tools/export/ssb_effectexport.py --what dokan --rom baserom.z64 --out src/game/ssb64/romdisk/efdokan.mdl
+tools/export/ssb_effectexport.py --what taru --rom baserom.z64 --out src/game/ssb64/romdisk/eftaru.mdl
+tools/export/ssb_effectexport.py --what point --rom baserom.z64 --out src/game/ssb64/romdisk/efpoint.mdl
+tools/export/ssb_effectexport.py --what star --rom baserom.z64 --out src/game/ssb64/romdisk/efstar.mdl
+tools/export/ssb_effectexport.py --what wave --rom baserom.z64 --out src/game/ssb64/romdisk/efwave.mdl
+tools/export/ssb_effectexport.py --what beam --rom baserom.z64 --out src/game/ssb64/romdisk/efbeam.mdl
+tools/export/ssb_effectexport.py --what egg --rom baserom.z64 --out src/game/ssb64/romdisk/efentryegg.mdl
+tools/export/ssb_effectexport.py --what arwing --rom baserom.z64 --out src/game/ssb64/romdisk/efarwing.mdl
+tools/export/ssb_effectexport.py --what car --rom baserom.z64 --out src/game/ssb64/romdisk/efcar.mdl
+tools/export/ssb_effectexport.py --what egglay --rom baserom.z64 --out src/game/ssb64/romdisk/efegglay.mdl
+tools/export/ssb_effectexport.py --what cutterup --rom baserom.z64 --out src/game/ssb64/romdisk/efcutup.mdl
+tools/export/ssb_effectexport.py --what cutterdown --rom baserom.z64 --out src/game/ssb64/romdisk/efcutdown.mdl
+tools/export/ssb_effectexport.py --what cutterdraw --rom baserom.z64 --out src/game/ssb64/romdisk/efcutdraw.mdl
+tools/export/ssb_effectexport.py --what cuttertrail --rom baserom.z64 --out src/game/ssb64/romdisk/efcuttrail.mdl
+tools/export/ssb_particleexport.py --rom baserom.z64 --bank efcommon --kind scb --out src/game/ssb64/romdisk/efcommon.scb
+tools/export/ssb_particleexport.py --rom baserom.z64 --bank efcommon --kind txb --out src/game/ssb64/romdisk/efcommon.txb
+tools/export/ssb_particletexexport.py --rom baserom.z64 --bank efcommon --out src/game/ssb64/romdisk/efcommon.txp
+tools/export/ssb_particleexport.py --rom baserom.z64 --bank particles_unk0 --kind scb --out src/game/ssb64/romdisk/particles_unk0.scb
+tools/export/ssb_particleexport.py --rom baserom.z64 --bank particles_unk0 --kind txb --out src/game/ssb64/romdisk/particles_unk0.txb
+tools/export/ssb_particletexexport.py --rom baserom.z64 --bank particles_unk0 --out src/game/ssb64/romdisk/particles_unk0.txp
+tools/export/ssb_particleexport.py --rom baserom.z64 --bank particles_unk1 --kind scb --out src/game/ssb64/romdisk/particles_unk1.scb
+tools/export/ssb_particleexport.py --rom baserom.z64 --bank particles_unk1 --kind txb --out src/game/ssb64/romdisk/particles_unk1.txb
+tools/export/ssb_particletexexport.py --rom baserom.z64 --bank particles_unk1 --out src/game/ssb64/romdisk/particles_unk1.txp
+tools/export/ssb_particleexport.py --rom baserom.z64 --bank particles_unk2 --kind scb --out src/game/ssb64/romdisk/particles_unk2.scb
+tools/export/ssb_particleexport.py --rom baserom.z64 --bank particles_unk2 --kind txb --out src/game/ssb64/romdisk/particles_unk2.txb
+tools/export/ssb_particleexport.py --rom baserom.z64 --bank itcommon --kind scb --out src/game/ssb64/romdisk/itcommon.scb
+tools/export/ssb_particletexexport.py --rom baserom.z64 --bank particles_unk2 --out src/game/ssb64/romdisk/particles_unk2.txp
+tools/export/ssb_particleexport.py --rom baserom.z64 --bank itcommon --kind txb --out src/game/ssb64/romdisk/itcommon.txb
+tools/export/ssb_particletexexport.py --rom baserom.z64 --bank itcommon --out src/game/ssb64/romdisk/itcommon.txp
+tools/export/ssb_particleexport.py --rom baserom.z64 --bank grpupupu --kind scb --out src/game/ssb64/romdisk/grpupupu.scb
+tools/export/ssb_particleexport.py --rom baserom.z64 --bank grpupupu --kind txb --out src/game/ssb64/romdisk/grpupupu.txb
+tools/export/ssb_particletexexport.py --rom baserom.z64 --bank grpupupu --out src/game/ssb64/romdisk/grpupupu.txp
+tools/export/ssb_particleexport.py --rom baserom.z64 --bank grhyrule --kind scb --out src/game/ssb64/romdisk/grhyrule.scb
+tools/export/ssb_particleexport.py --rom baserom.z64 --bank grhyrule --kind txb --out src/game/ssb64/romdisk/grhyrule.txb
+tools/export/ssb_particletexexport.py --rom baserom.z64 --bank grhyrule --out src/game/ssb64/romdisk/grhyrule.txp
+tools/export/ssb_particleexport.py --rom baserom.z64 --bank gryoster --kind scb --out src/game/ssb64/romdisk/gryoster.scb
+tools/export/ssb_particleexport.py --rom baserom.z64 --bank gryoster --kind txb --out src/game/ssb64/romdisk/gryoster.txb
+tools/export/ssb_particletexexport.py --rom baserom.z64 --bank gryoster --out src/game/ssb64/romdisk/gryoster.txp
+tools/export/ssb_particleexport.py --rom baserom.z64 --bank mntitle --kind scb --out src/game/ssb64/romdisk/mntitle.scb
+tools/export/ssb_particletexexport.py --rom baserom.z64 --bank mntitle --out src/game/ssb64/romdisk/mntitle.txp
+tools/export/ssb_particleexport.py --rom baserom.z64 --bank mntitle --kind txb --out src/game/ssb64/romdisk/mntitle.txb
+tools/export/ssb_effectexport.py --what slash --rom baserom.z64 --out src/game/ssb64/disc/efslash.mdl
+tools/export/ssb_wpattrexport.py --rom baserom.z64 --out src/game/ssb64/romdisk/wpattrs.bin
+tools/export/ssb_bundle.py --out src/game/ssb64/disc/models.bnd --src src/game/ssb64/romdisk --src src/game/ssb64/disc
