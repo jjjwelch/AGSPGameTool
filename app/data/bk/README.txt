@@ -7,7 +7,7 @@ Controls (see buttons.txt to change them; the game's A is the bottom face button
   left face (Square / X) ....... B
   right face (Circle / B) ...... C-down
   top face (Triangle / Y) ...... C-up
-  L2 / R2 ...................... Z       R1 ... R
+  L2 / R2 ...................... Z       R1 ... R       L1 ... C-left
   left stick / D-pad ........... move, menus
   Start ........................ Start
 
