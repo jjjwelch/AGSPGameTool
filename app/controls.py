@@ -140,6 +140,9 @@ def _defaults():
             'console': dict(_cat({'a': 'j1', 'b': 'j3', 'r': 'j17', 'z': 'j0', 'start': 'j6',
                                   'cu': 'hu+j7', 'cd': 'hd+j7', 'cl': 'hl+j7', 'cr': 'hr+j7'}, _HAT), stick='hat'),
         }
+    # Banjo-Kazooie only: C-left on L1 as well (R1 is just R)
+    D['bk']['pad']['cl'] = 'rsl lb'; D['bk']['pad']['r'] = 'rb'
+    D['bk']['ps4']['cl'] = 'rsl j8'; D['bk']['ps4']['r'] = 'j9'
     D['mk64'] = {
         'pad': dict(_cat({'a': 'a', 'b': 'x', 'z': 'lt rt', 'l': 'lb', 'r': 'rb', 'start': 'start', 'sel': 'back',
                           'cu': 'y rsu', 'cd': 'b rsd'}, _RS, _DP), stick='left'),
