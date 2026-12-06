@@ -257,6 +257,17 @@ def run(C):
     ttk.Button(bf, text="Reset this pad", command=reset_pad).pack(side='left')
     ttk.Button(bf, text="Reset game", command=reset_game).pack(side='left', padx=6)
     ttk.Button(bf, text="Save buttons.txt...", command=export).pack(side='left')
+    def show_text():
+        k = kind()
+        txt = controls.layout_text(k, sections(k), title="%s  (%s)" % (C.GAMES[k][0], "your custom mapping" if controls.is_custom(k, pads_saved.get(k)) else "built-in layout"))
+        w = tk.Toplevel(root); w.title("Controls: %s" % C.GAMES[k][0])
+        t = tk.Text(w, width=78, height=34, wrap='none', font=('Consolas', 10)); t.insert('1.0', txt); t.configure(state='disabled')
+        t.pack(fill='both', expand=True, padx=6, pady=6)
+        def copy():
+            w.clipboard_clear(); w.clipboard_append(txt)
+        bb = ttk.Frame(w); bb.pack(fill='x', padx=6, pady=(0, 6))
+        ttk.Button(bb, text="Copy", command=copy).pack(side='left'); ttk.Button(bb, text="Close", command=w.destroy).pack(side='left', padx=6)
+    ttk.Button(bf, text="Show as text...", command=show_text).pack(side='left', padx=6)
     canvas = tk.Canvas(right, width=560, height=390, highlightthickness=1)
     canvas.pack(anchor='n')
     themed.append(lambda: (canvas.configure(bg=P['field'], highlightbackground=P['border']), redraw()))

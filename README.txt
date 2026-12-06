@@ -62,18 +62,23 @@ Super Mario 64 options
 Banjo-Kazooie options
   Camera: "Original camera" (default) or "Free camera (Select + D-pad)", which swings the camera around Banjo.
           It is the line  freelook=0 / 1  in bk.ini on the SD card, so you can change it later. bk.ini also has
-          freelook_invert_x / freelook_invert_y, followcam, renderheight (360) and aspect (16:9).
+          freelook_invert_x / freelook_invert_y, followcam, and renderwidth / renderheight (480 x 360 by default, stretched
+          to the whole screen; 640 x 480 is sharper but dips below 30 fps in busy places; dynres=1 lets the picture grow
+          to that size when the game has time and shrink when it does not).
+          The first run also writes shaders.txt next to the game: the graphics programs the game needed that were not on
+          its built-in list, so the next start builds them up front instead of stuttering when they first appear.
 
 What gets written
   Games\Native\Doom 64\  Doom 64.arm  doom64.ini  README.txt  data\ (about 186 files, ~70 MB)
   Games\Native\Legend of Zelda Ocarina of Time\  Legend of Zelda Ocarina of Time.arm  oot.o2r  soh.o2r  oot.ini  README.txt
   Games\Native\Legend of Zelda Majora's Mask\  Legend of Zelda Majora's Mask.arm  mm.o2r  2ship.o2r  mm.ini  joymap.txt  README.txt
-  Games\Native\Banjo-Kazooie\    Banjo-Kazooie.arm  bk.o2r  lighthouse.o2r  bk.ini  joymap.txt  README.txt
-  Games\Native\Super Mario 64\    Super Mario 64.arm  sm64config.txt  joymap.txt
+  Games\Native\Banjo-Kazooie\    Banjo-Kazooie.arm  bk.o2r  lighthouse.o2r  bk.ini  README.txt
+  Games\Native\Super Mario 64\    Super Mario 64.arm  sm64.ini  README.txt
   Games\Native\Super Smash Bros\  Super Smash Bros.arm  ssbx.ini  joymap.txt  README.txt  data\ (91 files, ~49 MB)
   Games\Native\Diddy Kong Racing\  Diddy Kong Racing.arm  dkr.ini  joymap.txt  README.txt  data\ (2 files, ~11 MB)
   Games\Native\README.txt
-A buttons.txt appears next to a game only when you remapped it. Existing sm64config.txt / joymap.txt / dkr.ini are kept if you already edited them.
+A buttons.txt appears next to a game only when you remapped it. Existing .ini files (and Smash's / Diddy Kong Racing's joymap.txt) are kept if you already edited them.
+An old joymap.txt left by an earlier build of Mario 64 or Banjo-Kazooie is removed: those games read buttons.txt now.
 
 How it works
   Diddy Kong Racing: slices the game's data out of the ROM (a second) and picks the build for your ROM version.
@@ -92,6 +97,8 @@ Troubleshooting
 Both outputs were verified byte-for-byte against the packages previously tested on the console.
 
 
+Controls.txt (next to this file) lists every game's built-in layout for each kind of pad.
+
 The window
   Games    your ROMs, the camera options and the output folder.
   Controls full button remapping for every game.  Pick the game and the pad (the console's own pad, a PlayStation 4/5
@@ -108,7 +115,8 @@ The window
            A few buttons on other pads (the PlayStation stick clicks) have no known number: the first time you click one
            it asks for the number the console reports.
            Reset this pad / Reset game go back to the built-in layouts.  "Save buttons.txt..." writes the file for one
-           game so you can drop it into that game's folder on the SD card at any time.
+           game so you can drop it into that game's folder on the SD card at any time.  "Show as text..." shows the
+           game's layout for all three kinds of pad as plain words (with a Copy button), the same as Controls.txt.
            The Home / PS / Xbox button always leaves the game (hold ~1 s) and cannot be mapped.
            Doom 64: left stick walks and strafes, right stick turns, right trigger fires, A uses, X / White = previous
            weapon, Y / Black = next weapon, Back = automap, left trigger = run.  It is meant for a gamepad: the stock

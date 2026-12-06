@@ -237,3 +237,25 @@ def buttons_text(game, sections):
             lines.append("%-5s = %s" % (a, " ".join(s.get(a, [])) or "none"))
         lines.append("")
     return "\n".join(head + lines)
+
+
+# ---- a layout as plain text (the README's tables and the Controls tab's "Show as text")
+_SEC_PAD = {'console': 'console', 'ps4': 'ps', 'pad': 'xbox'}
+_SEC_TITLE = {'console': "The console's own pad", 'ps4': "PlayStation 4 / 5 pad", 'pad': "Xbox, Switch Pro and other standard pads"}
+_STICK_WORDS = {'left': "left stick", 'right': "right stick", 'hat': "the stick", 'none': "nothing"}
+
+def layout_text(game, sections, secs=('pad', 'ps4', 'console'), title=None):
+    """the layout of one game, for each kind of pad, in words: one line per game button, then the pad buttons on it"""
+    acts, hints = GAME_ACTIONS[game]
+    lines = [title] if title else []
+    for sec in secs:
+        s = sections[sec]; pad = _SEC_PAD[sec]
+        lines.append("  %s" % _SEC_TITLE[sec])
+        lines.append("    %-18s %s" % ("moves (N64 stick)", _STICK_WORDS.get(s.get('stick', 'left'), s.get('stick'))))
+        for a in (DOOM_ORDER if game == 'doom64' else ACTIONS):
+            if a not in acts: continue
+            srcs = " or ".join(token_label(pad, t) for t in s.get(a, [])) or "(nothing)"
+            h = "  [%s]" % hints[a] if a in hints else ""
+            lines.append("    %-18s %s%s" % (label(game, a), srcs, h))
+        lines.append("")
+    return "\n".join(lines)
