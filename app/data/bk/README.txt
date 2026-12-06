@@ -1,14 +1,73 @@
 Banjo-Kazooie (console port of Banjo-Kazooie-X / Lighthouse)
-Run "Banjo-Kazooie" from the Native Launcher core. Hold the console Home button for about a second to leave.
+Run "Banjo-Kazooie" from the Native Launcher core. Hold the console Home button (PS button on a DualSense) for about a second to leave.
 Game data (bk.o2r) was made from your own USA Rev1 ROM; saves go in this folder.
 
-Controls (see buttons.txt to change them; the game's A is the bottom face button, B the left one)
-  bottom face (Cross / A) ...... A
-  left face (Square / X) ....... B
-  right face (Circle / B) ...... C-down
-  top face (Triangle / Y) ...... C-up
-  L2 / R2 ...................... Z       R1 ... R       L1 ... C-left
-  left stick / D-pad ........... move, menus
-  Start ........................ Start
+Built-in controls (a buttons.txt next to the game, made by the AGSP Game Tool's Controls tab, replaces them; delete it to come back to these)
+Banjo's A is the bottom face button and B the left one on a standard pad.
 
-bk.ini: renderwidth / renderheight (640x480 default, lower = faster), vsync, audiolatency, log=1 writes bk.log.
+  Xbox, Switch Pro and other standard pads
+    moves (N64 stick)  left stick
+    A                  A  [jump]
+    B                  X  [attack]
+    Z                  LT (trigger) or RT (trigger)  [crouch]
+    L                  (nothing)
+    R                  RB
+    Start              Menu  [pause]
+    C-Up               Y or Right stick up
+    C-Down             B or Right stick down
+    C-Left             Right stick left or LB
+    C-Right            Right stick right
+    D-Pad Up           D-pad up
+    D-Pad Down         D-pad down
+    D-Pad Left         D-pad left
+    D-Pad Right        D-pad right
+    Select (extra)     View  [free camera, if on]
+
+  PlayStation 4 / 5 pad
+    moves (N64 stick)  left stick
+    A                  Cross  [jump]
+    B                  Square  [attack]
+    Z                  L2 (trigger) or R2 (trigger)  [crouch]
+    L                  (nothing)
+    R                  R1
+    Start              Options  [pause]
+    C-Up               Triangle or Right stick up
+    C-Down             Circle or Right stick down
+    C-Left             Right stick left or L1
+    C-Right            Right stick right
+    D-Pad Up           D-pad up
+    D-Pad Down         D-pad down
+    D-Pad Left         D-pad left
+    D-Pad Right        D-pad right
+    Select (extra)     Share / Create  [free camera, if on]
+
+  The console's own pad
+    moves (N64 stick)  the stick
+    A                  A button  [jump]
+    B                  B (top of stick)  [attack]
+    Z                  Trigger (R bumper)  [crouch]
+    L                  (nothing)
+    R                  Menu (L bumper)
+    Start              Start  [pause]
+    C-Up               Stick up + Select
+    C-Down             Stick down + Select
+    C-Left             Stick left + Select
+    C-Right            Stick right + Select
+    D-Pad Up           Stick up
+    D-Pad Down         Stick down
+    D-Pad Left         Stick left
+    D-Pad Right        Stick right
+    Select (extra)     (nothing)  [free camera, if on]
+
+On pads with a right stick, that stick presses the C buttons too.
+If you turned the free camera on in the tool, Select / Back / View + the D-pad swings the camera around Banjo.
+
+bk.ini
+  renderwidth / renderheight   the size the game is drawn at (480 x 360 by default, stretched to the whole screen). 640 x 480 is
+                               sharper but drops below 30 fps in busy places.
+  dynres=1                     the picture starts at renderwidth x renderheight and shrinks (down to dynmin wide) only while
+                               frames run late, then grows back when the game has time again.
+  audiolatency                 raise it if the sound crackles.
+  log=1                        writes bk.log (the speed every 10 seconds and any errors); the last run is kept as bk.prev.log.
+  The other lines are speed experiments: leave them as they are unless asked.
+shaders.txt (made by the game)  graphics programs the game needed that were not built at start; the next start builds them up front.

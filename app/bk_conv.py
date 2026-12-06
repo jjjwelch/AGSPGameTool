@@ -71,9 +71,10 @@ def build(rom_path, data_dir, dest, log, freelook=False):
     shutil.copy2(os.path.join(data_dir, 'Banjo-Kazooie.arm'), os.path.join(dest, 'Banjo-Kazooie.arm'))
     shutil.copy2(os.path.join(data_dir, 'lighthouse.o2r'), os.path.join(dest, 'lighthouse.o2r'))
     shutil.copy2(os.path.join(data_dir, 'README.txt'), os.path.join(dest, 'README.txt'))
-    for name in ('bk.ini', 'joymap.txt'):
-        t = os.path.join(dest, name)
-        if not os.path.exists(t): shutil.copy2(os.path.join(data_dir, name), t)     # keep the user's own edits
+    t = os.path.join(dest, 'bk.ini')
+    if not os.path.exists(t): shutil.copy2(os.path.join(data_dir, 'bk.ini'), t)         # keep the user's own edits
+    stale = os.path.join(dest, 'joymap.txt')                                            # the earlier builds' pad file: the game
+    if os.path.exists(stale): os.remove(stale)                                          # reads buttons.txt now, not this
     if freelook is not None:
         set_ini_key(os.path.join(dest, 'bk.ini'), 'freelook', 1 if freelook else 0)
         log("  camera: %s" % ("free (Select + D-pad swings it around Banjo)" if freelook else "original"))

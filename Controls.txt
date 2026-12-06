@@ -1,0 +1,471 @@
+Built-in controls
+=================
+What each game does with no buttons.txt next to it, for each kind of pad. The Controls tab starts from the same
+layouts and writes a buttons.txt when you change them (its "Show as text..." button prints one game like this).
+Hold the Home / PS / Xbox button about a second to leave a game; it cannot be mapped.
+Some games add extras of their own on top of these (the Smash flick, Mario's Puppycam camera): see the game's README.txt.
+
+== Super Mario 64 ==
+  Xbox, Switch Pro and other standard pads
+    moves (N64 stick)  left stick
+    A                  A  [jump]
+    B                  X  [punch / dive]
+    Z                  LT (trigger) or RT (trigger)  [crouch / ground pound]
+    L                  LB
+    R                  RB
+    Start              Menu  [pause]
+    C-Up               Y or Right stick up or D-pad up
+    C-Down             Right stick down or D-pad down
+    C-Left             Right stick left or D-pad left
+    C-Right            B or Right stick right or D-pad right
+
+  PlayStation 4 / 5 pad
+    moves (N64 stick)  left stick
+    A                  Cross  [jump]
+    B                  Square  [punch / dive]
+    Z                  L2 (trigger) or R2 (trigger)  [crouch / ground pound]
+    L                  L1
+    R                  R1
+    Start              Options  [pause]
+    C-Up               Triangle or Right stick up or D-pad up
+    C-Down             Right stick down or D-pad down
+    C-Left             Right stick left or D-pad left
+    C-Right            Circle or Right stick right or D-pad right
+
+  The console's own pad
+    moves (N64 stick)  the stick
+    A                  A button  [jump]
+    B                  B (top of stick)  [punch / dive]
+    Z                  Select  [crouch / ground pound]
+    L                  (nothing)
+    R                  (nothing)
+    Start              Start  [pause]
+    C-Up               (nothing)
+    C-Down             (nothing)
+    C-Left             Menu (L bumper)
+    C-Right            Trigger (R bumper)
+
+== Banjo-Kazooie ==
+  Xbox, Switch Pro and other standard pads
+    moves (N64 stick)  left stick
+    A                  A  [jump]
+    B                  X  [attack]
+    Z                  LT (trigger) or RT (trigger)  [crouch]
+    L                  (nothing)
+    R                  RB
+    Start              Menu  [pause]
+    C-Up               Y or Right stick up
+    C-Down             B or Right stick down
+    C-Left             Right stick left or LB
+    C-Right            Right stick right
+    D-Pad Up           D-pad up
+    D-Pad Down         D-pad down
+    D-Pad Left         D-pad left
+    D-Pad Right        D-pad right
+    Select (extra)     View  [free camera, if on]
+
+  PlayStation 4 / 5 pad
+    moves (N64 stick)  left stick
+    A                  Cross  [jump]
+    B                  Square  [attack]
+    Z                  L2 (trigger) or R2 (trigger)  [crouch]
+    L                  (nothing)
+    R                  R1
+    Start              Options  [pause]
+    C-Up               Triangle or Right stick up
+    C-Down             Circle or Right stick down
+    C-Left             Right stick left or L1
+    C-Right            Right stick right
+    D-Pad Up           D-pad up
+    D-Pad Down         D-pad down
+    D-Pad Left         D-pad left
+    D-Pad Right        D-pad right
+    Select (extra)     Share / Create  [free camera, if on]
+
+  The console's own pad
+    moves (N64 stick)  the stick
+    A                  A button  [jump]
+    B                  B (top of stick)  [attack]
+    Z                  Trigger (R bumper)  [crouch]
+    L                  (nothing)
+    R                  Menu (L bumper)
+    Start              Start  [pause]
+    C-Up               Stick up + Select
+    C-Down             Stick down + Select
+    C-Left             Stick left + Select
+    C-Right            Stick right + Select
+    D-Pad Up           Stick up
+    D-Pad Down         Stick down
+    D-Pad Left         Stick left
+    D-Pad Right        Stick right
+    Select (extra)     (nothing)  [free camera, if on]
+
+== Diddy Kong Racing ==
+  Xbox, Switch Pro and other standard pads
+    moves (N64 stick)  left stick
+    A                  A  [accelerate]
+    B                  X  [brake / reverse]
+    Z                  B or LT (trigger) or LB
+    L                  Left stick click
+    R                  RT (trigger) or RB
+    Start              Menu  [pause]
+    C-Up               Y or Right stick up
+    C-Down             Right stick down
+    C-Left             Right stick left
+    C-Right            Right stick right
+    D-Pad Up           D-pad up
+    D-Pad Down         D-pad down
+    D-Pad Left         D-pad left
+    D-Pad Right        D-pad right
+    Select (extra)     View  [menu]
+
+  PlayStation 4 / 5 pad
+    moves (N64 stick)  left stick
+    A                  Cross  [accelerate]
+    B                  Square  [brake / reverse]
+    Z                  Circle or L2 (trigger) or L1
+    L                  (nothing)
+    R                  R2 (trigger) or R1
+    Start              Options  [pause]
+    C-Up               Triangle or Right stick up
+    C-Down             Right stick down
+    C-Left             Right stick left
+    C-Right            Right stick right
+    D-Pad Up           D-pad up
+    D-Pad Down         D-pad down
+    D-Pad Left         D-pad left
+    D-Pad Right        D-pad right
+    Select (extra)     Share / Create  [menu]
+
+  The console's own pad
+    moves (N64 stick)  the stick
+    A                  A button  [accelerate]
+    B                  B (top of stick)  [brake / reverse]
+    Z                  Menu (L bumper)
+    L                  (nothing)
+    R                  Trigger (R bumper)
+    Start              Start  [pause]
+    C-Up               (nothing)
+    C-Down             (nothing)
+    C-Left             (nothing)
+    C-Right            (nothing)
+    D-Pad Up           Stick up
+    D-Pad Down         Stick down
+    D-Pad Left         Stick left
+    D-Pad Right        Stick right
+    Select (extra)     Select  [menu]
+
+== Mario Kart 64 ==
+  Xbox, Switch Pro and other standard pads
+    moves (N64 stick)  left stick
+    A                  A  [accelerate]
+    B                  X  [brake]
+    Z                  LT (trigger) or RT (trigger)
+    L                  LB
+    R                  RB
+    Start              Menu  [pause]
+    C-Up               Y or Right stick up
+    C-Down             B or Right stick down
+    C-Left             Right stick left
+    C-Right            Right stick right
+    D-Pad Up           D-pad up
+    D-Pad Down         D-pad down
+    D-Pad Left         D-pad left
+    D-Pad Right        D-pad right
+    Select (extra)     View  [extra]
+
+  PlayStation 4 / 5 pad
+    moves (N64 stick)  left stick
+    A                  Cross  [accelerate]
+    B                  Square  [brake]
+    Z                  L2 (trigger) or R2 (trigger)
+    L                  L1
+    R                  R1
+    Start              Options  [pause]
+    C-Up               Triangle or Right stick up
+    C-Down             Circle or Right stick down
+    C-Left             Right stick left
+    C-Right            Right stick right
+    D-Pad Up           D-pad up
+    D-Pad Down         D-pad down
+    D-Pad Left         D-pad left
+    D-Pad Right        D-pad right
+    Select (extra)     Share / Create  [extra]
+
+  The console's own pad
+    moves (N64 stick)  the stick
+    A                  A button  [accelerate]
+    B                  B (top of stick)  [brake]
+    Z                  Menu (L bumper)
+    L                  (nothing)
+    R                  Trigger (R bumper)
+    Start              Start  [pause]
+    C-Up               Stick up + Select
+    C-Down             Stick down + Select
+    C-Left             Stick left + Select
+    C-Right            Stick right + Select
+    D-Pad Up           Stick up
+    D-Pad Down         Stick down
+    D-Pad Left         Stick left
+    D-Pad Right        Stick right
+    Select (extra)     (nothing)  [extra]
+
+== Star Fox 64 ==
+  Xbox, Switch Pro and other standard pads
+    moves (N64 stick)  left stick
+    A                  A  [shoot]
+    B                  X  [bomb]
+    Z                  LT (trigger) or RT (trigger)
+    L                  LB
+    R                  RB
+    Start              Menu  [pause]
+    C-Up               D-pad up or Right stick up
+    C-Down             B or Right stick down
+    C-Left             Y or Right stick left
+    C-Right            D-pad right or Right stick right
+
+  PlayStation 4 / 5 pad
+    moves (N64 stick)  left stick
+    A                  Cross  [shoot]
+    B                  Square  [bomb]
+    Z                  L2 (trigger) or R2 (trigger)
+    L                  L1
+    R                  R1
+    Start              Options  [pause]
+    C-Up               D-pad up or Right stick up
+    C-Down             Circle or Right stick down
+    C-Left             Triangle or Right stick left
+    C-Right            D-pad right or Right stick right
+
+  The console's own pad
+    moves (N64 stick)  the stick
+    A                  A button  [shoot]
+    B                  B (top of stick)  [bomb]
+    Z                  Select
+    L                  Menu (L bumper)
+    R                  Trigger (R bumper)
+    Start              Start  [pause]
+    C-Up               (nothing)
+    C-Down             (nothing)
+    C-Left             (nothing)
+    C-Right            (nothing)
+
+== Super Smash Bros. ==
+  Xbox, Switch Pro and other standard pads
+    moves (N64 stick)  left stick
+    A                  X  [attack]
+    B                  B  [special]
+    Z                  LB or RB  [shield]
+    L                  (nothing)
+    R                  LT (trigger) or RT (trigger)  [grab]
+    Start              Menu  [pause]
+    C-Up               A or Right stick up  [jump]
+    C-Down             Y or Right stick down  [jump]
+    C-Left             Right stick left
+    C-Right            Right stick right
+    D-Pad Up           D-pad up
+    D-Pad Down         D-pad down
+    D-Pad Left         D-pad left
+    D-Pad Right        D-pad right
+
+  PlayStation 4 / 5 pad
+    moves (N64 stick)  left stick
+    A                  Square  [attack]
+    B                  Circle  [special]
+    Z                  L1 or R1  [shield]
+    L                  (nothing)
+    R                  L2 (trigger) or R2 (trigger)  [grab]
+    Start              Options  [pause]
+    C-Up               Cross or Right stick up  [jump]
+    C-Down             Triangle or Right stick down  [jump]
+    C-Left             Right stick left
+    C-Right            Right stick right
+    D-Pad Up           D-pad up
+    D-Pad Down         D-pad down
+    D-Pad Left         D-pad left
+    D-Pad Right        D-pad right
+
+  The console's own pad
+    moves (N64 stick)  the stick
+    A                  A button  [attack]
+    B                  B (top of stick)  [special]
+    Z                  Menu (L bumper)  [shield]
+    L                  (nothing)
+    R                  Trigger (R bumper)  [grab]
+    Start              Start  [pause]
+    C-Up               (nothing)  [jump]
+    C-Down             (nothing)  [jump]
+    C-Left             (nothing)
+    C-Right            (nothing)
+    D-Pad Up           Stick up
+    D-Pad Down         Stick down
+    D-Pad Left         Stick left
+    D-Pad Right        Stick right
+
+== Ocarina of Time ==
+  Xbox, Switch Pro and other standard pads
+    moves (N64 stick)  left stick
+    A                  A  [action]
+    B                  X  [sword]
+    Z                  LT (trigger) or RT (trigger)  [target]
+    L                  (nothing)
+    R                  LB or RB
+    Start              Menu  [pause]
+    C-Up               Y or Right stick up
+    C-Down             B or Right stick down
+    C-Left             Right stick left
+    C-Right            Right stick right
+    D-Pad Up           D-pad up
+    D-Pad Down         D-pad down
+    D-Pad Left         D-pad left
+    D-Pad Right        D-pad right
+    Select (extra)     View
+
+  PlayStation 4 / 5 pad
+    moves (N64 stick)  left stick
+    A                  Cross  [action]
+    B                  Square  [sword]
+    Z                  L2 (trigger) or R2 (trigger)  [target]
+    L                  (nothing)
+    R                  L1 or R1
+    Start              Options  [pause]
+    C-Up               Triangle or Right stick up
+    C-Down             Circle or Right stick down
+    C-Left             Right stick left
+    C-Right            Right stick right
+    D-Pad Up           D-pad up
+    D-Pad Down         D-pad down
+    D-Pad Left         D-pad left
+    D-Pad Right        D-pad right
+    Select (extra)     Share / Create
+
+  The console's own pad
+    moves (N64 stick)  the stick
+    A                  A button  [action]
+    B                  B (top of stick)  [sword]
+    Z                  Trigger (R bumper)  [target]
+    L                  (nothing)
+    R                  Menu (L bumper)
+    Start              Start  [pause]
+    C-Up               Stick up + Select
+    C-Down             Stick down + Select
+    C-Left             Stick left + Select
+    C-Right            Stick right + Select
+    D-Pad Up           Stick up
+    D-Pad Down         Stick down
+    D-Pad Left         Stick left
+    D-Pad Right        Stick right
+    Select (extra)     (nothing)
+
+== Majora's Mask ==
+  Xbox, Switch Pro and other standard pads
+    moves (N64 stick)  left stick
+    A                  A  [action]
+    B                  X  [sword]
+    Z                  LT (trigger) or RT (trigger)  [target]
+    L                  (nothing)
+    R                  LB or RB
+    Start              Menu  [pause]
+    C-Up               Y or Right stick up
+    C-Down             B or Right stick down
+    C-Left             Right stick left
+    C-Right            Right stick right
+    D-Pad Up           D-pad up
+    D-Pad Down         D-pad down
+    D-Pad Left         D-pad left
+    D-Pad Right        D-pad right
+    Select (extra)     View
+
+  PlayStation 4 / 5 pad
+    moves (N64 stick)  left stick
+    A                  Cross  [action]
+    B                  Square  [sword]
+    Z                  L2 (trigger) or R2 (trigger)  [target]
+    L                  (nothing)
+    R                  L1 or R1
+    Start              Options  [pause]
+    C-Up               Triangle or Right stick up
+    C-Down             Circle or Right stick down
+    C-Left             Right stick left
+    C-Right            Right stick right
+    D-Pad Up           D-pad up
+    D-Pad Down         D-pad down
+    D-Pad Left         D-pad left
+    D-Pad Right        D-pad right
+    Select (extra)     Share / Create
+
+  The console's own pad
+    moves (N64 stick)  the stick
+    A                  A button  [action]
+    B                  B (top of stick)  [sword]
+    Z                  Trigger (R bumper)  [target]
+    L                  (nothing)
+    R                  Menu (L bumper)
+    Start              Start  [pause]
+    C-Up               Stick up + Select
+    C-Down             Stick down + Select
+    C-Left             Stick left + Select
+    C-Right            Stick right + Select
+    D-Pad Up           Stick up
+    D-Pad Down         Stick down
+    D-Pad Left         Stick left
+    D-Pad Right        Stick right
+    Select (extra)     (nothing)
+
+== Doom 64 ==
+  Xbox, Switch Pro and other standard pads
+    moves (N64 stick)  left stick
+    A                  A  [use]
+    B                  B
+    X                  X  [previous weapon]
+    Y                  Y  [next weapon]
+    White (left shoulder) LB  [previous weapon]
+    Black (right shoulder) RB  [next weapon]
+    Back               View  [automap]
+    Start              Menu  [pause]
+    Left trigger       LT (trigger)  [run]
+    Right trigger      RT (trigger)  [fire]
+    Left stick click   Left stick click
+    Right stick click  Right stick click  [use]
+    D-Pad Up           D-pad up
+    D-Pad Down         D-pad down
+    D-Pad Left         D-pad left
+    D-Pad Right        D-pad right
+
+  PlayStation 4 / 5 pad
+    moves (N64 stick)  left stick
+    A                  Cross  [use]
+    B                  Circle
+    X                  Square  [previous weapon]
+    Y                  Triangle  [next weapon]
+    White (left shoulder) L1  [previous weapon]
+    Black (right shoulder) R1  [next weapon]
+    Back               Share / Create  [automap]
+    Start              Options  [pause]
+    Left trigger       L2 (trigger)  [run]
+    Right trigger      R2 (trigger)  [fire]
+    Left stick click   (nothing)
+    Right stick click  (nothing)  [use]
+    D-Pad Up           D-pad up
+    D-Pad Down         D-pad down
+    D-Pad Left         D-pad left
+    D-Pad Right        D-pad right
+
+  The console's own pad
+    moves (N64 stick)  nothing
+    A                  A button  [use]
+    B                  (nothing)
+    X                  Menu (L bumper)  [previous weapon]
+    Y                  B (top of stick)  [next weapon]
+    White (left shoulder) (nothing)  [previous weapon]
+    Black (right shoulder) (nothing)  [next weapon]
+    Back               Select  [automap]
+    Start              Start  [pause]
+    Left trigger       (nothing)  [run]
+    Right trigger      Trigger (R bumper)  [fire]
+    Left stick click   (nothing)
+    Right stick click  (nothing)  [use]
+    D-Pad Up           Stick up
+    D-Pad Down         Stick down
+    D-Pad Left         Stick left
+    D-Pad Right        Stick right
