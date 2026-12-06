@@ -67,6 +67,8 @@ bk.ini
                                sharper but drops below 30 fps in busy places.
   dynres=1                     the picture starts at renderwidth x renderheight and shrinks (down to dynmin wide) only while
                                frames run late, then grows back when the game has time again.
+  warmarchive=1                reads the game's data files once in the background at start, so a map change does not wait on the
+                               storage (uses about 25 MB of the console's memory for the cache; 0 turns it off).
   audiolatency                 raise it if the sound crackles.
   log=1                        writes bk.log (the speed every 10 seconds and any errors); the last run is kept as bk.prev.log.
   The other lines are speed experiments: leave them as they are unless asked.
