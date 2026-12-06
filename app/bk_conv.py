@@ -73,6 +73,9 @@ def build(rom_path, data_dir, dest, log, freelook=False):
     shutil.copy2(os.path.join(data_dir, 'README.txt'), os.path.join(dest, 'README.txt'))
     t = os.path.join(dest, 'bk.ini')
     if not os.path.exists(t): shutil.copy2(os.path.join(data_dir, 'bk.ini'), t)         # keep the user's own edits
+    t = os.path.join(dest, 'mapassets.txt')                                             # the assets each map loads, to build ahead
+    if not os.path.exists(t) and os.path.exists(os.path.join(data_dir, 'mapassets.txt')):   # (the game adds the maps it sees)
+        shutil.copy2(os.path.join(data_dir, 'mapassets.txt'), t)
     stale = os.path.join(dest, 'joymap.txt')                                            # the earlier builds' pad file: the game
     if os.path.exists(stale): os.remove(stale)                                          # reads buttons.txt now, not this
     if freelook is not None:
