@@ -29,7 +29,8 @@ def label(game, a):
 GAME_ACTIONS = {
     'sm64': (['a', 'b', 'z', 'l', 'r', 'start', 'cu', 'cd', 'cl', 'cr'], {'a': "jump", 'b': "punch / dive", 'z': "crouch / ground pound", 'start': "pause"}),
     'sf64': (['a', 'b', 'z', 'l', 'r', 'start', 'cu', 'cd', 'cl', 'cr'], {'a': "shoot", 'b': "bomb", 'start': "pause"}),
-    'ssb':  (STD, {'a': "attack", 'b': "special", 'z': "shield", 'r': "grab", 'start': "pause", 'cu': "jump", 'cd': "jump"}),
+    'ssb':  (STD + ['sel'], {'a': "attack", 'b': "special", 'z': "shield", 'r': "grab", 'start': "pause", 'cu': "jump (A in menus)", 'cd': "jump",
+                             'sel': "smash attack (attack + a stick flick the way you hold, or face)"}),
     'dkr':  (STD + ['sel'], {'a': "accelerate", 'b': "brake / reverse", 'start': "pause", 'sel': "menu"}),
     'bk':   (STD + ['sel'], {'a': "jump", 'b': "attack", 'z': "crouch", 'start': "pause", 'sel': "free camera, if on"}),
     'mk64': (STD + ['sel'], {'a': "accelerate", 'b': "brake", 'start': "pause", 'sel': "extra"}),
@@ -183,10 +184,11 @@ def _defaults():
         'console': dict({'a': 'j1', 'x': 'j17', 'y': 'j3', 'back': 'j7', 'start': 'j6', 'rt': 'j0'}, **_HAT),
     }
     D['doom64']['pad']['stick'] = 'left'; D['doom64']['ps4']['stick'] = 'left'; D['doom64']['console']['stick'] = 'none'
-    # Smash: a plain N64 layout (without a buttons.txt the game has its own: jump on the bottom button, the smash flick)
+    # Smash: Cross jumps in a match and confirms in menus (C-up), Triangle is the smash attack ('sel': attack plus a stick flick), and the
+    # right stick smashes too ('stick2'); the D-pad taunts in a match and picks the costume on the character screen
     D['ssb'] = {
-        'pad': dict(_cat({'a': 'x', 'b': 'b', 'z': 'lb rb', 'r': 'lt rt', 'start': 'start', 'cu': 'a rsu', 'cd': 'y rsd'}, _RS, _DP), stick='left'),
-        'ps4': dict(_cat({'a': 'j0', 'b': 'j1', 'z': 'j8 j9', 'r': 'lt rt', 'start': 'j7', 'cu': 'j3 rsu', 'cd': 'j14 rsd'}, _RS, _PSDP), stick='left'),
+        'pad': dict(_cat({'a': 'x', 'b': 'b', 'z': 'lb rb', 'r': 'lt rt', 'start': 'start', 'cu': 'a', 'sel': 'y'}, _DP), stick='left'),
+        'ps4': dict(_cat({'a': 'j0', 'b': 'j1', 'z': 'j8 j9', 'r': 'lt rt', 'start': 'j7', 'cu': 'j3', 'sel': 'j14'}, _PSDP), stick='left'),
         'console': dict(_cat({'a': 'j1', 'b': 'j3', 'z': 'j17', 'r': 'j0', 'start': 'j6'}, _HAT), stick='hat'),
     }
     return D
@@ -231,6 +233,7 @@ def buttons_text(game, sections):
         lines.append("[%s]   # %s" % (sec, titles[sec]))
         lines.append("stick = %s" % s.get('stick', 'left'))
         if game == 'doom64' and sec != 'console': lines.append("stick2 = right")
+        if game == 'ssb': lines.append("stick2 = %s" % ('none' if sec == 'console' else 'right'))     # the right stick smashes
         if game == 'sm64': lines.append("stick2 = %s" % ('none' if sec == 'console' else 'right'))      # what turns the Puppycam camera
         for a in (DOOM_ORDER if game == 'doom64' else ACTIONS):
             if a not in acts: continue
