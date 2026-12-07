@@ -102,9 +102,8 @@ def convert_one(kind, rom, out_root, log, cancel=None, opts=None):
             ssbx_conv.build(rom, os.path.join(DATA, 'ssbx'), dest, work, log=log, cancel=cancel)
         finally:
             shutil.rmtree(work, ignore_errors=True)
-        jm = os.path.join(dest, 'joymap.txt')
-        if not os.path.exists(jm):                                # keep the user's own edits
-            shutil.copy2(os.path.join(DATA, 'ssbx', 'joymap.txt'), jm)
+        jm = os.path.join(dest, 'joymap.txt')                     # the earlier builds' pad file: buttons.txt replaces it
+        if os.path.exists(jm): os.remove(jm)
     shutil.copy2(os.path.join(DATA, 'common', 'Native_README.txt'), os.path.join(out_root, 'Games', 'Native', 'README.txt'))
     log("  done in %.0f s -> %s" % (time.time()-t0, dest))
 
