@@ -36,6 +36,19 @@ def patch(rom, path):
                 part = out[src:src + size]; out += part; size -= len(part); src += len(part)
     return bytes(out)
 
+def add_options(p):
+    """remix.ini from before the renderheight/renderwidth options: they are added, with the size it had; the rest stays"""
+    with open(p, encoding='utf-8', errors='replace') as f: lines = f.read().split('\n')
+    if any(l.strip().startswith('renderheight') for l in lines): return
+    k = 1; keep = []
+    for l in lines:
+        if l.strip().startswith('renderscale'):
+            try: k = max(1, int(l.replace('=', ' ').split()[1]))
+            except (IndexError, ValueError): pass
+        elif l.strip(): keep.append(l.rstrip())
+    with open(p, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(['renderheight=%d' % (240 * k), 'renderwidth=%d' % (320 * k), 'stretch=0', 'border=1'] + keep) + '\n')
+
 def build(rom_path, data_dir, dest, log):
     size = os.path.getsize(rom_path)
     if size == REMIX_SIZE:
@@ -65,5 +78,5 @@ def build(rom_path, data_dir, dest, log):
         log("  remix.z64 written (62.5 MB)")
     for n in ('Smash Remix.arm', 'remix.ini', 'README.txt'):
         p = os.path.join(dest, n)
-        if n != 'remix.ini' or not os.path.exists(p):    # keep the user's own edits
-            shutil.copy2(os.path.join(data_dir, n), p)
+        if n == 'remix.ini' and os.path.exists(p): add_options(p)    # keep the user's own edits
+        else: shutil.copy2(os.path.join(data_dir, n), p)

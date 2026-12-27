@@ -11,7 +11,10 @@ To change any of this use the Controls tab of the AGSP Game Tool (it writes butt
 Files: Smash Remix.arm, remix.z64 (the mod's ROM, made on your PC from your own ROM), remix.ini, saves (your progress: keep it).
 
 remix.ini, one per line:
-  renderscale=1    2 draws the picture at 640x480: sharper, slower
+  renderheight=240 lines the picture is drawn with: 240, 480 or 720. More is sharper, and more work for the console
+  renderwidth=320  how wide it is drawn (320 with 240, 640 with 480); 0: as wide as it is shown, the sharpest
+  stretch=0        1: the picture fills the whole television, 0: the N64's shape, with black at the sides
+  border=1         0: without the black edge the game leaves around its picture
   perf=1           the processor stays at full speed while the game runs
   frameskip=2      how many pictures in a row may be left out so the game keeps its speed (0: none)
   runhelp=1        0: the game's own, stricter timing for starting a run

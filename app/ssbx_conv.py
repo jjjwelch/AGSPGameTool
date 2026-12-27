@@ -84,7 +84,9 @@ def build(rom_path, data_dir, out_dir, work_dir, jobs=None, log=print, cancel=No
     with open(os.path.join(dst, 'disc.id'), 'w', encoding='ascii', newline='\n') as f:
         f.write("SSB-X %s\n" % h.hexdigest()[:16])
     for n in ('Super Smash Bros.arm', 'ssbx.ini', 'README.txt'):
-        shutil.copy2(os.path.join(data_dir, n), os.path.join(out_dir, n))
+        p = os.path.join(out_dir, n)
+        if n == 'ssbx.ini' and os.path.exists(p) and 'renderheight' in open(p, encoding='utf-8', errors='replace').read(): continue   # keep the user's own edits
+        shutil.copy2(os.path.join(data_dir, n), p)
     shutil.rmtree(tree, ignore_errors=True)
     nf = len(os.listdir(dst)); mb = sum(os.path.getsize(os.path.join(dst, n)) for n in os.listdir(dst)) / 1048576.0
     log("  %d data files, %.1f MB" % (nf, mb))
