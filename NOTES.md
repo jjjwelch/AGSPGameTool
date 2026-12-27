@@ -15,5 +15,5 @@ ROM with SHA-1 aceb63b18ebcd0ad36bf0470768d897e81f2d6f8. If the mod is rebuilt, 
 Release zip: this repo without .git, build-tools, NOTES.md and the .whl, plus python/ and app/data/doom64/static from the previous zip.
 
 build-tools/loading: the console's own "LOADING..." picture (logo.bmp, taken from the firmware's resource block) and
-make_picture.py, which turns it into loading_picture.h for the ports' own start-up code. In the tool so far: Super Mario 64.
-Banjo-Kazooie and Smash Remix have it in their repos; their builds for the tool wait on the branch loading-picture-wip.
+make_picture.py, which turns it into loading_picture.h for the ports' own start-up code. In the tool so far: Super Mario 64,
+Banjo-Kazooie, Smash Remix.
