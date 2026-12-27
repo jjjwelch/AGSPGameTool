@@ -34,7 +34,7 @@ GAME_ACTIONS = {
     'remix': (STD + ['sel'], {'a': "attack", 'b': "special", 'z': "shield", 'r': "grab", 'l': "taunt", 'start': "pause", 'cu': "jump (A in menus)", 'cd': "jump",
                               'sel': "smash attack (attack + a stick flick the way you hold, or face)"}),
     'dkr':  (STD + ['sel'], {'a': "accelerate", 'b': "brake / reverse", 'start': "pause", 'sel': "menu"}),
-    'bk':   (STD + ['sel'], {'a': "jump", 'b': "attack", 'z': "crouch", 'start': "pause", 'sel': "free camera, if on"}),
+    'bk':   (STD + ['sel'], {'a': "jump", 'b': "attack", 'z': "crouch", 'start': "pause", 'sel': "tap: camera menu"}),
     'mk64': (STD + ['sel'], {'a': "accelerate", 'b': "brake", 'start': "pause", 'sel': "extra"}),
     'mm':   (['a', 'b', 'z', 'l', 'r', 'start', 'cu', 'cd', 'cl', 'cr', 'du', 'dd', 'dl', 'dr', 'sel'], {'a': "action", 'b': "sword", 'z': "target", 'start': "pause"}),
     'oot':  (['a', 'b', 'z', 'l', 'r', 'start', 'cu', 'cd', 'cl', 'cr', 'du', 'dd', 'dl', 'dr', 'sel'], {'a': "action", 'b': "sword", 'z': "target", 'start': "pause"}),

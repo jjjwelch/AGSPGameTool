@@ -64,9 +64,10 @@ Super Mario 64 options
           the game .arm containing just a number (e.g. 360 for faster, 480 for sharper).
 
 Banjo-Kazooie options
-  Camera: "Original camera" (default) or "Free camera (Select + D-pad)", which swings the camera around Banjo.
-          It is the line  freelook=0 / 1  in bk.ini on the SD card, so you can change it later. bk.ini also has
-          freelook_invert_x / freelook_invert_y, followcam, and renderwidth / renderheight (480 x 360 by default, stretched
+  Camera: the one the game starts with, "Stock camera" (default) or "Free camera (right stick)". While playing, tap Select for the
+          camera menu to change it; the game remembers it (the line  freelook=0 / 1  in bk.ini on the SD card). Converting the
+          game again sets it back to what is picked here. bk.ini also has  freelook_invert_x / freelook_invert_y  (1 = the other way round)
+          and renderwidth / renderheight (480 x 360 by default, stretched
           to the whole screen; 640 x 480 is sharper but dips below 30 fps in busy places; dynres=1 lets the picture grow
           to that size when the game has time and shrink when it does not).
           The first run also writes shaders.txt next to the game: the graphics programs the game needed that were not on

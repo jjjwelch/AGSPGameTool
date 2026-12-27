@@ -21,7 +21,7 @@ Banjo's A is the bottom face button and B the left one on a standard pad.
     D-Pad Down         D-pad down
     D-Pad Left         D-pad left
     D-Pad Right        D-pad right
-    Select (extra)     View  [free camera, if on]
+    Select (extra)     View  [tap: camera menu]
 
   PlayStation 4 / 5 pad
     moves (N64 stick)  left stick
@@ -39,7 +39,7 @@ Banjo's A is the bottom face button and B the left one on a standard pad.
     D-Pad Down         D-pad down
     D-Pad Left         D-pad left
     D-Pad Right        D-pad right
-    Select (extra)     Share / Create  [free camera, if on]
+    Select (extra)     Share / Create  [tap: camera menu]
 
   The console's own pad
     moves (N64 stick)  the stick
@@ -57,12 +57,24 @@ Banjo's A is the bottom face button and B the left one on a standard pad.
     D-Pad Down         Stick down
     D-Pad Left         Stick left
     D-Pad Right        Stick right
-    Select (extra)     (nothing)  [free camera, if on]
+    Select (extra)     (nothing)  [tap: camera menu]
 
 On pads with a right stick, that stick presses the C buttons too.
-If you turned the free camera on in the tool, Select / Back / View + the D-pad swings the camera around Banjo.
+
+Camera menu
+  Tap Select (Back / View / Share / Create, or Select on the console's own pad) while playing: the game stops, and you pick FREE CAMERA or
+  STOCK CAMERA with the stick and A. The choice is kept for the next time (freelook= in bk.ini).
+  Free camera: the right stick turns the camera around Banjo; Select + the D-pad does too, and on the console's own pad Select + its stick.
+  The C buttons that are real buttons work as before (look around, zoom, turn). While Banjo crouches the right stick is the C buttons
+  again, for eggs, Wonderwing and the Talon Trot.
+  Stock camera: the game's own, with the right stick as the C buttons.
+
+Leaving the game
+  The screen stays on (black) until RetroArch is back. exit.log says how that went: send it along if the screen stays dark.
 
 bk.ini
+  freelook                     the camera: 1 free, 0 the game's own (the camera menu changes it).
+  native=1                     draws with the console's own code; 0 = the old way (slower), to compare if something looks wrong.
   renderwidth / renderheight   the size the game is drawn at (480 x 360 by default, stretched to the whole screen). 640 x 480 is
                                sharper but drops below 30 fps in busy places.
   dynres=1                     the picture starts at renderwidth x renderheight and shrinks (down to dynmin wide) only while
@@ -72,4 +84,4 @@ bk.ini
   audiolatency                 raise it if the sound crackles.
   log=1                        writes bk.log (the speed every 10 seconds and any errors); the last run is kept as bk.prev.log.
   The other lines are speed experiments: leave them as they are unless asked.
-shaders.txt (made by the game)  graphics programs the game needed that were not built at start; the next start builds them up front.
+shaders.txt, nshaders.txt (made by the game)  graphics programs the game needed that were not built at start; the next start builds them up front.

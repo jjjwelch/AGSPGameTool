@@ -101,7 +101,7 @@ def run(C):
     out = tk.StringVar(value=S.get('out') or os.path.join(os.path.expanduser('~'), 'Desktop', 'ConsoleSD'))
     labels = {'sm64': 'Super Mario 64 (US) ROM', 'ssb': 'Super Smash Bros. (US) ROM', 'dkr': 'Diddy Kong Racing (US, v1.0 or v1.1) ROM', 'remix': 'Smash Remix: your Super Smash Bros. (US) ROM',
               'bk': 'Banjo-Kazooie (US, Rev 1) ROM', 'mk64': 'Mario Kart 64 (US, v1.0) ROM', 'oot': 'Legend of Zelda Ocarina of Time (US, Rev 2 / 1.2) ROM', 'doom64': 'Doom 64 (US, v1.0 or v1.1) ROM', 'mm': "Legend of Zelda Majora's Mask (US, 1.0) ROM", 'sf64': 'Star Fox 64 (US, v1.1) ROM'}
-    CAMERAS = {'bk': ("Banjo-Kazooie camera", "Free camera (Select + D-pad)", "Original camera", 'stock')}
+    CAMERAS = {'bk': ("Banjo-Kazooie camera", "Free camera (right stick)", "Stock camera", 'stock')}
     camvars = {k: tk.StringVar(value=S.get('cams', {}).get(k, CAMERAS[k][3])) for k in CAMERAS}
     ttk.Label(games_tab, text="Pick your own ROM for each game you want (leave a row empty to skip it).", style='Head.TLabel').grid(row=0, column=0, columnspan=3, sticky='w', **pad)
     r = 1

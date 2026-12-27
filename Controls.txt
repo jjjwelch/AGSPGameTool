@@ -62,7 +62,7 @@ Some games add extras of their own on top of these (the Smash flick, Mario's Pup
     D-Pad Down         D-pad down
     D-Pad Left         D-pad left
     D-Pad Right        D-pad right
-    Select (extra)     View  [free camera, if on]
+    Select (extra)     View  [tap: camera menu]
 
   PlayStation 4 / 5 pad
     moves (N64 stick)  left stick
@@ -80,7 +80,7 @@ Some games add extras of their own on top of these (the Smash flick, Mario's Pup
     D-Pad Down         D-pad down
     D-Pad Left         D-pad left
     D-Pad Right        D-pad right
-    Select (extra)     Share / Create  [free camera, if on]
+    Select (extra)     Share / Create  [tap: camera menu]
 
   The console's own pad
     moves (N64 stick)  the stick
@@ -98,7 +98,7 @@ Some games add extras of their own on top of these (the Smash flick, Mario's Pup
     D-Pad Down         Stick down
     D-Pad Left         Stick left
     D-Pad Right        Stick right
-    Select (extra)     (nothing)  [free camera, if on]
+    Select (extra)     (nothing)  [tap: camera menu]
 
 == Diddy Kong Racing ==
   Xbox, Switch Pro and other standard pads

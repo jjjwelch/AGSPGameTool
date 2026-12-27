@@ -80,7 +80,7 @@ def build(rom_path, data_dir, dest, log, freelook=False):
     if os.path.exists(stale): os.remove(stale)                                          # reads buttons.txt now, not this
     if freelook is not None:
         set_ini_key(os.path.join(dest, 'bk.ini'), 'freelook', 1 if freelook else 0)
-        log("  camera: %s" % ("free (Select + D-pad swings it around Banjo)" if freelook else "original"))
+        log("  camera: %s (tap Select in the game to change it)" % ("free" if freelook else "stock"))
 
 def set_ini_key(path, key, value):
     lines = open(path).read().splitlines() if os.path.exists(path) else []
