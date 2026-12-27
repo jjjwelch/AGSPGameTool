@@ -259,14 +259,15 @@ Some games add extras of their own on top of these (the Smash flick, Mario's Pup
     L                  (nothing)
     R                  LT (trigger) or RT (trigger)  [grab]
     Start              Menu  [pause]
-    C-Up               A or Right stick up  [jump]
-    C-Down             Y or Right stick down  [jump]
-    C-Left             Right stick left
-    C-Right            Right stick right
+    C-Up               A  [jump (A in menus)]
+    C-Down             (nothing)  [jump]
+    C-Left             (nothing)
+    C-Right            (nothing)
     D-Pad Up           D-pad up
     D-Pad Down         D-pad down
     D-Pad Left         D-pad left
     D-Pad Right        D-pad right
+    Select (extra)     Y  [smash attack (attack + a stick flick the way you hold, or face)]
 
   PlayStation 4 / 5 pad
     moves (N64 stick)  left stick
@@ -276,14 +277,15 @@ Some games add extras of their own on top of these (the Smash flick, Mario's Pup
     L                  (nothing)
     R                  L2 (trigger) or R2 (trigger)  [grab]
     Start              Options  [pause]
-    C-Up               Cross or Right stick up  [jump]
-    C-Down             Triangle or Right stick down  [jump]
-    C-Left             Right stick left
-    C-Right            Right stick right
+    C-Up               Cross  [jump (A in menus)]
+    C-Down             (nothing)  [jump]
+    C-Left             (nothing)
+    C-Right            (nothing)
     D-Pad Up           D-pad up
     D-Pad Down         D-pad down
     D-Pad Left         D-pad left
     D-Pad Right        D-pad right
+    Select (extra)     Triangle  [smash attack (attack + a stick flick the way you hold, or face)]
 
   The console's own pad
     moves (N64 stick)  the stick
@@ -293,7 +295,7 @@ Some games add extras of their own on top of these (the Smash flick, Mario's Pup
     L                  (nothing)
     R                  Trigger (R bumper)  [grab]
     Start              Start  [pause]
-    C-Up               (nothing)  [jump]
+    C-Up               (nothing)  [jump (A in menus)]
     C-Down             (nothing)  [jump]
     C-Left             (nothing)
     C-Right            (nothing)
@@ -301,6 +303,62 @@ Some games add extras of their own on top of these (the Smash flick, Mario's Pup
     D-Pad Down         Stick down
     D-Pad Left         Stick left
     D-Pad Right        Stick right
+    Select (extra)     (nothing)  [smash attack (attack + a stick flick the way you hold, or face)]
+
+== Smash Remix ==
+  Xbox, Switch Pro and other standard pads
+    moves (N64 stick)  left stick
+    A                  X  [attack]
+    B                  B  [special]
+    Z                  LT (trigger) or RT (trigger)  [shield]
+    L                  LB  [taunt]
+    R                  RB  [grab]
+    Start              Menu  [pause]
+    C-Up               A  [jump (A in menus)]
+    C-Down             (nothing)  [jump]
+    C-Left             (nothing)
+    C-Right            (nothing)
+    D-Pad Up           D-pad up
+    D-Pad Down         D-pad down
+    D-Pad Left         D-pad left
+    D-Pad Right        D-pad right
+    Select (extra)     Y  [smash attack (attack + a stick flick the way you hold, or face)]
+
+  PlayStation 4 / 5 pad
+    moves (N64 stick)  left stick
+    A                  Square  [attack]
+    B                  Circle  [special]
+    Z                  L2 (trigger) or R2 (trigger)  [shield]
+    L                  L1  [taunt]
+    R                  R1  [grab]
+    Start              Options  [pause]
+    C-Up               Cross  [jump (A in menus)]
+    C-Down             (nothing)  [jump]
+    C-Left             (nothing)
+    C-Right            (nothing)
+    D-Pad Up           D-pad up
+    D-Pad Down         D-pad down
+    D-Pad Left         D-pad left
+    D-Pad Right        D-pad right
+    Select (extra)     Triangle  [smash attack (attack + a stick flick the way you hold, or face)]
+
+  The console's own pad
+    moves (N64 stick)  the stick
+    A                  A button  [attack]
+    B                  B (top of stick)  [special]
+    Z                  Menu (L bumper)  [shield]
+    L                  Select  [taunt]
+    R                  Trigger (R bumper)  [grab]
+    Start              Start  [pause]
+    C-Up               (nothing)  [jump (A in menus)]
+    C-Down             (nothing)  [jump]
+    C-Left             (nothing)
+    C-Right            (nothing)
+    D-Pad Up           Stick up
+    D-Pad Down         Stick down
+    D-Pad Left         Stick left
+    D-Pad Right        Stick right
+    Select (extra)     (nothing)  [smash attack (attack + a stick flick the way you hold, or face)]
 
 == Ocarina of Time ==
   Xbox, Switch Pro and other standard pads

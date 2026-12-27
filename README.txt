@@ -9,6 +9,10 @@ Games supported (US releases):
       original source: https://github.com/sm64-port/sm64-port
   - Super Smash Bros. (US v1.0, 16 MB, SHA-1 e2929e10fccc0aa84e5776227e798abc07cedabf)  - SSB-X port
       original source: https://github.com/Team-Resurgent/SSB-X
+  - Smash Remix (the Super Smash Bros. mod, a game of its own)  - recompiled for the console
+      original source: https://github.com/JSsixtyfour/smashremix
+      (pick the same Super Smash Bros. (US v1.0) ROM again: the mod's patch comes with this program and makes the Smash Remix ROM
+       from it in a few seconds. A ready-made Smash Remix ROM works too if it is that exact version, SHA-1 aceb63b18ebcd0ad36bf0470768d897e81f2d6f8.)
   - Diddy Kong Racing (US v1.0 SHA-1 0cb115d8716dbbc2922fda38e533b9fe63bb9670, or v1.1 SHA-1 6d96743d46f8c0cd0edb0ec5600b003c89b93755; 12 MB)
       original source: https://github.com/Team-Resurgent/Diddy-Kong-Racing-X
   - Banjo-Kazooie (US Rev 1, 16 MB, SHA-1 ded6ee166e740ad1bc810fd678a84b48e245ab80)  - Banjo-Kazooie-X / Lighthouse port
@@ -49,7 +53,7 @@ How to use (Windows 10/11, 64-bit)
      In RetroArch: Load Content -> Games/Native/<game>/<name>.arm
      Exit a game: hold Home ~1 second.   Needs firmware v251 or newer.
 
-Command line (same thing, no window):
+Command line (same thing, no window; Smash Remix is  --remix "C:\roms\smash.z64"):
   Convert-CLI.bat --rom "C:\roms\sm64.z64" --rom "C:\roms\smash.z64" --camera free --out E:\
 
 Super Mario 64 options
@@ -75,6 +79,7 @@ What gets written
   Games\Native\Banjo-Kazooie\    Banjo-Kazooie.arm  bk.o2r  lighthouse.o2r  bk.ini  README.txt
   Games\Native\Super Mario 64\    Super Mario 64.arm  sm64.ini  README.txt
   Games\Native\Super Smash Bros\  Super Smash Bros.arm  ssbx.ini  joymap.txt  README.txt  data\ (91 files, ~49 MB)
+  Games\Native\Smash Remix\  Smash Remix.arm  remix.z64 (62.5 MB)  remix.ini  README.txt  saves\ (your progress; never touched)
   Games\Native\Diddy Kong Racing\  Diddy Kong Racing.arm  dkr.ini  joymap.txt  README.txt  data\ (2 files, ~11 MB)
   Games\Native\README.txt
 A buttons.txt appears next to a game only when you remapped it. Existing .ini files (and Smash's / Diddy Kong Racing's joymap.txt) are kept if you already edited them.

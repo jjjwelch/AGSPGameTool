@@ -12,11 +12,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 DATA = os.path.join(HERE, 'data')
 import webbrowser
-import sm64_conv, ssbx_conv, dkr_conv, bk_conv, mk64_conv, oot_conv, doom64_conv, mm_conv, sf64_conv
+import sm64_conv, ssbx_conv, dkr_conv, bk_conv, mk64_conv, oot_conv, doom64_conv, mm_conv, sf64_conv, remix_conv
 
 LINKS = {
     'sm64': 'https://github.com/sm64-port/sm64-port',
     'ssb':  'https://github.com/Team-Resurgent/SSB-X',
+    'remix': 'https://github.com/JSsixtyfour/smashremix',
     'dkr':  'https://github.com/Team-Resurgent/Diddy-Kong-Racing-X',
     'bk':   'https://github.com/Team-Resurgent/Banjo-Kazooie-X',
     'mk64': 'https://github.com/Team-Resurgent/Mario-Kart-64-X',
@@ -29,6 +30,7 @@ LINKS = {
 GAMES = {
     'sm64': ('Super Mario 64', 8*1024*1024),
     'ssb':  ('Super Smash Bros', 16*1024*1024),
+    'remix': ('Smash Remix', remix_conv.REMIX_SIZE),          # (made from the Super Smash Bros. ROM, or that ROM itself)
     'dkr':  ('Diddy Kong Racing', 12*1024*1024),
     'bk':   ('Banjo-Kazooie', 16*1024*1024),
     'mk64': ('Mario Kart 64', 12*1024*1024),
@@ -81,6 +83,8 @@ def convert_one(kind, rom, out_root, log, cancel=None, opts=None):
         for f in ('sm64.ini', 'README.txt'):
             if f == 'README.txt' or not os.path.exists(os.path.join(dest, f)):     # keep the user's own edits to the ini
                 shutil.copy2(os.path.join(d, f), os.path.join(dest, f))
+    elif kind == 'remix':
+        remix_conv.build(rom, os.path.join(DATA, 'remix'), dest, log)
     elif kind == 'dkr':
         dkr_conv.build(rom, os.path.join(DATA, 'dkr'), dest, log)
     elif kind == 'mk64':
@@ -111,7 +115,7 @@ def convert_one(kind, rom, out_root, log, cancel=None, opts=None):
 # ---- settings (theme, folders, custom pad mappings) and joymap.txt ---------------------------------------------------
 SETTINGS = os.path.join(os.path.expanduser('~'), '.agsp_game_tool.json')
 _OLD_SETTINGS = os.path.join(os.path.expanduser('~'), '.console_native_converter.json')       # the tool's old name
-BUTTONS_DIR = {'sm64': 'sm64', 'ssb': 'ssbx', 'dkr': 'dkr', 'bk': 'bk', 'mk64': 'mk64', 'oot': 'oot', 'doom64': 'doom64', 'mm': 'mm'}
+BUTTONS_DIR = {'sm64': 'sm64', 'ssb': 'ssbx', 'remix': 'remix', 'dkr': 'dkr', 'bk': 'bk', 'mk64': 'mk64', 'oot': 'oot', 'doom64': 'doom64', 'mm': 'mm'}
 
 def load_settings():
     for path in (SETTINGS, _OLD_SETTINGS):
@@ -154,6 +158,7 @@ def cli(argv):
     ap = argparse.ArgumentParser(description="Convert your own ROMs into console Native-launcher game folders (AGSP Game Tool).")
     ap.add_argument('--rom', action='append', default=[], help="a ROM file (SM64 US or Doom 64 8 MB, DKR or Mario Kart 64 US 12 MB, SSB64 or Banjo-Kazooie US 16 MB; game is detected automatically); repeat for each game")
     ap.add_argument('--sm64'); ap.add_argument('--ssb'); ap.add_argument('--dkr'); ap.add_argument('--bk'); ap.add_argument('--mk64'); ap.add_argument('--oot'); ap.add_argument('--doom64'); ap.add_argument('--mm'); ap.add_argument('--sf64')
+    ap.add_argument('--remix', help="Smash Remix: your Super Smash Bros. (US) ROM, or the Smash Remix ROM")
     ap.add_argument('--custom-buttons', '--custom-joymap', dest='custom_buttons', action='store_true', help="write the button mappings saved by the Controls tab (buttons.txt) into the converted games")
     ap.add_argument('--camera', choices=['free', 'stock'], help="ignored (the console build has the original camera only)")
     ap.add_argument('--bk-camera', dest='bk_camera', choices=['free', 'stock'], help="Banjo-Kazooie camera: free (Select + D-pad swings it, off by default) or stock (original)")
@@ -169,9 +174,10 @@ def cli(argv):
     if a.doom64: jobs.append(('doom64', a.doom64))
     if a.mm: jobs.append(('mm', a.mm))
     if a.sf64: jobs.append(('sf64', a.sf64))
+    if a.remix: jobs.append(('remix', a.remix))
     for r in a.rom:
         k = identify(r)
-        if not k: ap.error("%s: not an 8 MB (Super Mario 64 or Doom 64), 12 MB (Diddy Kong Racing, Mario Kart 64 or Star Fox 64), 16 MB (Super Smash Bros. or Banjo-Kazooie) or 32 MB (Ocarina of Time or Majora's Mask) ROM" % r)
+        if not k: ap.error("%s: not an 8 MB (Super Mario 64 or Doom 64), 12 MB (Diddy Kong Racing, Mario Kart 64 or Star Fox 64), 16 MB (Super Smash Bros. or Banjo-Kazooie) 32 MB (Ocarina of Time or Majora's Mask) or 62.5 MB (Smash Remix) ROM" % r)
         jobs.append((k, r))
     if not jobs: ap.error("give at least one ROM")
     opts = {'camera': a.camera, 'bk_camera': a.bk_camera}

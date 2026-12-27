@@ -6,7 +6,7 @@ sys.path.insert(0, here)
 import controls
 
 NAMES = [('sm64', "Super Mario 64"), ('bk', "Banjo-Kazooie"), ('dkr', "Diddy Kong Racing"), ('mk64', "Mario Kart 64"),
-         ('sf64', "Star Fox 64"), ('ssb', "Super Smash Bros."), ('oot', "Ocarina of Time"), ('mm', "Majora's Mask"), ('doom64', "Doom 64")]
+         ('sf64', "Star Fox 64"), ('ssb', "Super Smash Bros."), ('remix', "Smash Remix"), ('oot', "Ocarina of Time"), ('mm', "Majora's Mask"), ('doom64', "Doom 64")]
 
 def main():
     out = ["Built-in controls",

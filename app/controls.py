@@ -31,6 +31,8 @@ GAME_ACTIONS = {
     'sf64': (['a', 'b', 'z', 'l', 'r', 'start', 'cu', 'cd', 'cl', 'cr'], {'a': "shoot", 'b': "bomb", 'start': "pause"}),
     'ssb':  (STD + ['sel'], {'a': "attack", 'b': "special", 'z': "shield", 'r': "grab", 'start': "pause", 'cu': "jump (A in menus)", 'cd': "jump",
                              'sel': "smash attack (attack + a stick flick the way you hold, or face)"}),
+    'remix': (STD + ['sel'], {'a': "attack", 'b': "special", 'z': "shield", 'r': "grab", 'l': "taunt", 'start': "pause", 'cu': "jump (A in menus)", 'cd': "jump",
+                              'sel': "smash attack (attack + a stick flick the way you hold, or face)"}),
     'dkr':  (STD + ['sel'], {'a': "accelerate", 'b': "brake / reverse", 'start': "pause", 'sel': "menu"}),
     'bk':   (STD + ['sel'], {'a': "jump", 'b': "attack", 'z': "crouch", 'start': "pause", 'sel': "free camera, if on"}),
     'mk64': (STD + ['sel'], {'a': "accelerate", 'b': "brake", 'start': "pause", 'sel': "extra"}),
@@ -191,6 +193,12 @@ def _defaults():
         'ps4': dict(_cat({'a': 'j0', 'b': 'j1', 'z': 'j8 j9', 'r': 'lt rt', 'start': 'j7', 'cu': 'j3', 'sel': 'j14'}, _PSDP), stick='left'),
         'console': dict(_cat({'a': 'j1', 'b': 'j3', 'z': 'j17', 'r': 'j0', 'start': 'j6'}, _HAT), stick='hat'),
     }
+    # Smash Remix: the same ideas, with L2/R2 = Z (shield), L1 = L, R1 = R (grab)  (the port's runtime/platform/padmap_default.inc)
+    D['remix'] = {
+        'pad': dict(_cat({'a': 'x', 'b': 'b', 'z': 'lt rt', 'l': 'lb', 'r': 'rb', 'start': 'start', 'cu': 'a', 'sel': 'y'}, _DP), stick='left'),
+        'ps4': dict(_cat({'a': 'j0', 'b': 'j1', 'z': 'lt rt', 'l': 'j8', 'r': 'j9', 'start': 'j7', 'cu': 'j3', 'sel': 'j14'}, _PSDP), stick='left'),
+        'console': dict(_cat({'a': 'j1', 'b': 'j3', 'z': 'j17', 'l': 'j7', 'r': 'j0', 'start': 'j6'}, _HAT), stick='hat'),
+    }
     return D
 
 DEFAULTS = _defaults()
@@ -233,7 +241,7 @@ def buttons_text(game, sections):
         lines.append("[%s]   # %s" % (sec, titles[sec]))
         lines.append("stick = %s" % s.get('stick', 'left'))
         if game == 'doom64' and sec != 'console': lines.append("stick2 = right")
-        if game == 'ssb': lines.append("stick2 = %s" % ('none' if sec == 'console' else 'right'))     # the right stick smashes
+        if game in ('ssb', 'remix'): lines.append("stick2 = %s" % ('none' if sec == 'console' else 'right'))     # the right stick smashes
         if game == 'sm64': lines.append("stick2 = %s" % ('none' if sec == 'console' else 'right'))      # what turns the Puppycam camera
         for a in (DOOM_ORDER if game == 'doom64' else ACTIONS):
             if a not in acts: continue
