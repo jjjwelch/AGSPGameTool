@@ -11,17 +11,19 @@ Banjo's A is the bottom face button and B the left one on a standard pad.
     B                  X  [attack]
     Z                  LT (trigger) or RT (trigger)  [crouch]
     L                  (nothing)
-    R                  RB
+    R                  Right stick click  [camera behind Banjo]
     Start              Menu  [pause]
     C-Up               Y or Right stick up
     C-Down             B or Right stick down
-    C-Left             Right stick left or LB
+    C-Left             Right stick left
     C-Right            Right stick right
     D-Pad Up           D-pad up
     D-Pad Down         D-pad down
     D-Pad Left         D-pad left
     D-Pad Right        D-pad right
     Select (extra)     View  [tap: camera menu]
+    Talon Trot (extra) LB  [for as long as it is held]
+    Beak Barge (extra) RB  [R while flying or swimming]
 
   PlayStation 4 / 5 pad
     moves (N64 stick)  left stick
@@ -29,17 +31,19 @@ Banjo's A is the bottom face button and B the left one on a standard pad.
     B                  Square  [attack]
     Z                  L2 (trigger) or R2 (trigger)  [crouch]
     L                  (nothing)
-    R                  R1
+    R                  Right stick click  [camera behind Banjo]
     Start              Options  [pause]
     C-Up               Triangle or Right stick up
     C-Down             Circle or Right stick down
-    C-Left             Right stick left or L1
+    C-Left             Right stick left
     C-Right            Right stick right
     D-Pad Up           D-pad up
     D-Pad Down         D-pad down
     D-Pad Left         D-pad left
     D-Pad Right        D-pad right
     Select (extra)     Share / Create  [tap: camera menu]
+    Talon Trot (extra) L1  [for as long as it is held]
+    Beak Barge (extra) R1  [R while flying or swimming]
 
   The console's own pad
     moves (N64 stick)  the stick
@@ -47,7 +51,7 @@ Banjo's A is the bottom face button and B the left one on a standard pad.
     B                  B (top of stick)  [attack]
     Z                  Trigger (R bumper)  [crouch]
     L                  (nothing)
-    R                  Menu (L bumper)
+    R                  Menu (L bumper)  [camera behind Banjo]
     Start              Start  [pause]
     C-Up               Stick up + Select
     C-Down             Stick down + Select
@@ -58,14 +62,22 @@ Banjo's A is the bottom face button and B the left one on a standard pad.
     D-Pad Left         Stick left
     D-Pad Right        Stick right
     Select (extra)     (nothing)  [tap: camera menu]
+    Talon Trot (extra) (nothing)  [for as long as it is held]
+    Beak Barge (extra) (nothing)  [R while flying or swimming]
 
 On pads with a right stick, that stick presses the C buttons too.
+
+Move buttons (once Banjo has learned the move)
+  L1 / LB   Talon Trot: from standing or running, no crouch needed. It lasts as long as you hold it, through jumps too.
+  R1 / RB   Beak Barge: hold it for the long one, tap it for the short one. It works out of the Talon Trot as well.
+            While flying or swimming, and until the move is learned, it is the N64's R (tight turns, camera behind Banjo).
+  The old ways (crouch + C-Left, crouch + B) work as before. The Controls tab of the tool can put both on other buttons.
 
 Camera menu
   Tap Select (Back / View / Share / Create, or Select on the console's own pad) while playing: the game stops, and you pick FREE CAMERA or
   STOCK CAMERA with the stick and A. The choice is kept for the next time (freelook= in bk.ini).
   Free camera: the right stick turns the camera around Banjo; Select + the D-pad does too, and on the console's own pad Select + its stick.
-  The C buttons that are real buttons work as before (look around, zoom, turn). While Banjo crouches the right stick is the C buttons
+  The C buttons that are real buttons work as before (look around, zoom). While Banjo crouches the right stick is the C buttons
   again, for eggs, Wonderwing and the Talon Trot.
   Stock camera: the game's own, with the right stick as the C buttons.
 

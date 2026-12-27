@@ -9,11 +9,12 @@ A line  name = source source ...  puts those pad buttons on that N64 button; a s
 (both held).  A game without a buttons.txt keeps its built-in layout. """
 
 # ---- the N64 buttons: the order is buttons.txt's  (NAMES holds a name for every button any game uses)
-ACTIONS = ['a', 'b', 'z', 'l', 'r', 'start', 'cu', 'cd', 'cl', 'cr', 'du', 'dd', 'dl', 'dr', 'sel']
+ACTIONS = ['a', 'b', 'z', 'l', 'r', 'start', 'cu', 'cd', 'cl', 'cr', 'du', 'dd', 'dl', 'dr', 'sel', 'trot', 'barge']
 NAMES = {'a': "A", 'b': "B", 'z': "Z", 'l': "L", 'r': "R", 'start': "Start",
          'cu': "C-Up", 'cd': "C-Down", 'cl': "C-Left", 'cr': "C-Right",
          'x': "X", 'y': "Y", 'white': "White", 'black': "Black", 'back': "Back", 'lt': "Left trigger", 'rt': "Right trigger", 'ls': "Left stick click", 'rs': "Right stick click",
-         'du': "D-Pad Up", 'dd': "D-Pad Down", 'dl': "D-Pad Left", 'dr': "D-Pad Right", 'sel': "Select (extra)"}
+         'du': "D-Pad Up", 'dd': "D-Pad Down", 'dl': "D-Pad Left", 'dr': "D-Pad Right", 'sel': "Select (extra)",
+         'trot': "Talon Trot (extra)", 'barge': "Beak Barge (extra)"}
 STD = ['a', 'b', 'z', 'l', 'r', 'start', 'cu', 'cd', 'cl', 'cr', 'du', 'dd', 'dl', 'dr']
 
 # Doom 64 is written for an Xbox pad: its "buttons" are that pad's, in this order (buttons.txt names them the same)
@@ -34,7 +35,8 @@ GAME_ACTIONS = {
     'remix': (STD + ['sel'], {'a': "attack", 'b': "special", 'z': "shield", 'r': "grab", 'l': "taunt", 'start': "pause", 'cu': "jump (A in menus)", 'cd': "jump",
                               'sel': "smash attack (attack + a stick flick the way you hold, or face)"}),
     'dkr':  (STD + ['sel'], {'a': "accelerate", 'b': "brake / reverse", 'start': "pause", 'sel': "menu"}),
-    'bk':   (STD + ['sel'], {'a': "jump", 'b': "attack", 'z': "crouch", 'start': "pause", 'sel': "tap: camera menu"}),
+    'bk':   (STD + ['sel', 'trot', 'barge'], {'a': "jump", 'b': "attack", 'z': "crouch", 'start': "pause", 'sel': "tap: camera menu", 'r': "camera behind Banjo",
+                             'trot': "for as long as it is held", 'barge': "R while flying or swimming"}),
     'mk64': (STD + ['sel'], {'a': "accelerate", 'b': "brake", 'start': "pause", 'sel': "extra"}),
     'mm':   (['a', 'b', 'z', 'l', 'r', 'start', 'cu', 'cd', 'cl', 'cr', 'du', 'dd', 'dl', 'dr', 'sel'], {'a': "action", 'b': "sword", 'z': "target", 'start': "pause"}),
     'oot':  (['a', 'b', 'z', 'l', 'r', 'start', 'cu', 'cd', 'cl', 'cr', 'du', 'dd', 'dl', 'dr', 'sel'], {'a': "action", 'b': "sword", 'z': "target", 'start': "pause"}),
@@ -69,7 +71,7 @@ SPOTS = {
         ("l1", "L1", 'j8', 'ps_l1', None, None), ("r1", "R1", 'j9', 'ps_r1', None, None),
         ("l2", "L2 (trigger)", 'lt', 'ps_l2', None, None), ("r2", "R2 (trigger)", 'rt', 'ps_r2', None, None),
         ("share", "Share / Create", 'j6', 'ps_share', 190, 68), ("options", "Options", 'j7', 'ps_options', 384, 68),
-        ("l3", "Left stick click", None, 'ps_left_stick_click', 210, 185), ("r3", "Right stick click", None, 'ps_right_stick_click', 356, 185),
+        ("l3", "Left stick click", 'j10', 'ps_left_stick_click', 210, 185), ("r3", "Right stick click", 'j11', 'ps_right_stick_click', 356, 185),
         ("du", "D-pad up", 'j16', 'ps_dpad_up', 138, 92), ("dd", "D-pad down", 'j19', 'ps_dpad_down', 138, 142),
         ("dl", "D-pad left", 'j17', 'ps_dpad_left', 112, 118), ("dr", "D-pad right", 'j18', 'ps_dpad_right', 164, 118),
         ("lsu", "Left stick up", 'lsu', 'ps_left_stick', None, None), ("lsd", "Left stick down", 'lsd', 'ps_left_stick', None, None),
@@ -143,9 +145,9 @@ def _defaults():
             'console': dict(_cat({'a': 'j1', 'b': 'j3', 'r': 'j17', 'z': 'j0', 'start': 'j6',
                                   'cu': 'hu+j7', 'cd': 'hd+j7', 'cl': 'hl+j7', 'cr': 'hr+j7'}, _HAT), stick='hat'),
         }
-    # Banjo-Kazooie only: C-left on L1 as well (R1 is just R)
-    D['bk']['pad']['cl'] = 'rsl lb'; D['bk']['pad']['r'] = 'rb'
-    D['bk']['ps4']['cl'] = 'rsl j8'; D['bk']['ps4']['r'] = 'j9'
+    # Banjo-Kazooie only: L1 is the Talon Trot, R1 the Beak Barge, R is the right stick's click
+    D['bk']['pad'].update({'trot': 'lb', 'barge': 'rb', 'r': 'rs'})
+    D['bk']['ps4'].update({'trot': 'j8', 'barge': 'j9', 'r': 'j11'})
     D['mk64'] = {
         'pad': dict(_cat({'a': 'a', 'b': 'x', 'z': 'lt rt', 'l': 'lb', 'r': 'rb', 'start': 'start', 'sel': 'back',
                           'cu': 'y rsu', 'cd': 'b rsd'}, _RS, _DP), stick='left'),
@@ -224,6 +226,9 @@ def effective(game, saved):
         for k, v in vals.items():
             if k == 'stick' and isinstance(v, str): d[sec]['stick'] = v
             elif k in d[sec] and isinstance(v, list): d[sec][k] = [str(x) for x in v]
+        if game == 'bk' and 'trot' not in vals:       # saved before L1 and R1 were the two moves: they leave their old places
+            for a, old in (('trot', 'cl'), ('barge', 'r')):
+                d[sec][old] = [t for t in d[sec][old] if t not in d[sec][a]] or default_sections(game)[sec][old]
     return d
 
 def is_custom(game, saved):

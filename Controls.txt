@@ -52,17 +52,19 @@ Some games add extras of their own on top of these (the Smash flick, Mario's Pup
     B                  X  [attack]
     Z                  LT (trigger) or RT (trigger)  [crouch]
     L                  (nothing)
-    R                  RB
+    R                  Right stick click  [camera behind Banjo]
     Start              Menu  [pause]
     C-Up               Y or Right stick up
     C-Down             B or Right stick down
-    C-Left             Right stick left or LB
+    C-Left             Right stick left
     C-Right            Right stick right
     D-Pad Up           D-pad up
     D-Pad Down         D-pad down
     D-Pad Left         D-pad left
     D-Pad Right        D-pad right
     Select (extra)     View  [tap: camera menu]
+    Talon Trot (extra) LB  [for as long as it is held]
+    Beak Barge (extra) RB  [R while flying or swimming]
 
   PlayStation 4 / 5 pad
     moves (N64 stick)  left stick
@@ -70,17 +72,19 @@ Some games add extras of their own on top of these (the Smash flick, Mario's Pup
     B                  Square  [attack]
     Z                  L2 (trigger) or R2 (trigger)  [crouch]
     L                  (nothing)
-    R                  R1
+    R                  Right stick click  [camera behind Banjo]
     Start              Options  [pause]
     C-Up               Triangle or Right stick up
     C-Down             Circle or Right stick down
-    C-Left             Right stick left or L1
+    C-Left             Right stick left
     C-Right            Right stick right
     D-Pad Up           D-pad up
     D-Pad Down         D-pad down
     D-Pad Left         D-pad left
     D-Pad Right        D-pad right
     Select (extra)     Share / Create  [tap: camera menu]
+    Talon Trot (extra) L1  [for as long as it is held]
+    Beak Barge (extra) R1  [R while flying or swimming]
 
   The console's own pad
     moves (N64 stick)  the stick
@@ -88,7 +92,7 @@ Some games add extras of their own on top of these (the Smash flick, Mario's Pup
     B                  B (top of stick)  [attack]
     Z                  Trigger (R bumper)  [crouch]
     L                  (nothing)
-    R                  Menu (L bumper)
+    R                  Menu (L bumper)  [camera behind Banjo]
     Start              Start  [pause]
     C-Up               Stick up + Select
     C-Down             Stick down + Select
@@ -99,6 +103,8 @@ Some games add extras of their own on top of these (the Smash flick, Mario's Pup
     D-Pad Left         Stick left
     D-Pad Right        Stick right
     Select (extra)     (nothing)  [tap: camera menu]
+    Talon Trot (extra) (nothing)  [for as long as it is held]
+    Beak Barge (extra) (nothing)  [R while flying or swimming]
 
 == Diddy Kong Racing ==
   Xbox, Switch Pro and other standard pads
