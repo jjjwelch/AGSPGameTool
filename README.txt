@@ -59,8 +59,8 @@ Command line (same thing, no window; Smash Remix is  --remix "C:\roms\smash.z64"
 Super Mario 64 options
   Camera: chosen in the game. Pause and press R (or Z on the console's own pad) for the PUPPYCAM OPTIONS; the first one,
           "Camera", switches between "Free (Puppycam)" (default) and "Stock (original)" and is remembered.
-  Resolution: the game draws at 480 lines and is scaled to the screen. To change it, edit renderheight in sm64.ini next to
-          the game (e.g. 360 for faster, 720 for the full screen).
+  Resolution: the game draws at the full 1280x720. For a lower one, edit renderheight and renderwidth in sm64.ini next to the
+          game (480 and 640 are the fastest). An sm64.ini that is there already is kept as it is.
 
 Banjo-Kazooie options
   Camera: the one the game starts with, "Stock camera" (default) or "Free camera (right stick)". While playing, tap Select for the

@@ -14,5 +14,4 @@ With a pad that has a right stick, that stick turns the Puppycam camera; with th
 and C-right turn it.
 
 All of the game's pictures, animations and sounds were made from your own ROM on your own PC; do not share this folder.
-Settings: sm64.ini.  Saves: sm64_save_file.bin.  Logs: sm64.log (this run), sm64.prev.log (the last one),
-exit.log (how the way back to RetroArch went).
+Settings: sm64.ini.  Saves: sm64_save_file.bin.

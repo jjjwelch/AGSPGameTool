@@ -77,7 +77,8 @@ def convert_one(kind, rom, out_root, log, cancel=None, opts=None):
     t0 = time.time()
     if kind == 'sm64':
         d = os.path.join(DATA, 'sm64')
-        for stale in ('sm64.arm', 'joymap.txt'):                    # the earlier build's files
+        # the earlier builds' files: the game writes no logs any more
+        for stale in ('sm64.arm', 'joymap.txt', 'sm64.log', 'sm64.prev.log', 'exit.log', 'nshaders.txt', 'shaders.txt'):
             if os.path.exists(os.path.join(dest, stale)): os.remove(os.path.join(dest, stale))
         sm64_conv.build(rom, d, os.path.join(dest, 'Super Mario 64.arm'), log)
         for f in ('sm64.ini', 'README.txt'):
