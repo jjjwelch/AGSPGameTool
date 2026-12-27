@@ -16,7 +16,7 @@ remix.ini, one per line:
   stretch=0        1: the picture fills the whole television, 0: the N64's shape, with black at the sides
   border=1         0: without the black edge the game leaves around its picture
   perf=1           the processor stays at full speed while the game runs
-  frameskip=2      how many pictures in a row may be left out so the game keeps its speed (0: none)
+  frameskip=2      pictures are left out when the console can't keep up, so the game keeps its speed; 0: it slows down instead
   runhelp=1        0: the game's own, stricter timing for starting a run
   audiolat=60      sound card buffer in ms; more if the sound crackles
   holdscreen=1     0: do not keep the screen on between quitting and RetroArch
