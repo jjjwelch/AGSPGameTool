@@ -54,14 +54,13 @@ How to use (Windows 10/11, 64-bit)
      Exit a game: hold Home ~1 second.   Needs firmware v251 or newer.
 
 Command line (same thing, no window; Smash Remix is  --remix "C:\roms\smash.z64"):
-  Convert-CLI.bat --rom "C:\roms\sm64.z64" --rom "C:\roms\smash.z64" --camera free --out E:\
+  Convert-CLI.bat --rom "C:\roms\sm64.z64" --rom "C:\roms\smash.z64" --out E:\
 
 Super Mario 64 options
-  Camera: "Free camera (Puppycam 2)" (default) or "Stock camera" (the original Lakitu camera, C-buttons).
-          It is the line  camera_free 1  (free) or  camera_free 0  (stock)  in sm64config.txt, so you can
-          also change it later by editing that file on the SD card.
-  Resolution: the game now renders at 480 lines by default. To change it, create a text file res.txt next to
-          the game .arm containing just a number (e.g. 360 for faster, 480 for sharper).
+  Camera: chosen in the game. Pause and press R (or Z on the console's own pad) for the PUPPYCAM OPTIONS; the first one,
+          "Camera", switches between "Free (Puppycam)" (default) and "Stock (original)" and is remembered.
+  Resolution: the game draws at 480 lines and is scaled to the screen. To change it, edit renderheight in sm64.ini next to
+          the game (e.g. 360 for faster, 720 for the full screen).
 
 Banjo-Kazooie options
   Camera: the one the game starts with, "Stock camera" (default) or "Free camera (right stick)". While playing, tap Select for the

@@ -160,7 +160,7 @@ def cli(argv):
     ap.add_argument('--sm64'); ap.add_argument('--ssb'); ap.add_argument('--dkr'); ap.add_argument('--bk'); ap.add_argument('--mk64'); ap.add_argument('--oot'); ap.add_argument('--doom64'); ap.add_argument('--mm'); ap.add_argument('--sf64')
     ap.add_argument('--remix', help="Smash Remix: your Super Smash Bros. (US) ROM, or the Smash Remix ROM")
     ap.add_argument('--custom-buttons', '--custom-joymap', dest='custom_buttons', action='store_true', help="write the button mappings saved by the Controls tab (buttons.txt) into the converted games")
-    ap.add_argument('--camera', choices=['free', 'stock'], help="ignored (the console build has the original camera only)")
+    ap.add_argument('--camera', choices=['free', 'stock'], help="ignored (Super Mario 64's camera is chosen in its pause menu)")
     ap.add_argument('--bk-camera', dest='bk_camera', choices=['free', 'stock'], help="Banjo-Kazooie camera: free (Select + D-pad swings it, off by default) or stock (original)")
     ap.add_argument('--out', required=True, help="output folder, e.g. the SD card root (creates Games/Native/...)")
     a = ap.parse_args(argv)
