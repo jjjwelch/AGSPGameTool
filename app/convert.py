@@ -99,7 +99,7 @@ def convert_one(kind, rom, out_root, log, cancel=None, opts=None):
     elif kind == 'oot':
         oot_conv.build(rom, os.path.join(DATA, 'oot'), dest, log, cancel=cancel)
     elif kind == 'bk':
-        bk_conv.build(rom, os.path.join(DATA, 'bk'), dest, log, freelook={'free': True, 'stock': False}.get(opts.get('bk_camera')))
+        bk_conv.build(rom, os.path.join(DATA, 'bk'), dest, log)
     else:
         work = os.path.join(out_root, '_work')
         os.makedirs(work, exist_ok=True)
@@ -162,7 +162,7 @@ def cli(argv):
     ap.add_argument('--remix', help="Smash Remix: your Super Smash Bros. (US) ROM, or the Smash Remix ROM")
     ap.add_argument('--custom-buttons', '--custom-joymap', dest='custom_buttons', action='store_true', help="write the button mappings saved by the Controls tab (buttons.txt) into the converted games")
     ap.add_argument('--camera', choices=['free', 'stock'], help="ignored (Super Mario 64's camera is chosen in its pause menu)")
-    ap.add_argument('--bk-camera', dest='bk_camera', choices=['free', 'stock'], help="Banjo-Kazooie camera: free (Select + D-pad swings it, off by default) or stock (original)")
+    ap.add_argument('--bk-camera', dest='bk_camera', choices=['free', 'stock'], help="ignored (Banjo-Kazooie's camera is chosen in the game: tap Select)")
     ap.add_argument('--out', required=True, help="output folder, e.g. the SD card root (creates Games/Native/...)")
     a = ap.parse_args(argv)
     jobs = []
@@ -181,7 +181,7 @@ def cli(argv):
         if not k: ap.error("%s: not an 8 MB (Super Mario 64 or Doom 64), 12 MB (Diddy Kong Racing, Mario Kart 64 or Star Fox 64), 16 MB (Super Smash Bros. or Banjo-Kazooie) 32 MB (Ocarina of Time or Majora's Mask) or 62.5 MB (Smash Remix) ROM" % r)
         jobs.append((k, r))
     if not jobs: ap.error("give at least one ROM")
-    opts = {'camera': a.camera, 'bk_camera': a.bk_camera}
+    opts = {}
     if a.custom_buttons: opts['pads'] = {k: v for k, v in load_settings().get('pads', {}).items() if k in GAMES}
     return 0 if run_jobs(jobs, a.out, print, opts=opts) else 1
 

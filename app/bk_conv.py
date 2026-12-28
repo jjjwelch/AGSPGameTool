@@ -33,7 +33,7 @@ def title(path):
     elif m != b'\x80\x37\x12\x40': return ''
     return h[0x20:0x34].decode('ascii', 'replace').strip()
 
-def build(rom_path, data_dir, dest, log, freelook=False):
+def build(rom_path, data_dir, dest, log):
     rom = load_rom(rom_path)
     sha = hashlib.sha1(rom).hexdigest()
     if sha != BK_US_REV1_SHA1:
@@ -78,16 +78,3 @@ def build(rom_path, data_dir, dest, log, freelook=False):
         shutil.copy2(os.path.join(data_dir, 'mapassets.txt'), t)
     stale = os.path.join(dest, 'joymap.txt')                                            # the earlier builds' pad file: the game
     if os.path.exists(stale): os.remove(stale)                                          # reads buttons.txt now, not this
-    if freelook is not None:
-        set_ini_key(os.path.join(dest, 'bk.ini'), 'freelook', 1 if freelook else 0)
-        log("  camera: %s (tap Select in the game to change it)" % ("free" if freelook else "stock"))
-
-def set_ini_key(path, key, value):
-    lines = open(path).read().splitlines() if os.path.exists(path) else []
-    out = []; done = False
-    for l in lines:
-        if l.split('=', 1)[0].strip() == key:
-            if not done: out.append("%s=%s" % (key, value)); done = True
-        else: out.append(l)
-    if not done: out.append("%s=%s" % (key, value))
-    open(path, 'w', newline='\n').write("\n".join(out) + "\n")

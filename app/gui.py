@@ -101,8 +101,6 @@ def run(C):
     out = tk.StringVar(value=S.get('out') or os.path.join(os.path.expanduser('~'), 'Desktop', 'ConsoleSD'))
     labels = {'sm64': 'Super Mario 64 (US) ROM', 'ssb': 'Super Smash Bros. (US) ROM', 'dkr': 'Diddy Kong Racing (US, v1.0 or v1.1) ROM', 'remix': 'Smash Remix: your Super Smash Bros. (US) ROM',
               'bk': 'Banjo-Kazooie (US, Rev 1) ROM', 'mk64': 'Mario Kart 64 (US, v1.0) ROM', 'oot': 'Legend of Zelda Ocarina of Time (US, Rev 2 / 1.2) ROM', 'doom64': 'Doom 64 (US, v1.0 or v1.1) ROM', 'mm': "Legend of Zelda Majora's Mask (US, 1.0) ROM", 'sf64': 'Star Fox 64 (US, v1.1) ROM'}
-    CAMERAS = {'bk': ("Banjo-Kazooie camera", "Free camera (right stick)", "Stock camera", 'stock')}
-    camvars = {k: tk.StringVar(value=S.get('cams', {}).get(k, CAMERAS[k][3])) for k in CAMERAS}
     ttk.Label(games_tab, text="Pick your own ROM for each game you want (leave a row empty to skip it).", style='Head.TLabel').grid(row=0, column=0, columnspan=3, sticky='w', **pad)
     r = 1
     linkwidgets = []
@@ -115,13 +113,6 @@ def run(C):
         lk.grid(row=r, column=0, sticky='w', padx=8, pady=0)
         lk.bind('<Button-1>', lambda e, u=C.LINKS[k]: webbrowser.open(u))
         linkwidgets.append(lk); r += 1
-        if k in CAMERAS:
-            lab, a_txt, b_txt, _d = CAMERAS[k]
-            ttk.Label(games_tab, text=lab).grid(row=r, column=0, sticky='w', **pad)
-            cf = ttk.Frame(games_tab); cf.grid(row=r, column=1, columnspan=2, sticky='w', **pad)
-            ttk.Radiobutton(cf, text=a_txt, variable=camvars[k], value='free').pack(side='left')
-            ttk.Radiobutton(cf, text=b_txt, variable=camvars[k], value='stock').pack(side='left', padx=12)
-            r += 1
     ttk.Label(games_tab, text="Output folder (SD card root)").grid(row=r, column=0, sticky='w', **pad)
     ttk.Entry(games_tab, textvariable=out, width=58).grid(row=r, column=1, sticky='ew', **pad)
     ttk.Button(games_tab, text="Browse...", command=lambda: out.set(filedialog.askdirectory() or out.get())).grid(row=r, column=2, **pad)
@@ -388,7 +379,7 @@ def run(C):
         for k, p in jobs:
             if not os.path.isfile(p): messagebox.showerror("Missing file", p); nb.select(games_tab); return
         if not out.get().strip(): messagebox.showerror("Output", "Choose an output folder on the Games tab."); nb.select(games_tab); return
-        opts = {'bk_camera': camvars['bk'].get()}
+        opts = {}
         if use_custom.get():
             opts['pads'] = {k: pads_saved.get(k, {}) for k, _ in jobs}
         persist()
@@ -401,8 +392,8 @@ def run(C):
     log("Nothing is uploaded anywhere; everything runs on this PC. Super Smash Bros. and Mario Kart 64 take several minutes.")
 
     def persist():
-        d = dict(S)
-        d.update(dark=dark.get(), out=out.get(), roms={k: v.get() for k, v in vars_.items()}, cams={k: v.get() for k, v in camvars.items()},
+        d = dict(S); d.pop('cams', None)                    # (the older versions' camera choices)
+        d.update(dark=dark.get(), out=out.get(), roms={k: v.get() for k, v in vars_.items()},
                  pads=pads_saved, spotnum=spotnum, use_custom=use_custom.get(), ctl_game=game.get(), ctl_pad2=pname[pad_var.get()])
         C.save_settings(d)
     root.protocol('WM_DELETE_WINDOW', lambda: (persist(), root.destroy()))

@@ -63,9 +63,9 @@ Super Mario 64 options
           game (480 and 640 are the fastest). An sm64.ini that is there already is kept as it is.
 
 Banjo-Kazooie options
-  Camera: the one the game starts with, "Stock camera" (default) or "Free camera (right stick)". While playing, tap Select for the
-          camera menu to change it; the game remembers it (the line  freelook=0 / 1  in bk.ini on the SD card). Converting the
-          game again sets it back to what is picked here. bk.ini also has  freelook_invert_x / freelook_invert_y  (1 = the other way round)
+  Camera: chosen in the game. While playing, tap Select for the camera menu: "Stock camera" (how it starts) or "Free camera"
+          (right stick). The game remembers it, and converting the game again leaves it alone. bk.ini also has
+          freelook_invert_x / freelook_invert_y  (1 = the other way round)
           and renderwidth / renderheight (480 x 360 by default, stretched
           to the whole screen; 640 x 480 is sharper but dips below 30 fps in busy places; dynres=1 lets the picture grow
           to that size when the game has time and shrink when it does not).
@@ -105,7 +105,7 @@ Both outputs were verified byte-for-byte against the packages previously tested 
 Controls.txt (next to this file) lists every game's built-in layout for each kind of pad.
 
 The window
-  Games    your ROMs, the camera options and the output folder.
+  Games    your ROMs and the output folder.
   Controls full button remapping for every game.  Pick the game and the pad (the console's own pad, a PlayStation 4/5
            pad, an Xbox pad, a Switch Pro pad; the console's own stock joystick has A, B, Menu (left bumper),
            Trigger (right bumper), Start, Select and the stick, and Home leaves the game), click a game button in the list (for the N64 games A, B, Z, L, R, Start, the C buttons,
