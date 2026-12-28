@@ -124,4 +124,6 @@ def build(rom_path, data_dir, dest, log, cancel=None):
     shutil.copy2(os.path.join(data_dir, 'Star Fox 64.arm'), os.path.join(dest, 'Star Fox 64.arm'))
     shutil.copy2(os.path.join(data_dir, 'README.txt'), os.path.join(dest, 'README.txt'))
     t = os.path.join(dest, 'sf64.ini')
-    if not os.path.exists(t): shutil.copy2(os.path.join(data_dir, 'sf64.ini'), t)         # keep the user's own edits
+    # keep the user's own edits; the settings file of the version before the re-write, if nobody changed it, is replaced (it asks for 480 lines)
+    if not os.path.exists(t) or hashlib.md5(open(t, 'rb').read().replace(b'\r', b'')).hexdigest() == '2b0abf67ebf8f12d4a35c9248f3d5c41':
+        shutil.copy2(os.path.join(data_dir, 'sf64.ini'), t)
