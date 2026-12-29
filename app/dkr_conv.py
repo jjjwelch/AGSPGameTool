@@ -7,6 +7,7 @@ ROMS = {   # sha1 -> (label, build, lut slice, data slice)
     '6d96743d46f8c0cd0edb0ec5600b003c89b93755': ('USA v1.1', 'dkr_v80.arm', (0xED0E0, 0xED1B0), (0xED1B0, 0xB8CFD0)),
 }
 SIZE = 12 * 1024 * 1024
+OLD_INI = ('af1aa64803bd139b792e1ae7a94fbe21', '017e220be73885025109fbe8788ba8c9')
 
 def load_rom(path):
     d = open(path, 'rb').read()
@@ -33,7 +34,10 @@ def build(rom_path, data_dir, dest, log):
     with open(os.path.join(dest, 'data', 'assets.lut.bin'), 'wb') as f: f.write(rom[l0:l1])
     with open(os.path.join(dest, 'data', 'assets.bin'), 'wb') as f: f.write(rom[d0:d1])
     shutil.copy2(os.path.join(data_dir, arm), os.path.join(dest, 'Diddy Kong Racing.arm'))
-    for name in ('dkr.ini', 'joymap.txt', 'README.txt'):
-        t = os.path.join(dest, name)
-        if name == 'README.txt' or not os.path.exists(t):      # keep the user's own edits
-            shutil.copy2(os.path.join(data_dir, name), t)
+    shutil.copy2(os.path.join(data_dir, 'README.txt'), os.path.join(dest, 'README.txt'))
+    old = os.path.join(dest, 'joymap.txt')                  # the earlier build's pad file: the game reads buttons.txt now
+    if os.path.exists(old): os.remove(old)
+    # keep the user's own edits; the settings files of the versions before, if nobody changed them, are replaced (the first asks for 480 lines)
+    t = os.path.join(dest, 'dkr.ini')
+    if not os.path.exists(t) or hashlib.md5(open(t, 'rb').read().replace(b'\r', b'')).hexdigest() in OLD_INI:
+        shutil.copy2(os.path.join(data_dir, 'dkr.ini'), t)

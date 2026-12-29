@@ -17,3 +17,8 @@ Release zip: this repo without .git, build-tools, NOTES.md and the .whl, plus py
 build-tools/loading: the console's own "LOADING..." picture (logo.bmp, taken from the firmware's resource block) and
 make_picture.py, which turns it into loading_picture.h for the ports' own start-up code. In the tool so far: Super Mario 64,
 Banjo-Kazooie, Smash Remix.
+
+Diddy Kong Racing: app/data/dkr/dkr_v77.arm (US 1.0) and dkr_v80.arm (US 1.1) are build/arm of jjjwelch/Diddy-Kong-Racing-X-AGSP, branch agsp-arm-port
+(tools/arm/build.py); dkr.ini and README.txt are its tools/arm/package. That repo's tools/arm/build_sdl.sh builds the static SDL2 all the ports are linked with.
+
+Release zip from the previous one: build-tools/release.py PREVIOUS.zip NEW.zip

@@ -1,0 +1,23 @@
+"""release.py PREVIOUS.zip NEW.zip -- the previous release with this repo's files in place of its own (python/ and app/data/doom64/static are only in the zip)."""
+import os, subprocess, sys, zipfile
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def git(*a): return [f for f in subprocess.run(['git', '-C', root] + list(a), capture_output=True, text=True, check=True).stdout.split('\0') if f]
+def ours(f): return not (f.startswith('build-tools/') or f == 'NOTES.md' or f.startswith('.git') or f.endswith('.whl'))
+new = {f for f in git('ls-files', '-z') if ours(f)}
+ever = {f for f in git('log', '--all', '--pretty=format:', '--name-only', '-z') if f}
+ever = {f.strip('\n') for f in ever}
+put = gone = 0
+with zipfile.ZipFile(sys.argv[1]) as a, zipfile.ZipFile(sys.argv[2], 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as b:
+    top = a.namelist()[0].split('/')[0]
+    done = set()
+    for i in a.infolist():
+        f = i.filename[len(top) + 1:]
+        if f in new:
+            p = os.path.join(root, f); d = open(p, 'rb').read(); done.add(f)
+            if d != a.read(i): i = zipfile.ZipInfo.from_file(p, i.filename); i.compress_type = zipfile.ZIP_DEFLATED; put += 1; print('new   ', f)
+            b.writestr(i, d)
+        elif f in ever and f and ours(f): gone += 1; print('gone  ', f)
+        else: b.writestr(i, a.read(i))
+    for f in sorted(new - done):
+        i = zipfile.ZipInfo.from_file(os.path.join(root, f), top + '/' + f); i.compress_type = zipfile.ZIP_DEFLATED; b.writestr(i, open(os.path.join(root, f), 'rb').read()); print('added ', f)
+print(put, 'replaced,', gone, 'removed,', os.path.getsize(sys.argv[2]), 'bytes')

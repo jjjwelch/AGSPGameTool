@@ -36,7 +36,7 @@ Games supported (US releases):
   - Star Fox 64 (US v1.1 / Rev 1, 12 MB, SHA-1 f7475fb11e7e6830f82883412638e8390791ab87)  - Star-Fox-64-X port
       original source: https://github.com/Team-Resurgent/Star-Fox-64-X
       (its data is extracted from your ROM by torch.exe, with a tiny C compiler and an audio encoder, all included here;
-       takes a few minutes. NEW and not yet tried on the console: please send back sf64.log. It has no Controls-tab
+       takes a few minutes. It has no Controls-tab
        remapping yet; its layout is fixed, see the game's README.)
   (GoldenEye 007 is not in this version.)
 ROMs may be .z64, .v64 or .n64 byte order; the program fixes the order itself.
@@ -80,10 +80,10 @@ What gets written
   Games\Native\Super Mario 64\    Super Mario 64.arm  sm64.ini  README.txt
   Games\Native\Super Smash Bros\  Super Smash Bros.arm  ssbx.ini  joymap.txt  README.txt  data\ (91 files, ~49 MB)
   Games\Native\Smash Remix\  Smash Remix.arm  remix.z64 (62.5 MB)  remix.ini  README.txt  saves\ (your progress; never touched)
-  Games\Native\Diddy Kong Racing\  Diddy Kong Racing.arm  dkr.ini  joymap.txt  README.txt  data\ (2 files, ~11 MB)
+  Games\Native\Diddy Kong Racing\  Diddy Kong Racing.arm  dkr.ini  README.txt  data\ (2 files, ~11 MB)
   Games\Native\README.txt
-A buttons.txt appears next to a game only when you remapped it. Existing .ini files (and Smash's / Diddy Kong Racing's joymap.txt) are kept if you already edited them.
-An old joymap.txt left by an earlier build of Mario 64 or Banjo-Kazooie is removed: those games read buttons.txt now.
+A buttons.txt appears next to a game only when you remapped it. Existing .ini files (and Smash's joymap.txt) are kept if you already edited them.
+An old joymap.txt left by an earlier build of Mario 64, Banjo-Kazooie or Diddy Kong Racing is removed: those games read buttons.txt now.
 
 How it works
   Diddy Kong Racing: slices the game's data out of the ROM (a second) and picks the build for your ROM version.

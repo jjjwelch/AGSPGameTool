@@ -1,31 +1,25 @@
-Diddy Kong Racing (native console port)
-=======================================
-Built from the Diddy-Kong-Racing-X decompilation (Team Resurgent) with a new
-OpenGL ES 2.0 / SDL2 platform layer for this console. Works with the USA 1.0 and 1.1 ROMs (the
-converter picks the matching build). data/ holds the game's own assets sliced
-from your ROM; nothing else of the ROM is needed.
+Diddy Kong Racing (US 1.0 / 1.1) - native build of the Diddy-Kong-Racing-X port
+original source: https://github.com/Team-Resurgent/Diddy-Kong-Racing-X
 
-Run "Diddy Kong Racing" from the Native Launcher core. Hold the console Home
-button for about a second to leave. Saves go to save/ in this folder.
+Controls: A = A (accelerate, select), left face button = B (brake, reverse, back),
+right face button / L1 / L2 = Z (fire the weapon), R1 / R2 = R (hop, powerslide),
+top face button = C-up (camera), right stick = C buttons, left stick / D-pad = steer, Start = pause.
+Select (Share / Create on a PlayStation pad) opens the port's own menu: widescreen, frame rate, rumble,
+textures, controls and leaving the game. It is kept in the save folder.
+Player 1 is the first pad that is plugged in or paired; the console's own pads come after those. Up to four players.
+Remap the buttons on the AGSP Game Tool's Controls tab (it puts a buttons.txt next to the game; delete it for the
+built-in layout), or in the port's menu under Controls.
+Exit the game: hold Home ~1 second, or "Leave the game" in the port's menu.
 
-Controls (by position; the game's A is the bottom face button, B the left one)
-  bottom face (Cross / A) ...... A   accelerate, select
-  left face (Square / X) ....... B   brake, reverse, back
-  right face (Circle / B) ...... Z   fire the weapon
-  top face (Triangle / Y) ...... C-up   camera
-  L1 / L2 ...................... Z
-  R1 / R2 ...................... R   hop, powerslide
-  left stick / D-pad ........... steer, menus
-  right stick .................. C buttons
-  Start ........................ Start
-  Select / Back ................ the port's own menu (widescreen (on by default), frame rate,
-                                 rumble, controls...). On the console's own pad
-                                 the menu is also L + R + Start together.
-The menu's Controls page can move any N64 button to any input.
+All the game's data (the data folder) was made from your own ROM on your own PC; do not share it.
+Saves are in the save folder.
 
-dkr.ini
-  renderheight=480   lower it if the game runs slowly (e.g. 360), 0 = full size
-joymap.txt: console pad buttons for A, B, L, R, Start and Select.
-
-dkr.log in this folder records the start-up and, every ten seconds, the average
-and longest frame time. Send it if something is slow or broken.
+dkr.ini:
+renderheight=720   lines the picture is drawn with: 720 is the sharpest, 480 is easier on the console
+renderwidth=0      how wide it is drawn, 0 = as the picture's shape asks for
+audioahead=90      sound made ahead, in milliseconds (the game raises it by itself when the sound runs out)
+audiolatency=60    the sound chip's own buffer, in milliseconds
+renderthread=1     draw on the second processor core; 0 = everything on one
+novsync=0          1 = don't wait for the television (the picture can tear)
+Delete a line to get the standard value.
+Logs: dkr.log (this run), dkr.prev.log (the last one).
