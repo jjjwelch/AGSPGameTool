@@ -6,6 +6,7 @@ def ours(f): return not (f.startswith('build-tools/') or f in ('NOTES.md', 'READ
 new = {f for f in git('ls-files', '-z') if ours(f)}
 ever = {f for f in git('log', '--all', '--pretty=format:', '--name-only', '-z') if f}
 ever = {f.strip('\n') for f in ever}
+ever.add('app/data/mk64/Mario Kart 64.arm')       # taken out, of the history too: never carried over from an older zip
 put = gone = 0
 with zipfile.ZipFile(sys.argv[1]) as a, zipfile.ZipFile(sys.argv[2], 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as b:
     top = a.namelist()[0].split('/')[0]
