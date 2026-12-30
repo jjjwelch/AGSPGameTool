@@ -2,7 +2,7 @@
 import os, subprocess, sys, zipfile
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def git(*a): return [f for f in subprocess.run(['git', '-C', root] + list(a), capture_output=True, text=True, check=True).stdout.split('\0') if f]
-def ours(f): return not (f.startswith('build-tools/') or f == 'NOTES.md' or f.startswith('.git') or f.endswith('.whl'))
+def ours(f): return not (f.startswith('build-tools/') or f in ('NOTES.md', 'README.md') or f.startswith('.git') or f.endswith('.whl'))
 new = {f for f in git('ls-files', '-z') if ours(f)}
 ever = {f for f in git('log', '--all', '--pretty=format:', '--name-only', '-z') if f}
 ever = {f.strip('\n') for f in ever}

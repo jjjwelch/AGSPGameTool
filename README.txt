@@ -1,8 +1,8 @@
 AGSP Game Tool
 ==============
 Turns YOUR OWN game ROMs into the folders the console's "Native Launcher" runs.
-No ROM, texture, sound or model of the games is included in this program;
-all of that is read from the ROM files you supply, on your PC, offline.
+You need your own ROM of every game: the program checks it and makes the game's
+data from it on your PC, offline. What it writes is for you only; do not share it.
 
 Games supported (US releases):
   - Super Mario 64 (US, 8 MB, SHA-1 9bef1128717f958171a4afac3ed78ee2bb4e86ce)  - Puppycam 2 build
@@ -21,7 +21,8 @@ Games supported (US releases):
   - Mario Kart 64 (US v1.0, 12 MB, MD5 3a67d9986f54eb282924fca4cd5f6dff)  - Mario Kart 64 X port
       original source: https://github.com/Team-Resurgent/Mario-Kart-64-X
       (its data is rebuilt from your ROM with the small tools included here (torch.exe, a tiny C compiler, packers);
-       takes about 10-20 minutes and a few hundred MB of temporary disk space; long quiet stretches are normal)
+       takes about 10-20 minutes and a few hundred MB of temporary disk space; long quiet stretches are normal.
+       This is the older build of the game; a new one, 1280x720 with 60 fps and widescreen, is being tested on the console.)
   - Legend of Zelda Ocarina of Time (US Rev 2 / 1.2, 32 MB, SHA-1 41b3bdc48d98c48529219919015a1af22f5057c2)  - Ocarina-Of-Time-X / Ship of Harkinian port
       original source: https://github.com/Team-Resurgent/Ocarina-Of-Time-X
       (its data is extracted from your ROM by soh-torch.exe, included here; takes a few minutes; renders at 360 lines by default)
@@ -36,8 +37,7 @@ Games supported (US releases):
   - Star Fox 64 (US v1.1 / Rev 1, 12 MB, SHA-1 f7475fb11e7e6830f82883412638e8390791ab87)  - Star-Fox-64-X port
       original source: https://github.com/Team-Resurgent/Star-Fox-64-X
       (its data is extracted from your ROM by torch.exe, with a tiny C compiler and an audio encoder, all included here;
-       takes a few minutes. It has no Controls-tab
-       remapping yet; its layout is fixed, see the game's README.)
+       takes a few minutes.)
   (GoldenEye 007 is not in this version.)
 ROMs may be .z64, .v64 or .n64 byte order; the program fixes the order itself.
 A wrong/modified ROM is refused with a message (the SHA-1 must match).
@@ -55,6 +55,12 @@ How to use (Windows 10/11, 64-bit)
 
 Command line (same thing, no window; Smash Remix is  --remix "C:\roms\smash.z64"):
   Convert-CLI.bat --rom "C:\roms\sm64.z64" --rom "C:\roms\smash.z64" --out E:\
+
+What the games draw at (each game's .ini and README.txt say more)
+  1280x720          Super Mario 64, Diddy Kong Racing, Star Fox 64, Super Smash Bros.
+  240 to 720 lines  Smash Remix (240 as it comes; renderheight in remix.ini)
+  480x360           Banjo-Kazooie
+  360 lines         Ocarina of Time, Majora's Mask, Doom 64
 
 Super Mario 64 options
   Camera: chosen in the game. Pause and press R (or Z on the console's own pad) for the PUPPYCAM OPTIONS; the first one,
@@ -99,8 +105,6 @@ Troubleshooting
   - "not the US release": your dump is another region/revision or modified.
   - Antivirus quarantining python\*.exe: add an exception for this folder.
   - Send the text from the log window if a step fails.
-Both outputs were verified byte-for-byte against the packages previously tested on the console.
-
 
 Controls.txt (next to this file) lists every game's built-in layout for each kind of pad.
 
