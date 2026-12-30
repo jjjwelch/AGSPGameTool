@@ -22,7 +22,8 @@ Games supported (US releases):
       original source: https://github.com/Team-Resurgent/Mario-Kart-64-X
       (its data is rebuilt from your ROM with the small tools included here (torch.exe, a tiny C compiler, packers);
        takes about 10-20 minutes and a few hundred MB of temporary disk space; long quiet stretches are normal.
-       This is the older build of the game; a new one, 1280x720 with 60 fps and widescreen, is being tested on the console.)
+       NOT IN THIS VERSION: a new build of the game, 1280x720 with 60 fps and widescreen, is being tested on the console
+       and comes with a later one. Until then the tool says so when it is given this ROM.)
   - Legend of Zelda Ocarina of Time (US Rev 2 / 1.2, 32 MB, SHA-1 41b3bdc48d98c48529219919015a1af22f5057c2)  - Ocarina-Of-Time-X / Ship of Harkinian port
       original source: https://github.com/Team-Resurgent/Ocarina-Of-Time-X
       (its data is extracted from your ROM by soh-torch.exe, included here; takes a few minutes; renders at 360 lines by default)

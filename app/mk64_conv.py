@@ -89,6 +89,9 @@ def build(rom_path, data_dir, dest, log, cancel=None):
     if md5 != MK64_US_MD5:
         raise ValueError("This is not the US (NTSC-U) v1.0 release of Mario Kart 64 (expected MD5 %s, got %s). "
                          "Other versions are not supported." % (MK64_US_MD5, md5))
+    if not os.path.isfile(os.path.join(data_dir, 'Mario Kart 64.arm')):
+        raise RuntimeError("Mario Kart 64 is not in this version of the tool: its new build is still being tested on the console, "
+                           "and comes with a later version.")
     R = Runner(log, cancel)
     work = tempfile.mkdtemp(prefix='mk64_work_')
     try:

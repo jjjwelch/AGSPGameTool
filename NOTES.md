@@ -24,3 +24,7 @@ Diddy Kong Racing: app/data/dkr/dkr_v77.arm (US 1.0) and dkr_v80.arm (US 1.1) ar
 (tools/arm/build.py); dkr.ini and README.txt are its tools/arm/package. That repo's tools/arm/build_sdl.sh builds the static SDL2 all the ports are linked with.
 
 Release zip from the previous one: build-tools/release.py PREVIOUS.zip NEW.zip
+
+Mario Kart 64: its console program had data of the ROM compiled in, so on 2026-12-29 it was taken out, of the history too (every commit after it has a new
+number: make a fresh clone, don't push from an old one). The new build (Mario-Kart-64-X-AGSP) must come as Super Mario 64 does: a template
+without the ROM's data and a recipe that puts it back from the user's own ROM. Before any program goes into app/data, look for the ROM's bytes in it.
