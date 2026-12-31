@@ -43,7 +43,7 @@ def build(rom_path, data_dir, dest, log, cancel=None):
     tool = os.path.join(data_dir, 'wadtool.exe')
     if os.environ.get('DOOM64_WADTOOL'): tool = os.environ['DOOM64_WADTOOL']      # a test hook: another wadtool
     elif sys.platform != 'win32': raise RuntimeError("Doom 64's data is extracted by wadtool.exe, which needs Windows")
-    gd = os.path.join(dest, 'data')
+    gd = os.path.abspath(os.path.join(dest, 'data'))           # (wadtool runs in a folder of its own)
     os.makedirs(gd, exist_ok=True)
     log("  copying the port's own data (music, sound effects, extra levels) ...")
     shutil.copytree(os.path.join(data_dir, 'static'), gd, dirs_exist_ok=True, ignore=_unused)
