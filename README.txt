@@ -55,10 +55,10 @@ Command line (same thing, no window; Smash Remix is  --remix "C:\roms\smash.z64"
   Convert-CLI.bat --rom "C:\roms\sm64.z64" --rom "C:\roms\smash.z64" --out E:\
 
 What the games draw at (each game's .ini and README.txt say more)
-  1280x720          Super Mario 64, Diddy Kong Racing, Mario Kart 64, Star Fox 64, Super Smash Bros.
+  1280x720          Super Mario 64, Diddy Kong Racing, Mario Kart 64, Star Fox 64, Super Smash Bros., Doom 64
   240 to 720 lines  Smash Remix (240 as it comes; renderheight in remix.ini)
   480x360           Banjo-Kazooie
-  360 lines         Ocarina of Time, Majora's Mask, Doom 64
+  360 lines         Ocarina of Time, Majora's Mask
 
 Super Mario 64 options
   Camera: chosen in the game. Pause and press R (or Z on the console's own pad) for the PUPPYCAM OPTIONS; the first one,
@@ -69,6 +69,10 @@ Super Mario 64 options
 Mario Kart 64 options
   mk64.ini next to the game: widescreen=0 for the game's own 4:3 picture, fps60=0 for the original's 30 pictures a second
           with one player (split screen is always 30), renderheight=480 if you want it easier on the console.
+
+Doom 64 options
+  In the game: Options (sound, movement, display, the Gamepad page's own layout).  doom64.ini next to the game:
+          renderheight=480 if you want it easier on the console.  Saves of the version before this one go on.
 
 Banjo-Kazooie options
   Camera: chosen in the game. While playing, tap Select for the camera menu: "Stock camera" (how it starts) or "Free camera"
@@ -81,7 +85,7 @@ Banjo-Kazooie options
           its built-in list, so the next start builds them up front instead of stuttering when they first appear.
 
 What gets written
-  Games\Native\Doom 64\  Doom 64.arm  doom64.ini  README.txt  data\ (about 186 files, ~70 MB)
+  Games\Native\Doom 64\  Doom 64.arm  doom64.ini  README.txt  data\ (175 files, ~67 MB)
   Games\Native\Legend of Zelda Ocarina of Time\  Legend of Zelda Ocarina of Time.arm  oot.o2r  soh.o2r  oot.ini  README.txt
   Games\Native\Legend of Zelda Majora's Mask\  Legend of Zelda Majora's Mask.arm  mm.o2r  2ship.o2r  mm.ini  joymap.txt  README.txt
   Games\Native\Banjo-Kazooie\    Banjo-Kazooie.arm  bk.o2r  lighthouse.o2r  bk.ini  README.txt

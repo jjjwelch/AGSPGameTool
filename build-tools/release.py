@@ -7,6 +7,7 @@ new = {f for f in git('ls-files', '-z') if ours(f)}
 ever = {f for f in git('log', '--all', '--pretty=format:', '--name-only', '-z') if f}
 ever = {f.strip('\n') for f in ever}
 ever.add('app/data/mk64/Mario Kart 64.arm')       # taken out, of the history too: never carried over from an older zip
+def dropped(f): return f.startswith('app/data/doom64/static/') and (f.endswith('/bump.wad') or f.endswith('_nrm.cmp'))      # the old Doom 64's
 put = gone = 0
 with zipfile.ZipFile(sys.argv[1]) as a, zipfile.ZipFile(sys.argv[2], 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as b:
     names = [n for n in a.namelist() if not n.endswith('/')]
@@ -19,7 +20,7 @@ with zipfile.ZipFile(sys.argv[1]) as a, zipfile.ZipFile(sys.argv[2], 'w', zipfil
             p = os.path.join(root, f); d = open(p, 'rb').read(); done.add(f)
             if d != a.read(i): i = zipfile.ZipInfo.from_file(p, i.filename); i.compress_type = zipfile.ZIP_DEFLATED; put += 1; print('new   ', f)
             b.writestr(i, d)
-        elif f in ever and f and ours(f): gone += 1; print('gone  ', f)
+        elif (f in ever and f and ours(f)) or dropped(f): gone += 1; print('gone  ', f)
         else: b.writestr(i, a.read(i))
     for f in sorted(new - done):
         i = zipfile.ZipInfo.from_file(os.path.join(root, f), top + '/' + f); i.compress_type = zipfile.ZIP_DEFLATED; b.writestr(i, open(os.path.join(root, f), 'rb').read()); print('added ', f)

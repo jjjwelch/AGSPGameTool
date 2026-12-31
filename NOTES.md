@@ -5,8 +5,8 @@ Not in git (rebuild/restore as needed): `python/` (embedded Python 3.12 + numpy)
 (game data), any ROM or ROM-derived files.
 
 Ports and sources (forks under github.com/jjjwelch, console code on branch agsp-arm-port): sm64-port-agsp, Banjo-Kazooie-X-AGSP,
-Diddy-Kong-Racing-X-AGSP, Star-Fox-64-X-AGSP, SSB-X-AGSP, smashremix-agsp, Mario-Kart-64-X-AGSP. The console code of Ocarina of Time, Majora's Mask
-and Doom 64 is in no repository: only their finished programs, in app/data.
+Diddy-Kong-Racing-X-AGSP, Star-Fox-64-X-AGSP, SSB-X-AGSP, smashremix-agsp, Mario-Kart-64-X-AGSP,
+Doom-64-DC-X-AGSP. The console code of Ocarina of Time and Majora's Mask is in no repository: only their finished programs, in app/data.
 README.md is for the repository's page, README.txt goes into the release zip.
 
 build-tools/sf64-torch: scripts and patched Torch source used to build the Windows torch.exe with zig.
@@ -29,3 +29,6 @@ Mario Kart 64: app/data/mk64/mk64.template is the console program and its data f
 that is, app/mk64_conv.py puts it back (checked by SHA-1). All three come from Mario-Kart-64-X-AGSP: tools/arm/make_recipe.py ROM OUT, tools/arm/mk64_conv.py.
 The program that was here before had data of the ROM compiled in; it was taken out on 2026-12-29, of the history too (every commit after it has a new
 number: make a fresh clone, don't push from an old one). Before any program goes into app/data, look for the ROM's bytes in it (make_recipe.py does).
+
+Doom 64: app/data/doom64/Doom 64.arm is build/arm/doom64.arm of Doom-64-DC-X-AGSP (tools/arm/build.py), doom64.ini and README.txt are its
+tools/arm/package. It uses the same data folder as the port before it, less the bump maps (doom64_conv.py and release.py leave them out).

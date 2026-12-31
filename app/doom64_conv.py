@@ -1,6 +1,6 @@
 """Doom 64 (Doom-64-DC-X console port) -> native console package, from the user's own ROM.
 wadtool (the Doom 64 DC port's own converter, built for Windows and shipped here as wadtool.exe) turns the ROM into the
-game's level, texture and sprite files; the files that do not come from the ROM (the port's bump maps, sound effects,
+game's level, texture and sprite files; the files that do not come from the ROM (the port's extra levels, sound effects,
 music as Ogg Opus, ...) and the build for the console come with the converter."""
 import hashlib, os, shutil, subprocess, sys, tempfile
 
@@ -28,6 +28,10 @@ def title(path):
     except ValueError: return ''
     return h[0x20:0x34].decode('ascii', 'replace').strip()
 
+def _unused(folder, names):
+    """the bump maps: the Dreamcast's, and an older build's for this console"""
+    return [n for n in names if n == 'bump.wad' or n.endswith('_nrm.cmp')]
+
 def build(rom_path, data_dir, dest, log, cancel=None):
     d = open(rom_path, 'rb').read()
     if len(d) != SIZE: raise ValueError("ROM must be 8 MB (found %d bytes)" % len(d))
@@ -41,8 +45,10 @@ def build(rom_path, data_dir, dest, log, cancel=None):
     elif sys.platform != 'win32': raise RuntimeError("Doom 64's data is extracted by wadtool.exe, which needs Windows")
     gd = os.path.join(dest, 'data')
     os.makedirs(gd, exist_ok=True)
-    log("  copying the port's own data (music, sound effects, bump maps) ...")
-    shutil.copytree(os.path.join(data_dir, 'static'), gd, dirs_exist_ok=True)
+    log("  copying the port's own data (music, sound effects, extra levels) ...")
+    shutil.copytree(os.path.join(data_dir, 'static'), gd, dirs_exist_ok=True, ignore=_unused)
+    for d_, _, names in os.walk(gd):                           # what an earlier version of the tool left there
+        for n in _unused(d_, names): os.remove(os.path.join(d_, n))
     for sub in ('maps', 'tex'): os.makedirs(os.path.join(gd, sub), exist_ok=True)
     work = tempfile.mkdtemp(prefix='doom64_work_')
     try:
@@ -65,7 +71,7 @@ def build(rom_path, data_dir, dest, log, cancel=None):
         shutil.rmtree(work, ignore_errors=True)
     shutil.copy2(os.path.join(data_dir, 'Doom 64.arm'), os.path.join(dest, 'Doom 64.arm'))
     shutil.copy2(os.path.join(data_dir, 'README.txt'), os.path.join(dest, 'README.txt'))
-    t = os.path.join(dest, 'doom64.ini')
-    if not os.path.exists(t): shutil.copy2(os.path.join(data_dir, 'doom64.ini'), t)         # keep the user's own edits
+    t = os.path.join(dest, 'doom64.ini')                       # keep the user's own edits; the old build's settings mean nothing to this one
+    if not os.path.exists(t) or 'renderwidth' not in open(t, errors='replace').read(): shutil.copy2(os.path.join(data_dir, 'doom64.ini'), t)
     n = sum(len(f) for _, _, f in os.walk(gd))
     log("  %d data files" % n)
