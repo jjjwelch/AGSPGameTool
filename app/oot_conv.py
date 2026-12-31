@@ -63,6 +63,7 @@ def build(rom_path, data_dir, dest, log, cancel=None):
         shutil.rmtree(work, ignore_errors=True)
     for n in ('Legend of Zelda Ocarina of Time.arm', 'soh.o2r', 'README.txt'):
         shutil.copy2(os.path.join(data_dir, n), os.path.join(dest, n))
-    for name in ('oot.ini', 'joymap.txt'):
-        t = os.path.join(dest, name)
-        if not os.path.exists(t): shutil.copy2(os.path.join(data_dir, name), t)     # keep the user's own edits
+    t = os.path.join(dest, 'oot.ini')                          # keep the user's own edits; the old build's settings mean nothing to this one
+    if not os.path.exists(t) or 'renderwidth' not in open(t, errors='replace').read(): shutil.copy2(os.path.join(data_dir, 'oot.ini'), t)
+    old = os.path.join(dest, 'joymap.txt')                     # the old build's pads: buttons.txt has taken its place
+    if os.path.exists(old): os.remove(old)

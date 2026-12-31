@@ -1,14 +1,22 @@
-Legend of Zelda Ocarina of Time - native console port (Ship of Harkinian via Ocarina-Of-Time-X)
-Run "Legend of Zelda Ocarina of Time" from the Native Launcher core. Hold the console Home button for about a second to leave.
-oot.o2r was made from your own USA Rev 2 (1.2) ROM; soh.o2r is the port's own assets. Saves go to the save folder here.
+The Legend of Zelda: Ocarina of Time (US 1.2) - native build of the Ocarina-Of-Time-X port (Ship of Harkinian 9.3.1)
+original source: https://github.com/Team-Resurgent/Ocarina-Of-Time-X
 
-Controls (by position; the game's A is the bottom face button, B the left one)
-  bottom face (Cross / A) ...... A      left face (Square / X) ....... B
-  top face / right face ........ C-up / C-down (the controller's right stick is C-left / C-right too)
-  console R ..................... Z     console L ..................... R
-  (a controller: L2 / R2 = Z, L1 / R1 = R)
-  left stick / D-pad ........... move, menus      Start ........ Start
-  hold Select + D-pad .......... the C buttons on the console's own pad
-Your own layout: the converter's Controls tab writes buttons.txt next to the game (delete it for the default layout).
+Controls: A = A, left face button = B, L2 / R2 = Z (target), L1 / R1 = R (shield), Start = pause (save there),
+top face button = C-up (Navi), right face button = C-down, right stick = the C buttons, left stick / D-pad = move.
+The console's own pads: R = Z (target), L = R (shield), Select held + D-pad = the C buttons.
+Remap the buttons on the AGSP Game Tool's Controls tab (it puts a buttons.txt next to the game; delete it for the
+built-in layout).
+Exit the game: hold Home ~1 second. (Save first: Start, then B.)
 
-oot.ini: renderheight (360 default, 240 = N64 size and fastest, 480 sharpest), aspect, vsync, log=1 writes oot.log.
+oot.o2r was made from your own ROM on your own PC; do not share it. soh.o2r is the port's own.
+Saves are in the save folder; the game's settings in shipofharkinian.json.
+
+oot.ini:
+renderheight=720   lines the picture is drawn with: 720 is the sharpest, 480 is easier on the console
+renderwidth=0      how wide it is drawn, 0 = as the picture's shape asks for
+widescreen=1       1 = the picture fills a 16:9 screen, with more to see at the sides; 0 = the game's own 4:3 picture
+fps=0              pictures a second: 0 = 60 where the console manages it, else 30; or always 60, 30 or 20
+audiolatency=60    the sound chip's own buffer, in milliseconds
+novsync=0          1 = don't wait for the television (the picture can tear)
+Delete a line to get the standard value.
+Logs: oot.log (this run), oot.prev.log (the last one).

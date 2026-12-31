@@ -23,7 +23,7 @@ Games supported (US releases):
       (its data is taken straight from your ROM; takes a couple of seconds)
   - Legend of Zelda Ocarina of Time (US Rev 2 / 1.2, 32 MB, SHA-1 41b3bdc48d98c48529219919015a1af22f5057c2)  - Ocarina-Of-Time-X / Ship of Harkinian port
       original source: https://github.com/Team-Resurgent/Ocarina-Of-Time-X
-      (its data is extracted from your ROM by soh-torch.exe, included here; takes a few minutes; renders at 360 lines by default)
+      (its data is extracted from your ROM by soh-torch.exe, included here; takes a few minutes)
   - Doom 64 (US v1.0 SHA-1 799a588d73da3fcce8031026a8187da92b91c817, or v1.1 SHA-1 6fb0ce9c75bbe54b6e1ede337652b0221e5f2aad; 8 MB)  - Doom-64-DC-X port
       original source: https://github.com/Team-Resurgent/Doom-64-DC-X
       (its levels, textures and sprites are extracted from your ROM by wadtool.exe, included here; takes about a minute.
@@ -55,10 +55,11 @@ Command line (same thing, no window; Smash Remix is  --remix "C:\roms\smash.z64"
   Convert-CLI.bat --rom "C:\roms\sm64.z64" --rom "C:\roms\smash.z64" --out E:\
 
 What the games draw at (each game's .ini and README.txt say more)
-  1280x720          Super Mario 64, Diddy Kong Racing, Mario Kart 64, Star Fox 64, Super Smash Bros., Doom 64
+  1280x720          Super Mario 64, Diddy Kong Racing, Mario Kart 64, Star Fox 64, Super Smash Bros., Doom 64,
+                    Ocarina of Time
   240 to 720 lines  Smash Remix (240 as it comes; renderheight in remix.ini)
   480x360           Banjo-Kazooie
-  360 lines         Ocarina of Time, Majora's Mask
+  360 lines         Majora's Mask
 
 Super Mario 64 options
   Camera: chosen in the game. Pause and press R (or Z on the console's own pad) for the PUPPYCAM OPTIONS; the first one,
@@ -73,6 +74,10 @@ Mario Kart 64 options
 Doom 64 options
   In the game: Options (sound, movement, display, the Gamepad page's own layout).  doom64.ini next to the game:
           renderheight=480 if you want it easier on the console.  Saves of the version before this one go on.
+
+Ocarina of Time options
+  oot.ini next to the game: fps=30 for a steady 30 pictures a second instead of 60 wherever they fit, renderheight=480 if you
+          want it easier on the console, widescreen=0 for the original's picture.  Saves of the version before this one go on.
 
 Banjo-Kazooie options
   Camera: chosen in the game. While playing, tap Select for the camera menu: "Stock camera" (how it starts) or "Free camera"
