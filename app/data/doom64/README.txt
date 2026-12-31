@@ -4,7 +4,7 @@ original source: https://github.com/jnmartin84/doom64-dc
 Controls: left stick = walk and strafe, right stick = turn, R2 = fire, bottom face button (A, Cross) = use, open,
 left face button or L1 = weapon before, top face button or R1 = next weapon, L2 = walk slowly (or run, by the Autorun
 option), Select = map, Start = pause menu. In the menus: bottom = choose, right = back.
-The console's own pads: D-pad = walk and turn, R = fire, A = use, X / Y = weapons, Select = map.
+The console's own pads: stick = walk and turn, R = fire, A = use, L / B = weapon before / next, Select = map.
 Whichever pad you pick up plays. Remap the buttons on the AGSP Game Tool's Controls tab (it puts a buttons.txt next to the
 game; delete it for the built-in layout), or on the game's own Options > Gamepad page.
 Exit the game: hold Home ~1 second.
