@@ -9,10 +9,12 @@ ever = {f.strip('\n') for f in ever}
 ever.add('app/data/mk64/Mario Kart 64.arm')       # taken out, of the history too: never carried over from an older zip
 put = gone = 0
 with zipfile.ZipFile(sys.argv[1]) as a, zipfile.ZipFile(sys.argv[2], 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as b:
+    names = [n for n in a.namelist() if not n.endswith('/')]
     top = a.namelist()[0].split('/')[0]
     done = set()
     for i in a.infolist():
         f = i.filename[len(top) + 1:]
+        if f.endswith('/') and f.startswith('app/data/') and not any(n.startswith(f) for n in new) and not any(g.startswith(top + '/' + f) and g[len(top) + 1:] not in ever for g in names): continue     # a folder with nothing left in it
         if f in new:
             p = os.path.join(root, f); d = open(p, 'rb').read(); done.add(f)
             if d != a.read(i): i = zipfile.ZipInfo.from_file(p, i.filename); i.compress_type = zipfile.ZIP_DEFLATED; put += 1; print('new   ', f)
