@@ -14,7 +14,7 @@ You need your own ROM of every game. The tool checks it, reads what it needs fro
 | Star Fox 64 | US v1.1 | 1280x720, widescreen, 60 fps mode | [Star-Fox-64-X-AGSP](https://github.com/jjjwelch/Star-Fox-64-X-AGSP) |
 | Super Smash Bros. | US v1.0 | 1280x720, close to 60 fps | [SSB-X-AGSP](https://github.com/jjjwelch/SSB-X-AGSP) |
 | Smash Remix (the mod) | Super Smash Bros. US v1.0 | 240 to 720 lines, always at full game speed | [smashremix-agsp](https://github.com/jjjwelch/smashremix-agsp) |
-| Mario Kart 64 | US v1.0 | not in the tool right now: a new build (720, 60 fps, widescreen) is being tested | [Mario-Kart-64-X-AGSP](https://github.com/jjjwelch/Mario-Kart-64-X-AGSP) |
+| Mario Kart 64 | US v1.0 | 1280x720 in 16:9, 60 fps with one player, up to four players | [Mario-Kart-64-X-AGSP](https://github.com/jjjwelch/Mario-Kart-64-X-AGSP) |
 | Zelda: Ocarina of Time | US Rev 2 (1.2) | 360 lines, 16:9 | [Ocarina-Of-Time-X-AGSP](https://github.com/jjjwelch/Ocarina-Of-Time-X-AGSP) |
 | Zelda: Majora's Mask | US 1.0 | 360 lines, 16:9; not yet tuned for speed | [Majoras-X-AGSP](https://github.com/jjjwelch/Majoras-X-AGSP) |
 | Doom 64 | US v1.0 or v1.1 | 360 lines, needs a gamepad | [Doom-64-DC-X-AGSP](https://github.com/jjjwelch/Doom-64-DC-X-AGSP) |

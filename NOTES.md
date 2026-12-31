@@ -25,6 +25,7 @@ Diddy Kong Racing: app/data/dkr/dkr_v77.arm (US 1.0) and dkr_v80.arm (US 1.1) ar
 
 Release zip from the previous one: build-tools/release.py PREVIOUS.zip NEW.zip
 
-Mario Kart 64: its console program had data of the ROM compiled in, so on 2026-12-29 it was taken out, of the history too (every commit after it has a new
-number: make a fresh clone, don't push from an old one). The new build (Mario-Kart-64-X-AGSP) must come as Super Mario 64 does: a template
-without the ROM's data and a recipe that puts it back from the user's own ROM. Before any program goes into app/data, look for the ROM's bytes in it.
+Mario Kart 64: app/data/mk64/mk64.template is the console program and its data files without anything of the ROM's, mk64.recipe says where in the ROM
+that is, app/mk64_conv.py puts it back (checked by SHA-1). All three come from Mario-Kart-64-X-AGSP: tools/arm/make_recipe.py ROM OUT, tools/arm/mk64_conv.py.
+The program that was here before had data of the ROM compiled in; it was taken out on 2026-12-29, of the history too (every commit after it has a new
+number: make a fresh clone, don't push from an old one). Before any program goes into app/data, look for the ROM's bytes in it (make_recipe.py does).

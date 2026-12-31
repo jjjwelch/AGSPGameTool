@@ -20,10 +20,7 @@ Games supported (US releases):
       (its data is extracted from your ROM by torch.exe, included here; takes a minute or two)
   - Mario Kart 64 (US v1.0, 12 MB, MD5 3a67d9986f54eb282924fca4cd5f6dff)  - Mario Kart 64 X port
       original source: https://github.com/Team-Resurgent/Mario-Kart-64-X
-      (its data is rebuilt from your ROM with the small tools included here (torch.exe, a tiny C compiler, packers);
-       takes about 10-20 minutes and a few hundred MB of temporary disk space; long quiet stretches are normal.
-       NOT IN THIS VERSION: a new build of the game, 1280x720 with 60 fps and widescreen, is being tested on the console
-       and comes with a later one. Until then the tool says so when it is given this ROM.)
+      (its data is taken straight from your ROM; takes a couple of seconds)
   - Legend of Zelda Ocarina of Time (US Rev 2 / 1.2, 32 MB, SHA-1 41b3bdc48d98c48529219919015a1af22f5057c2)  - Ocarina-Of-Time-X / Ship of Harkinian port
       original source: https://github.com/Team-Resurgent/Ocarina-Of-Time-X
       (its data is extracted from your ROM by soh-torch.exe, included here; takes a few minutes; renders at 360 lines by default)
@@ -49,7 +46,7 @@ How to use (Windows 10/11, 64-bit)
   3. Games tab: pick your Super Mario 64, Banjo-Kazooie, Diddy Kong Racing, Mario Kart 64, Star Fox 64, Legend of Zelda Ocarina of Time,
      Legend of Zelda Majora's Mask, Doom 64 and/or Super Smash Bros. ROM and the output folder (the SD card root, e.g. E:\ ).
      Convert tab: press Convert.  (Controls tab: optional button remapping, see below.)
-     Mario takes a couple of seconds, Smash a few minutes (about 1 GB of free disk during the run).
+     Super Mario 64, Diddy Kong Racing and Mario Kart 64 take a couple of seconds, Smash a few minutes (about 1 GB of free disk during the run).
   4. Put the SD card in the console. Games appear under  Games\Native\<game>\
      In RetroArch: Load Content -> Games/Native/<game>/<name>.arm
      Exit a game: hold Home ~1 second.   Needs firmware v251 or newer.
@@ -58,7 +55,7 @@ Command line (same thing, no window; Smash Remix is  --remix "C:\roms\smash.z64"
   Convert-CLI.bat --rom "C:\roms\sm64.z64" --rom "C:\roms\smash.z64" --out E:\
 
 What the games draw at (each game's .ini and README.txt say more)
-  1280x720          Super Mario 64, Diddy Kong Racing, Star Fox 64, Super Smash Bros.
+  1280x720          Super Mario 64, Diddy Kong Racing, Mario Kart 64, Star Fox 64, Super Smash Bros.
   240 to 720 lines  Smash Remix (240 as it comes; renderheight in remix.ini)
   480x360           Banjo-Kazooie
   360 lines         Ocarina of Time, Majora's Mask, Doom 64
@@ -68,6 +65,10 @@ Super Mario 64 options
           "Camera", switches between "Free (Puppycam)" (default) and "Stock (original)" and is remembered.
   Resolution: the game draws at the full 1280x720. For a lower one, edit renderheight and renderwidth in sm64.ini next to the
           game (480 and 640 are the fastest). An sm64.ini that is there already is kept as it is.
+
+Mario Kart 64 options
+  mk64.ini next to the game: widescreen=0 for the game's own 4:3 picture, fps60=0 for the original's 30 pictures a second
+          with one player (split screen is always 30), renderheight=480 if you want it easier on the console.
 
 Banjo-Kazooie options
   Camera: chosen in the game. While playing, tap Select for the camera menu: "Stock camera" (how it starts) or "Free camera"
@@ -87,10 +88,11 @@ What gets written
   Games\Native\Super Mario 64\    Super Mario 64.arm  sm64.ini  README.txt
   Games\Native\Super Smash Bros\  Super Smash Bros.arm  ssbx.ini  joymap.txt  README.txt  data\ (91 files, ~49 MB)
   Games\Native\Smash Remix\  Smash Remix.arm  remix.z64 (62.5 MB)  remix.ini  README.txt  saves\ (your progress; never touched)
+  Games\Native\Mario Kart 64\  Mario Kart 64.arm  mk64.ini  README.txt  dc_data\ (66 files, ~6 MB)
   Games\Native\Diddy Kong Racing\  Diddy Kong Racing.arm  dkr.ini  README.txt  data\ (2 files, ~11 MB)
   Games\Native\README.txt
 A buttons.txt appears next to a game only when you remapped it. Existing .ini files (and Smash's joymap.txt) are kept if you already edited them.
-An old joymap.txt left by an earlier build of Mario 64, Banjo-Kazooie or Diddy Kong Racing is removed: those games read buttons.txt now.
+An old joymap.txt left by an earlier build of Mario 64, Banjo-Kazooie, Mario Kart 64 or Diddy Kong Racing is removed: those games read buttons.txt now.
 
 How it works
   Diddy Kong Racing: slices the game's data out of the ROM (a second) and picks the build for your ROM version.

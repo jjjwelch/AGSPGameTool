@@ -389,7 +389,7 @@ def run(C):
             finally: root.after(0, lambda: btn.config(state='normal'))
         threading.Thread(target=work, daemon=True).start()
     btn.config(command=go)
-    log("Nothing is uploaded anywhere; everything runs on this PC. Super Smash Bros. and Mario Kart 64 take several minutes.")
+    log("Nothing is uploaded anywhere; everything runs on this PC. Super Smash Bros. takes several minutes.")
 
     def persist():
         d = dict(S); d.pop('cams', None)                    # (the older versions' camera choices)
