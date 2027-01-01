@@ -7,7 +7,7 @@ Not in git (rebuild/restore as needed): `python/` (embedded Python 3.12 + numpy)
 Ports and sources (forks under github.com/jjjwelch, console code on branch agsp-arm-port): sm64-port-agsp, Banjo-Kazooie-X-AGSP,
 Diddy-Kong-Racing-X-AGSP, Star-Fox-64-X-AGSP, SSB-X-AGSP, smashremix-agsp, Mario-Kart-64-X-AGSP,
 Doom-64-DC-X-AGSP. Ocarina-Of-Time-X-AGSP (tools/arm/build_arm.py; oot.ini and README.txt are its arm/package).
-The console code of Majora's Mask is in no repository yet: only its finished program, in app/data.
+Majoras-X-AGSP: the same way (MM_SDL=... tools/arm/build_arm.py).
 README.md is for the repository's page, README.txt goes into the release zip.
 
 build-tools/sf64-torch: scripts and patched Torch source used to build the Windows torch.exe with zig.

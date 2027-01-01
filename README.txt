@@ -56,10 +56,9 @@ Command line (same thing, no window; Smash Remix is  --remix "C:\roms\smash.z64"
 
 What the games draw at (each game's .ini and README.txt say more)
   1280x720          Super Mario 64, Diddy Kong Racing, Mario Kart 64, Star Fox 64, Super Smash Bros., Doom 64,
-                    Ocarina of Time
+                    Ocarina of Time, Majora's Mask
   240 to 720 lines  Smash Remix (240 as it comes; renderheight in remix.ini)
   480x360           Banjo-Kazooie
-  360 lines         Majora's Mask
 
 Super Mario 64 options
   Camera: chosen in the game. Pause and press R (or Z on the console's own pad) for the PUPPYCAM OPTIONS; the first one,
@@ -75,8 +74,8 @@ Doom 64 options
   In the game: Options (sound, movement, display, the Gamepad page's own layout).  doom64.ini next to the game:
           renderheight=480 if you want it easier on the console.  Saves of the version before this one go on.
 
-Ocarina of Time options
-  oot.ini next to the game: fps=30 for a steady 30 pictures a second instead of 60 wherever they fit, renderheight=480 if you
+Ocarina of Time and Majora's Mask options
+  oot.ini or mm.ini next to the game: fps=30 for a steady 30 pictures a second instead of 60 wherever they fit, renderheight=480 if you
           want it easier on the console, widescreen=0 for the original's picture.  Saves of the version before this one go on.
 
 Banjo-Kazooie options
@@ -92,7 +91,7 @@ Banjo-Kazooie options
 What gets written
   Games\Native\Doom 64\  Doom 64.arm  doom64.ini  README.txt  data\ (175 files, ~67 MB)
   Games\Native\Legend of Zelda Ocarina of Time\  Legend of Zelda Ocarina of Time.arm  oot.o2r  soh.o2r  oot.ini  README.txt
-  Games\Native\Legend of Zelda Majora's Mask\  Legend of Zelda Majora's Mask.arm  mm.o2r  2ship.o2r  mm.ini  joymap.txt  README.txt
+  Games\Native\Legend of Zelda Majora's Mask\  Legend of Zelda Majora's Mask.arm  mm.o2r  2ship.o2r  mm.ini  README.txt
   Games\Native\Banjo-Kazooie\    Banjo-Kazooie.arm  bk.o2r  lighthouse.o2r  bk.ini  README.txt
   Games\Native\Super Mario 64\    Super Mario 64.arm  sm64.ini  README.txt
   Games\Native\Super Smash Bros\  Super Smash Bros.arm  ssbx.ini  joymap.txt  README.txt  data\ (91 files, ~49 MB)
