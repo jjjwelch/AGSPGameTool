@@ -168,7 +168,10 @@ INIS = {'sm64': 'sm64.ini', 'ssb': 'ssbx.ini', 'remix': 'remix.ini', 'bk': 'bk.i
 
 def install(kind, src, rom, dest, log, cancel=None):
     """the finer textures into the game's folder"""
-    p = PACKS[kind]; dat = make(kind, src, rom, log, cancel); to = os.path.join(dest, p['file'])
+    p = PACKS[kind]; to = os.path.join(dest, p['file'])
+    if not src and not kept(kind, '') and is_ready(to) and abs(os.path.getsize(to) / 1e6 / p['out'] - 1) < 0.03:      # (another size: made by older rules)
+        set_ini(os.path.join(dest, INIS[kind]), True); log("  HD textures: %s is in the game's folder already" % p['file']); return
+    dat = make(kind, src, rom, log, cancel)
     if not (os.path.isfile(to) and os.path.samefile(dat, to)):
         _room(dest, os.path.getsize(dat) / 1e6 + 5); shutil.copyfile(dat, to + '.tmp'); os.replace(to + '.tmp', to)
     set_ini(os.path.join(dest, INIS[kind]), True)

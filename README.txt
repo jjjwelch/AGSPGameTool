@@ -76,6 +76,7 @@ HD textures
     Star Fox 64          by Razius                       choose the file yourself   sf64hd.dat  52 MB   ships, portraits, letters, displays
     (none for Diddy Kong Racing and Doom 64)
 
+  If the file is in the game's folder on the SD card already (from a console test package, say), it is used as it is and nothing is downloaded.
   The first time takes from a few minutes to half an hour for a game (Ocarina of Time the longest). The result stays in the tool's "hd-textures"
   folder, so converting the game again only copies it; delete that folder to have the room back.
   Without the tick a game is made with its own textures; an ...hd.dat file that is already in its folder stays there, switched off. You can switch them
