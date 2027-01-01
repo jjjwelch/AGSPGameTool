@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, 'data')
 KEEP = os.path.join(os.path.dirname(HERE), 'hd-textures')
 
-# mb: the download, about.  out: about what the game's file comes to.
+# mb: the download, about.  out: about what the game's file comes to.  url: the download itself, where the page isn't a GitHub repository.
 GH = 'https://github.com/GhostlyDark/'
 PACKS = {
     'sm64':  dict(name='SM64 Reloaded', by='GhostlyDark', page=GH + 'SM64-Reloaded', mb=1300, file='sm64hd.dat', out=81, args=['--not', 'Hacks|Ports|rt64']),
@@ -21,7 +21,8 @@ PACKS = {
                   args=['--max', '256', '--also', os.path.join(DATA, 'hd', 'hd_rooms.txt'), '--not', '^Hacks|^Ports|^rt64|JPEG|Non-Wildcarded|MULTi|iQue']),
     'mm':    dict(name='MM Reloaded', by='GhostlyDark', page=GH + 'MM-Reloaded', mb=5700, file='mmhd.dat', out=291,
                   args=['--max', '256', '--not', r'Hacks|^Ports|^rt64|MULTi|iQue|Japan|MLE/Link|Rando|Debug|Practice|Redux|Combo|Kiosk|Adjusted|\(WS\)']),
-    'sf64':  dict(name='the Star Fox 64 pack', by='Razius', page=None, mb=145, file='sf64hd.dat', out=52, args=['--light', '0:2,0:3,3:1,3:2,2:1']),
+    'ge':    dict(name='GoldenEye 007 HD', by='intermissionfb', page=GH + 'GoldenEye-007-HD', mb=2300, file='ge007hd.dat', out=95, args=None),
+    'sf64':  dict(name='the Star Fox 64 pack', by='Razius', page='https://www.n64textures.com/downloads/', url='https://www.n64textures.com/download/UnaidedCoder_STARFOX64.zip', mb=143, file='sf64hd.dat', out=52, args=['--light', '0:2,0:3,3:1,3:2,2:1']),
 }
 RULES = 1            # goes up when what hdpack.py makes changes: then the kept files are made again
 
@@ -31,15 +32,16 @@ def is_ready(path):
     """a file that hdpack.py made"""
     try:
         with open(path, 'rb') as f: h = f.read(16)
-        return h[:4] == b'GEHD' and struct.unpack('<I', h[4:8])[0] == 2
+        return h[:4] == b'GEHD' and struct.unpack('<I', h[4:8])[0] in (1, 2)        # (1: GoldenEye's)
     except (OSError, struct.error): return False
 
 def describe(kind, src):
     """where its pictures come from, for the window. src: '' the author's page, else a path"""
     p = PACKS[kind]
     if src: return "HD textures from %s" % src
-    if kept(kind, ''): return "%s by %s: made before, ready to use" % (p['name'], p['by'])
-    if p['page']: return "%s by %s: downloaded when you convert (about %s)" % (p['name'], p['by'], size_text(p['mb']))
+    name = p["name"][:1].upper() + p["name"][1:]
+    if kept(kind, ""): return "%s by %s: made before, ready to use" % (name, p["by"])
+    if p['page']: return "%s by %s: downloaded when you convert (about %s)" % (name, p['by'], size_text(p['mb']))
     return "Choose the pack's file: %s has no page to download it from" % p['name']
 
 def _kept_names(kind, src):
@@ -64,16 +66,20 @@ def _room(path, mb):
     free = shutil.disk_usage(path).free / 1e6
     if free < mb: raise RuntimeError("not enough room on the disk of %s: about %s are needed, %s are free" % (path, size_text(mb), size_text(free)))
 
+def _zip(p):
+    """what its download is kept as"""
+    return os.path.join(KEEP, p['url'].rsplit('/', 1)[1] if p.get('url') else p['page'].rsplit('/', 1)[1] + '.zip')
+
 def download(kind, log, cancel=None):
     """the pack as a zip from its page -> its path; one that is there already is used"""
-    p = PACKS[kind]; zp = os.path.join(KEEP, p['page'].rsplit('/', 1)[1] + '.zip')
+    p = PACKS[kind]; zp = _zip(p)
     if os.path.isfile(zp) and zipfile.is_zipfile(zp): log("  %s is downloaded already" % p['name']); return zp
-    _room(KEEP, p['mb'] * 1.1); url = p['page'] + '/archive/HEAD.zip'; part = zp + '.part'
+    _room(KEEP, p['mb'] * 1.1); url = p.get('url') or p['page'] + '/archive/HEAD.zip'; part = zp + '.part'
     log("  downloading %s by %s, about %s: %s" % (p['name'], p['by'], size_text(p['mb']), p['page']))
     for again in range(3):
         try:
             got = 0; told = time.time()
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'AGSP-Game-Tool'}), timeout=60) as r, open(part, 'wb') as f:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; AGSP-Game-Tool)', 'Accept': '*/*', 'Referer': p['page']}), timeout=60) as r, open(part, 'wb') as f:
                 while True:
                     b = r.read(1 << 20)
                     if not b: break
@@ -86,8 +92,8 @@ def download(kind, log, cancel=None):
         except OSError as e:                                  # (urllib's errors are all of these)
             if again == 2:
                 if os.path.exists(part): os.remove(part)
-                raise RuntimeError("the pack could not be downloaded (%s). You can download it yourself from %s (Code > Download ZIP) and choose that file with "
-                                   "\"Pack...\" on the Games tab" % (e, p['page']))
+                raise RuntimeError("the pack could not be downloaded (%s). You can download it yourself from %s (%s) and choose that file with "
+                                   "\"Pack...\" on the Games tab" % (e, p['page'], p['url'].rsplit('/', 1)[1] if p.get('url') else "Code > Download ZIP"))
             log("    %s; trying again" % e); time.sleep(3)
 
 def _jobs():
@@ -142,6 +148,7 @@ def make(kind, src, rom, log, cancel=None):
             r = os.path.join(work, 'rom.z64')
             with open(r, 'wb') as f: f.write(ssbx_conv.load_rom(rom))
             cmd = [os.path.join(hd, 'hd_ssb.py'), r, pack, tmp, '--tree', tree, '--recipe', os.path.join(sd, 'recipe.txt')]
+        elif kind == 'ge': cmd = [os.path.join(hd, 'hd_ge.py'), pack, tmp]
         else: cmd = [os.path.join(hd, 'hdpack.py'), pack, tmp] + p['args']
         tail = _run([py, '-I', '-X', 'utf8'] + cmd + ['--jobs', str(_jobs())], work, log, cancel)
         if not is_ready(tmp): raise RuntimeError("the pictures could not be made:\n    " + "\n    ".join(tail))
@@ -164,7 +171,7 @@ def set_ini(path, on):
     if t != s:
         with open(path, 'w', encoding='utf-8', newline='') as f: f.write(t)
 
-INIS = {'sm64': 'sm64.ini', 'ssb': 'ssbx.ini', 'remix': 'remix.ini', 'bk': 'bk.ini', 'mk64': 'mk64.ini', 'oot': 'oot.ini', 'mm': 'mm.ini', 'sf64': 'sf64.ini'}
+INIS = {'sm64': 'sm64.ini', 'ssb': 'ssbx.ini', 'remix': 'remix.ini', 'bk': 'bk.ini', 'mk64': 'mk64.ini', 'oot': 'oot.ini', 'mm': 'mm.ini', 'sf64': 'sf64.ini', 'ge': 'ge007.ini'}
 
 def install(kind, src, rom, dest, log, cancel=None):
     """the finer textures into the game's folder"""
@@ -180,7 +187,7 @@ def install(kind, src, rom, dest, log, cancel=None):
 def tidy(log):
     """the downloads, once everything is made of them: they are large"""
     for p in PACKS.values():
-        zp = os.path.join(KEEP, p['page'].rsplit('/', 1)[1] + '.zip') if p['page'] else ''
+        zp = _zip(p) if p['page'] else ''
         if zp and os.path.isfile(zp):
             mb = os.path.getsize(zp) / 1e6; os.remove(zp); log("The download of %s was removed again (%s); what was made of it is kept" % (p['name'], size_text(mb)))
 

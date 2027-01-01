@@ -32,12 +32,14 @@ Games supported (US releases):
   - Legend of Zelda Majora's Mask (US 1.0 N64, 32 MB, SHA-1 d6133ace5afaa0882cf214cf88daba39e266c078)  - Majoras-X / 2Ship2Harkinian port
       original source: https://github.com/Team-Resurgent/Majoras-X
       (its data is extracted from your ROM by ZAPD.exe, included here; takes about a minute. 2ship.o2r, the port's own
-       extras, comes with the program. New and not yet tuned on the console.)
+       extras, comes with the program.)
   - Star Fox 64 (US v1.1 / Rev 1, 12 MB, SHA-1 f7475fb11e7e6830f82883412638e8390791ab87)  - Star-Fox-64-X port
       original source: https://github.com/Team-Resurgent/Star-Fox-64-X
       (its data is extracted from your ROM by torch.exe, with a tiny C compiler and an audio encoder, all included here;
        takes a few minutes.)
-  (GoldenEye 007 is not in this version.)
+  - GoldenEye 007 (US, 12 MB, SHA-1 abe01e4aeb033b6c0836819f549c791b26cfde83)  - 007xb port
+      original source: https://github.com/Darkone83/007xb
+      (its data is taken straight from your ROM; takes a few seconds.)
 ROMs may be .z64, .v64 or .n64 byte order; the program fixes the order itself.
 A wrong/modified ROM is refused with a message (the SHA-1 must match).
 
@@ -45,10 +47,10 @@ How to use (Windows 10/11, 64-bit)
   1. Unzip this folder anywhere (keep the path short, e.g. C:\AGSPGameTool).
   2. Double-click  Convert.bat
   3. Games tab: pick your Super Mario 64, Banjo-Kazooie, Diddy Kong Racing, Mario Kart 64, Star Fox 64, Legend of Zelda Ocarina of Time,
-     Legend of Zelda Majora's Mask, Doom 64 and/or Super Smash Bros. ROM and the output folder (the SD card root, e.g. E:\ ).
+     Legend of Zelda Majora's Mask, Doom 64, GoldenEye 007 and/or Super Smash Bros. ROM and the output folder (the SD card root, e.g. E:\ ).
      HD textures: tick them for the games you want them in (see below).
      Convert tab: press Convert.  (Controls tab: optional button remapping, see below.)
-     Super Mario 64, Diddy Kong Racing and Mario Kart 64 take a couple of seconds, Smash a few minutes (about 1 GB of free disk during the run).
+     Super Mario 64, Diddy Kong Racing, Mario Kart 64 and GoldenEye 007 take a few seconds, Smash a few minutes (about 1 GB of free disk during the run).
   4. Put the SD card in the console. Games appear under  Games\Native\<game>\
      In RetroArch: Load Content -> Games/Native/<game>/<name>.arm
      Exit a game: hold Home ~1 second.   Needs firmware v251 or newer.
@@ -60,8 +62,9 @@ HD textures
   On the Games tab each game with a texture pack has an "HD textures" box. Tick it before you convert, and the game's own textures are replaced by
   the pack's wherever the pack has one. No pack is part of this program: they belong to the people who drew them, and what is made of them is for
   your own use. "Pack..." says where the pictures come from:
-    - Download it when I convert: the tool fetches the pack from its author's page on GitHub. The download is removed once it has been used.
-    - I have it, a .zip file: the pack as you downloaded it ("Code > Download ZIP" on its page), or the Star Fox 64 pack.
+    - Download it when I convert: the tool fetches the pack from GitHub, Star Fox 64's from n64textures.com. The download is removed once it has been used.
+    - I have it, a .zip file: the pack as you downloaded it ("Code > Download ZIP" on its GitHub page, or Star Fox 64's from
+      https://www.n64textures.com/downloads/ : UnaidedCoder_STARFOX64.zip).
     - I have it, a ready ...hd.dat file: one that this tool made before, or one from a console test package. Quickest: nothing is made again.
     - I have it, an unpacked folder.
 
@@ -73,7 +76,8 @@ HD textures
     Mario Kart 64        MK64 Reloaded (GhostlyDark)     3.4 GB     mk64hd.dat    159 MB
     Ocarina of Time      OoT Reloaded (GhostlyDark)     11.7 GB     oothd.dat     564 MB
     Majora's Mask        MM Reloaded (GhostlyDark)       5.7 GB     mmhd.dat      291 MB
-    Star Fox 64          by Razius                       choose the file yourself   sf64hd.dat  52 MB   ships, portraits, letters, displays
+    Star Fox 64          by Razius                       143 MB     sf64hd.dat     52 MB   ships, portraits, letters, displays
+    GoldenEye 007        GoldenEye 007 HD (intermissionfb)  2.3 GB  ge007hd.dat    95 MB
     (none for Diddy Kong Racing and Doom 64)
 
   If the file is in the game's folder on the SD card already (from a console test package, say), it is used as it is and nothing is downloaded.
@@ -83,11 +87,11 @@ HD textures
   on and off in the game's .ini too: hdtextures=1 or 0 (Smash: hdtextures 1 or 0).
   If the HD textures fail (no connection, not enough room), the game itself is finished and works; the log says what was wrong.
   Command line: --hd for all the games that have a pack to download; --hd-pack GAME=PATH for one that you have, e.g. --hd-pack sf64="C:\packs\sf64.zip".
-  (GAME: sm64, ssb, remix, bk, mk64, oot, mm, sf64.)
+  (GAME: sm64, ssb, remix, bk, mk64, oot, mm, sf64, ge.)
 
 What the games draw at (each game's .ini and README.txt say more)
   1280x720          Super Mario 64, Diddy Kong Racing, Mario Kart 64, Star Fox 64, Super Smash Bros., Doom 64,
-                    Ocarina of Time, Majora's Mask
+                    Ocarina of Time, Majora's Mask, GoldenEye 007
   240 to 720 lines  Smash Remix (240 as it comes; renderheight in remix.ini)
   480x360           Banjo-Kazooie
 
@@ -109,6 +113,12 @@ Ocarina of Time and Majora's Mask options
   oot.ini or mm.ini next to the game: fps=30 for a steady 30 pictures a second instead of 60 wherever they fit, renderheight=480 if you
           want it easier on the console, widescreen=0 for the original's picture.  Saves of the version before this one go on.
 
+GoldenEye 007 options
+  ge007.ini next to the game: fps=30 for a steady 30 pictures a second instead of 60 wherever they fit, renderheight=480 if you want it
+          easier on the console, widescreen=0 for the game's own 4:3 picture.
+  Two to four players on one console, or two to four consoles on one network (Multiplayer -> LAN): make the game with the same version
+          of this tool for every one of them. The game's README.txt says how.
+
 Banjo-Kazooie options
   Camera: chosen in the game. While playing, tap Select for the camera menu: "Stock camera" (how it starts) or "Free camera"
           (right stick). The game remembers it, and converting the game again leaves it alone. bk.ini also has
@@ -129,6 +139,7 @@ What gets written
   Games\Native\Smash Remix\  Smash Remix.arm  remix.z64 (62.5 MB)  remix.ini  README.txt  saves\ (your progress; never touched)
   Games\Native\Mario Kart 64\  Mario Kart 64.arm  mk64.ini  README.txt  dc_data\ (66 files, ~6 MB)
   Games\Native\Diddy Kong Racing\  Diddy Kong Racing.arm  dkr.ini  README.txt  data\ (2 files, ~11 MB)
+  Games\Native\GoldenEye 007\  GoldenEye 007.arm  ge007.dat (12 MB)  ge007.ini  README.txt
   Games\Native\README.txt
 A buttons.txt appears next to a game only when you remapped it. Existing .ini files (and Smash's joymap.txt) are kept if you already edited them.
 An old joymap.txt left by an earlier build of Mario 64, Banjo-Kazooie, Mario Kart 64 or Diddy Kong Racing is removed: those games read buttons.txt now.
@@ -141,6 +152,7 @@ How it works
          the result is checked against a known SHA-1 before it is written.
          The program itself (code, level geometry and scripts compiled from the sm64 decompilation) is
          part of the shipped template, as in any decomp-based port.
+  GoldenEye 007: the same idea. What the program's tables share with the ROM is left out of the shipped program and put back from yours.
   HD textures: the pack's pictures carry a sum of the texture they replace. They are made as large as is of use on the console, and put in a form
          its graphics chip reads as it is (ETC1, or 16 bits a texel); the game looks the sums up while it runs.
   A portable Python 3.12 runtime (with numpy, pygfxd, Pillow and etcpak) is bundled in the "python" folder; nothing is installed on your PC.

@@ -17,6 +17,7 @@ You need your own ROM of every game. The tool checks it, reads what it needs fro
 | Mario Kart 64 | US v1.0 | 1280x720 in 16:9, 60 fps with one player, up to four players | [Mario-Kart-64-X-AGSP](https://github.com/jjjwelch/Mario-Kart-64-X-AGSP) |
 | Zelda: Ocarina of Time | US Rev 2 (1.2) | 1280x720 in 16:9, 60 or 30 fps | [Ocarina-Of-Time-X-AGSP](https://github.com/jjjwelch/Ocarina-Of-Time-X-AGSP) |
 | Zelda: Majora's Mask | US 1.0 | 1280x720 in 16:9, 60 or 30 fps | [Majoras-X-AGSP](https://github.com/jjjwelch/Majoras-X-AGSP) |
+| GoldenEye 007 | US | 1280x720 in 16:9, 60 or 30 fps, two-stick controls, split screen, LAN matches | [007GE-AGSP](https://github.com/jjjwelch/007GE-AGSP) |
 | Doom 64 | US v1.0 or v1.1 | 1280x720 in 16:9, 60 fps, with the extra Knee-Deep in the Dead episode; needs a gamepad | [Doom-64-DC-X-AGSP](https://github.com/jjjwelch/Doom-64-DC-X-AGSP) |
 
 The checksums of the ROMs are in [README.txt](README.txt).
@@ -33,7 +34,7 @@ There is a command line too: `Convert-CLI.bat --rom GAME.z64 --out E:\`. [README
 
 ## HD textures
 
-Eight of the games can have their textures replaced by those of a texture pack made for emulators. No pack is included: the tool downloads it from its author's page when you convert, or uses a zip or folder you already have, and makes a file of it that the console's graphics chip reads directly. The packs belong to the people who drew them; the result is for your own use.
+Nine of the games can have their textures replaced by those of a texture pack made for emulators. No pack is included: the tool downloads it from its author's page when you convert, or uses a zip or folder you already have, and makes a file of it that the console's graphics chip reads directly. The packs belong to the people who drew them; the result is for your own use.
 
 | Game | Pack |
 | --- | --- |
@@ -43,7 +44,8 @@ Eight of the games can have their textures replaced by those of a texture pack m
 | Mario Kart 64 | [MK64 Reloaded](https://github.com/GhostlyDark/MK64-Reloaded) |
 | Ocarina of Time | [OoT Reloaded](https://github.com/GhostlyDark/OoT-Reloaded) (an 11.7 GB download) |
 | Majora's Mask | [MM Reloaded](https://github.com/GhostlyDark/MM-Reloaded) (5.7 GB) |
-| Star Fox 64 | the pack by Razius, from a file you have |
+| Star Fox 64 | [the pack by Razius](https://www.n64textures.com/downloads/) (ships, portraits, letters, displays) |
+| GoldenEye 007 | [GoldenEye 007 HD](https://github.com/GhostlyDark/GoldenEye-007-HD) by intermissionfb (2.3 GB) |
 
 ## This repository
 

@@ -34,6 +34,11 @@ number: make a fresh clone, don't push from an old one). Before any program goes
 Doom 64: app/data/doom64/Doom 64.arm is build/arm/doom64.arm of Doom-64-DC-X-AGSP (tools/arm/build.py), doom64.ini and README.txt are its
 tools/arm/package. It uses the same data folder as the port before it, less the bump maps (doom64_conv.py and release.py leave them out).
 
+GoldenEye 007: app/data/ge/ge007.template is the console program without what its tables share with the ROM (122 KB), ge007.recipe says where in the ROM that is, app/ge_conv.py
+puts it back (checked by SHA-1) and packs the ROM into ge007.dat. From 007GE-AGSP: tools/arm/make_recipe.py ROM build-arm/ge007.arm (stripped) OUT, tools/arm/ge_conv.py;
+ge007.ini and README.txt are its arm/package. The console reads only the ROM in ge007.dat, so the Xbox port's other archive entries are left out. LAN: consoles only see each
+other with the same ge007.dat. Its HD file is version 1 (hd_ge.py, its own tools/arm/hd_ge.py; reads through hdpack.py).
+
 HD textures: app/hdpacks.py (where each pack comes from, the download, what is kept in hd-textures/) and app/data/hd. hdpack.py there is the same file as tools/arm/hdpack.py in the
 ports' repositories, hd_ssb.py and hd_hook.py are SSB-X-AGSP's, hd_rooms.txt is Ocarina-Of-Time-X-AGSP's. What the programs read them with is tex_hd.c, the same in all the
 ports. When hdpack.py or a game's options (PACKS) change what is made, count RULES in hdpacks.py up. Never commit a pack or a *hd.dat.

@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 DATA = os.path.join(HERE, 'data')
 import webbrowser
-import sm64_conv, ssbx_conv, dkr_conv, bk_conv, mk64_conv, oot_conv, doom64_conv, mm_conv, sf64_conv, remix_conv, hdpacks
+import sm64_conv, ssbx_conv, dkr_conv, bk_conv, mk64_conv, oot_conv, doom64_conv, mm_conv, sf64_conv, remix_conv, ge_conv, hdpacks
 
 LINKS = {
     'sm64': 'https://github.com/sm64-port/sm64-port',
@@ -25,6 +25,7 @@ LINKS = {
     'doom64': 'https://github.com/Team-Resurgent/Doom-64-DC-X',
     'mm':   'https://github.com/Team-Resurgent/Majoras-X',
     'sf64': 'https://github.com/Team-Resurgent/Star-Fox-64-X',
+    'ge':   'https://github.com/Darkone83/007xb',
 }
 
 GAMES = {
@@ -38,6 +39,7 @@ GAMES = {
     'doom64': ('Doom 64', 8*1024*1024),
     'mm':   ("Legend of Zelda Majora's Mask", 32*1024*1024),
     'sf64': ('Star Fox 64', 12*1024*1024),
+    'ge':   ('GoldenEye 007', 12*1024*1024),
 }
 # the games the Controls tab can remap (Star Fox 64 has its own fixed layout so far)
 CONTROLS_GAMES = list(GAMES)
@@ -47,9 +49,9 @@ def identify(path):
     if n == GAMES['bk'][1]:                      # Smash and Banjo-Kazooie are both 16 MB: the header's title tells them apart
         t = bk_conv.title(path).upper()
         return 'bk' if 'BANJO' in t else 'ssb'
-    if n == GAMES['dkr'][1]:                     # Diddy Kong Racing, Mario Kart 64 and Star Fox 64 are all 12 MB: same trick
+    if n == GAMES['dkr'][1]:                     # Diddy Kong Racing, Mario Kart 64, Star Fox 64 and GoldenEye 007 are all 12 MB: same trick
         t = mk64_conv.title(path).upper().replace(' ', '')
-        return 'mk64' if 'MARIOKART' in t else 'sf64' if 'STARFOX' in t else 'dkr'
+        return 'mk64' if 'MARIOKART' in t else 'sf64' if 'STARFOX' in t else 'ge' if 'GOLDENEYE' in t else 'dkr'
     if n == GAMES['sm64'][1]:                    # Super Mario 64 and Doom 64 are both 8 MB: the header's title again
         return 'doom64' if doom64_conv.title(path).upper().startswith('DOOM') else 'sm64'
     if n == GAMES['oot'][1]:                     # Ocarina of Time and Majora's Mask are both 32 MB: the header's title again
@@ -96,6 +98,8 @@ def convert_one(kind, rom, out_root, log, cancel=None, opts=None):
         mm_conv.build(rom, os.path.join(DATA, 'mm'), dest, log, cancel=cancel)
     elif kind == 'sf64':
         sf64_conv.build(rom, os.path.join(DATA, 'sf64'), dest, log, cancel=cancel)
+    elif kind == 'ge':
+        ge_conv.build(rom, os.path.join(DATA, 'ge'), dest, log, cancel=cancel)
     elif kind == 'oot':
         oot_conv.build(rom, os.path.join(DATA, 'oot'), dest, log, cancel=cancel)
     elif kind == 'bk':
@@ -116,7 +120,7 @@ def convert_one(kind, rom, out_root, log, cancel=None, opts=None):
 # ---- settings (theme, folders, custom pad mappings) and joymap.txt ---------------------------------------------------
 SETTINGS = os.path.join(os.path.expanduser('~'), '.agsp_game_tool.json')
 _OLD_SETTINGS = os.path.join(os.path.expanduser('~'), '.console_native_converter.json')       # the tool's old name
-BUTTONS_DIR = {'sm64': 'sm64', 'ssb': 'ssbx', 'remix': 'remix', 'dkr': 'dkr', 'bk': 'bk', 'mk64': 'mk64', 'oot': 'oot', 'doom64': 'doom64', 'mm': 'mm'}
+BUTTONS_DIR = {'sm64': 'sm64', 'ssb': 'ssbx', 'remix': 'remix', 'dkr': 'dkr', 'bk': 'bk', 'mk64': 'mk64', 'oot': 'oot', 'doom64': 'doom64', 'mm': 'mm', 'ge': 'ge'}
 
 def load_settings():
     for path in (SETTINGS, _OLD_SETTINGS):
@@ -167,8 +171,8 @@ def run_jobs(jobs, out_root, log, cancel=None, opts=None):
 
 def cli(argv):
     ap = argparse.ArgumentParser(description="Convert your own ROMs into console Native-launcher game folders (AGSP Game Tool).")
-    ap.add_argument('--rom', action='append', default=[], help="a ROM file (SM64 US or Doom 64 8 MB, DKR or Mario Kart 64 US 12 MB, SSB64 or Banjo-Kazooie US 16 MB; game is detected automatically); repeat for each game")
-    ap.add_argument('--sm64'); ap.add_argument('--ssb'); ap.add_argument('--dkr'); ap.add_argument('--bk'); ap.add_argument('--mk64'); ap.add_argument('--oot'); ap.add_argument('--doom64'); ap.add_argument('--mm'); ap.add_argument('--sf64')
+    ap.add_argument('--rom', action='append', default=[], help="a ROM file (SM64 US or Doom 64 8 MB, DKR, Mario Kart 64, Star Fox 64 or GoldenEye 007 US 12 MB, SSB64 or Banjo-Kazooie US 16 MB; game is detected automatically); repeat for each game")
+    ap.add_argument('--sm64'); ap.add_argument('--ssb'); ap.add_argument('--dkr'); ap.add_argument('--bk'); ap.add_argument('--mk64'); ap.add_argument('--oot'); ap.add_argument('--doom64'); ap.add_argument('--mm'); ap.add_argument('--sf64'); ap.add_argument('--ge')
     ap.add_argument('--remix', help="Smash Remix: your Super Smash Bros. (US) ROM, or the Smash Remix ROM")
     ap.add_argument('--custom-buttons', '--custom-joymap', dest='custom_buttons', action='store_true', help="write the button mappings saved by the Controls tab (buttons.txt) into the converted games")
     ap.add_argument('--camera', choices=['free', 'stock'], help="ignored (Super Mario 64's camera is chosen in its pause menu)")
@@ -187,10 +191,11 @@ def cli(argv):
     if a.doom64: jobs.append(('doom64', a.doom64))
     if a.mm: jobs.append(('mm', a.mm))
     if a.sf64: jobs.append(('sf64', a.sf64))
+    if a.ge: jobs.append(('ge', a.ge))
     if a.remix: jobs.append(('remix', a.remix))
     for r in a.rom:
         k = identify(r)
-        if not k: ap.error("%s: not an 8 MB (Super Mario 64 or Doom 64), 12 MB (Diddy Kong Racing, Mario Kart 64 or Star Fox 64), 16 MB (Super Smash Bros. or Banjo-Kazooie) 32 MB (Ocarina of Time or Majora's Mask) or 62.5 MB (Smash Remix) ROM" % r)
+        if not k: ap.error("%s: not an 8 MB (Super Mario 64 or Doom 64), 12 MB (Diddy Kong Racing, Mario Kart 64, Star Fox 64 or GoldenEye 007), 16 MB (Super Smash Bros. or Banjo-Kazooie) 32 MB (Ocarina of Time or Majora's Mask) or 62.5 MB (Smash Remix) ROM" % r)
         jobs.append((k, r))
     if not jobs: ap.error("give at least one ROM")
     opts = {}

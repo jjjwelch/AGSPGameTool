@@ -40,6 +40,7 @@ GAME_ACTIONS = {
     'mk64': (STD + ['sel'], {'a': "accelerate", 'b': "brake", 'start': "pause", 'sel': "extra"}),
     'mm':   (['a', 'b', 'z', 'l', 'r', 'start', 'cu', 'cd', 'cl', 'cr', 'du', 'dd', 'dl', 'dr', 'sel'], {'a': "action", 'b': "sword", 'z': "target", 'start': "pause"}),
     'oot':  (['a', 'b', 'z', 'l', 'r', 'start', 'cu', 'cd', 'cl', 'cr', 'du', 'dd', 'dl', 'dr', 'sel'], {'a': "action", 'b': "sword", 'z': "target", 'start': "pause"}),
+    'ge':   (STD + ['sel'], {'a': "next weapon", 'b': "use / reload", 'z': "fire", 'l': "aim", 'r': "aim", 'start': "watch / pause"}),
     'doom64': (DOOM_ORDER, {'a': "use", 'x': "previous weapon", 'y': "next weapon", 'white': "previous weapon", 'black': "next weapon",
                             'back': "automap", 'start': "pause", 'lt': "run", 'rt': "fire", 'rs': "use"}),
 }
@@ -156,6 +157,9 @@ def _defaults():
         'console': dict(_cat({'a': 'j1', 'b': 'j3', 'z': 'j17', 'r': 'j0', 'start': 'j6',
                               'cu': 'hu+j7', 'cd': 'hd+j7', 'cl': 'hl+j7', 'cr': 'hr+j7'}, _HAT), stick='hat'),
     }
+    # GoldenEye 007: as Mario Kart 64's, the console's own pad apart
+    D['ge'] = {'pad': dict(D['mk64']['pad']), 'ps4': dict(D['mk64']['ps4']),
+               'console': dict({'a': 'j1', 'b': 'j3', 'z': 'j0', 'r': 'j17', 'start': 'j6', 'cu': 'hu+j7', 'cd': 'hd+j7', 'cl': 'hl+j7', 'cr': 'hr+j7'}, stick='hat')}
     # Super Mario 64 (this port's built-in layout; the right stick turns the Puppycam camera as well as being C buttons)
     D['sm64'] = {
         'pad': dict({'a': 'a', 'b': 'x', 'z': 'lt rt', 'l': 'lb', 'r': 'rb', 'start': 'start',
