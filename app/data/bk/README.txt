@@ -84,8 +84,14 @@ Camera menu
 Leaving the game
   The screen stays on (black) until RetroArch is back. exit.log says how that went: send it along if the screen stays dark.
 
+HD textures
+  bkhd.dat holds finer pictures for the letters, the icons, the pause menu and the things you collect, made from GhostlyDark's BK Reloaded pack
+  (https://github.com/GhostlyDark/BK-Reloaded; the worlds aren't in the pack yet). It is for your own use; without the file, or with hdtextures=0, the
+  game has its own.
+
 bk.ini
   freelook                     the camera: 1 free, 0 the game's own (the camera menu changes it).
+  hdtextures=1                 the finer pictures, if bkhd.dat is there; 0 = the game's own.
   native=1                     draws with the console's own code; 0 = the old way (slower), to compare if something looks wrong.
   renderwidth / renderheight   the size the game is drawn at (480 x 360 by default, stretched to the whole screen). 640 x 480 is
                                sharper but drops below 30 fps in busy places.

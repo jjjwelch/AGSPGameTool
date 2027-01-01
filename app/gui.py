@@ -2,7 +2,7 @@
 import os, sys, threading, webbrowser
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox, simpledialog
-import controls
+import controls, hdpacks
 
 LIGHT = dict(bg='#f3f3f3', fg='#1a1a1a', field='#ffffff', border='#c4c4c4', accent='#2b6cb0', accent_fg='#ffffff',
              sel='#d6e6f8', muted='#5f5f5f', link='#0645ad', btn='#e4e4e4', btn_hot='#d5d5d5', tab='#e4e4e4', mark='#d93025')
@@ -102,12 +102,50 @@ def run(C):
     labels = {'sm64': 'Super Mario 64 (US) ROM', 'ssb': 'Super Smash Bros. (US) ROM', 'dkr': 'Diddy Kong Racing (US, v1.0 or v1.1) ROM', 'remix': 'Smash Remix: your Super Smash Bros. (US) ROM',
               'bk': 'Banjo-Kazooie (US, Rev 1) ROM', 'mk64': 'Mario Kart 64 (US, v1.0) ROM', 'oot': 'Legend of Zelda Ocarina of Time (US, Rev 2 / 1.2) ROM', 'doom64': 'Doom 64 (US, v1.0 or v1.1) ROM', 'mm': "Legend of Zelda Majora's Mask (US, 1.0) ROM", 'sf64': 'Star Fox 64 (US, v1.1) ROM'}
     ttk.Label(games_tab, text="Pick your own ROM for each game you want (leave a row empty to skip it).", style='Head.TLabel').grid(row=0, column=0, columnspan=3, sticky='w', **pad)
+    ttk.Label(games_tab, text="HD textures", style='Head.TLabel').grid(row=0, column=3, columnspan=2, sticky='w', **pad)
+    # HD textures, game by game: whether, and from where ('' the pack's own page, else a zip file, a folder or a ready *hd.dat)
+    hd_on = {k: tk.BooleanVar(value=bool(S.get('hd', {}).get(k))) for k in hdpacks.PACKS}
+    hd_src = {k: S.get('hd_src', {}).get(k, '') for k in hdpacks.PACKS}
+    hd_info = {k: tk.StringVar() for k in hdpacks.PACKS}
+    hd_from = {}
+    def hd_show():
+        for k in hdpacks.PACKS:
+            on = hd_on[k].get(); hd_info[k].set(hdpacks.describe(k, hd_src[k]) if on else ""); hd_from[k].configure(state='normal' if on else 'disabled')
+    def hd_choose(k):
+        """where the pack is -> whether something was chosen"""
+        p = hdpacks.PACKS[k]; w = tk.Toplevel(root); w.title("HD textures: %s" % C.GAMES[k][0]); w.configure(bg=P['bg']); w.transient(root); w.resizable(False, False); w.geometry("+%d+%d" % (root.winfo_rootx() + 380, root.winfo_rooty() + 160))
+        got = []
+        def done(v): hd_src[k] = v; got.append(v); w.destroy()
+        def a_file():
+            f = filedialog.askopenfilename(parent=w, title="The texture pack's file", filetypes=[("Texture pack (.zip) or a ready *hd.dat", "*.zip *.dat"), ("All files", "*.*")])
+            if f: done(os.path.normpath(f))
+        def a_folder():
+            f = filedialog.askdirectory(parent=w, title="The texture pack's folder")
+            if f: done(os.path.normpath(f))
+        t = "%s%s. It isn't part of this program: it belongs to the people who drew it, and what is made of it is for your own use." % (p['name'][:1].upper() + p['name'][1:], " by " + p['by'])
+        ttk.Label(w, text=t, wraplength=440, justify='left').pack(anchor='w', padx=14, pady=(14, 8))
+        if p['page']:
+            ttk.Button(w, text="Download it when I convert (about %s)" % hdpacks.size_text(p['mb']), command=lambda: done('')).pack(fill='x', padx=14, pady=3)
+        ttk.Button(w, text="I have it: a .zip file, or a %s that is ready..." % p['file'], command=a_file).pack(fill='x', padx=14, pady=3)
+        ttk.Button(w, text="I have it: an unpacked folder...", command=a_folder).pack(fill='x', padx=14, pady=3)
+        if p['page']:
+            lk = tk.Label(w, text=p['page'], cursor='hand2', font=('Segoe UI', 8, 'underline'), bg=P['bg'], fg=P['link']); lk.pack(anchor='w', padx=14, pady=(6, 0)); lk.bind('<Button-1>', lambda e: webbrowser.open(p['page']))
+        ttk.Button(w, text="Cancel", command=w.destroy).pack(anchor='e', padx=14, pady=(8, 12))
+        w.grab_set(); root.wait_window(w); return bool(got)
+    def hd_toggle(k):
+        if hd_on[k].get() and not hdpacks.PACKS[k]['page'] and not hd_src[k] and not hdpacks.kept(k, '') and not hd_choose(k): hd_on[k].set(False)
+        hd_show(); persist()
     r = 1
     linkwidgets = []
     for k in C.GAMES:
         ttk.Label(games_tab, text=labels[k]).grid(row=r, column=0, sticky='w', **pad)
         ttk.Entry(games_tab, textvariable=vars_[k], width=58).grid(row=r, column=1, sticky='ew', **pad)
         ttk.Button(games_tab, text="Browse...", command=lambda k=k: vars_[k].set(filedialog.askopenfilename(filetypes=ROM_FILES) or vars_[k].get())).grid(row=r, column=2, **pad)
+        if k in hdpacks.PACKS:
+            ttk.Checkbutton(games_tab, text="HD textures", variable=hd_on[k], command=lambda k=k: hd_toggle(k)).grid(row=r, column=3, sticky='w', padx=(10, 4))
+            hd_from[k] = ttk.Button(games_tab, text="Pack...", command=lambda k=k: (hd_choose(k), hd_show(), persist())); hd_from[k].grid(row=r, column=4, padx=(0, 8), pady=4)
+            ttk.Label(games_tab, textvariable=hd_info[k], style='Muted.TLabel', wraplength=640, justify='right').grid(row=r + 1, column=1, columnspan=4, sticky='e', padx=(0, 10))
+        else: ttk.Label(games_tab, text="(no pack)", style='Muted.TLabel').grid(row=r, column=3, sticky='w', padx=(10, 4))
         r += 1
         lk = tk.Label(games_tab, text=C.LINKS[k], cursor='hand2', font=('Segoe UI', 8, 'underline'))
         lk.grid(row=r, column=0, sticky='w', padx=8, pady=0)
@@ -118,8 +156,8 @@ def run(C):
     ttk.Button(games_tab, text="Browse...", command=lambda: out.set(filedialog.askdirectory() or out.get())).grid(row=r, column=2, **pad)
     games_tab.grid_columnconfigure(1, weight=1)
     themed.append(lambda: [w.configure(bg=P['bg'], fg=P['link']) for w in linkwidgets])
-    ttk.Label(games_tab, text="Nothing is uploaded anywhere; everything runs on this PC.  When your ROMs are chosen, go to the Convert tab.",
-              style='Muted.TLabel').grid(row=r + 1, column=0, columnspan=3, sticky='w', padx=8, pady=(14, 4))
+    ttk.Label(games_tab, text="Nothing is uploaded anywhere; everything runs on this PC. Only an HD texture pack is downloaded, if you tick it.  When your ROMs are chosen, go to the Convert tab.",
+              style='Muted.TLabel').grid(row=r + 1, column=0, columnspan=5, sticky='w', padx=8, pady=(14, 4))
 
     # --------------------------------------------------------------- Controls
     # Every N64 button of a game can be put on any button of a pad: the choices are kept per game and per kind of pad
@@ -369,6 +407,7 @@ def run(C):
     def update_summary():
         j = jobs_now()
         summary.set("Games to convert: " + (", ".join(C.GAMES[k][0] for k, _ in j) if j else "none yet (choose ROMs on the Games tab)") +
+                    "\nHD textures: " + (", ".join(C.GAMES[k][0] for k, _ in j if k in hdpacks.PACKS and hd_on[k].get()) or "none (tick them on the Games tab)") +
                     "\nOutput folder: " + (out.get().strip() or "(not set)"))
         custom = [C.GAMES[k][0] for k in C.CONTROLS_GAMES if controls.is_custom(k, pads_saved.get(k))]
         mapinfo.set(("Custom button mappings saved for: " + ", ".join(custom)) if custom else "No custom mappings yet; every game keeps its built-in layout.")
@@ -379,14 +418,16 @@ def run(C):
         for k, p in jobs:
             if not os.path.isfile(p): messagebox.showerror("Missing file", p); nb.select(games_tab); return
         if not out.get().strip(): messagebox.showerror("Output", "Choose an output folder on the Games tab."); nb.select(games_tab); return
-        opts = {}
+        opts = {'hd': {k: hd_src[k] for k, _ in jobs if k in hdpacks.PACKS and hd_on[k].get()}}
+        for k, v in opts['hd'].items():
+            if v and not os.path.exists(v): messagebox.showerror("Missing file", "The texture pack of %s:\n%s" % (C.GAMES[k][0], v)); nb.select(games_tab); return
         if use_custom.get():
             opts['pads'] = {k: pads_saved.get(k, {}) for k, _ in jobs}
         persist()
         btn.config(state='disabled')
         def work():
             try: C.run_jobs(jobs, out.get().strip(), log, opts=opts)
-            finally: root.after(0, lambda: btn.config(state='normal'))
+            finally: root.after(0, lambda: (btn.config(state='normal'), hd_show()))
         threading.Thread(target=work, daemon=True).start()
     btn.config(command=go)
     log("Nothing is uploaded anywhere; everything runs on this PC. Super Smash Bros. takes several minutes.")
@@ -394,8 +435,8 @@ def run(C):
     def persist():
         d = dict(S); d.pop('cams', None)                    # (the older versions' camera choices)
         d.update(dark=dark.get(), out=out.get(), roms={k: v.get() for k, v in vars_.items()},
-                 pads=pads_saved, spotnum=spotnum, use_custom=use_custom.get(), ctl_game=game.get(), ctl_pad2=pname[pad_var.get()])
+                 hd={k: v.get() for k, v in hd_on.items()}, hd_src=dict(hd_src), pads=pads_saved, spotnum=spotnum, use_custom=use_custom.get(), ctl_game=game.get(), ctl_pad2=pname[pad_var.get()])
         C.save_settings(d)
     root.protocol('WM_DELETE_WINDOW', lambda: (persist(), root.destroy()))
-    apply_theme(); build_rows(); refresh(); update_summary()
+    apply_theme(); build_rows(); refresh(); hd_show(); update_summary()
     root.mainloop()

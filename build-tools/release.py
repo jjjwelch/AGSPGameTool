@@ -1,4 +1,5 @@
-"""release.py PREVIOUS.zip NEW.zip -- the previous release with this repo's files in place of its own (python/ and app/data/doom64/static are only in the zip)."""
+"""release.py PREVIOUS.zip NEW.zip [WHEEL...] -- the previous release with this repo's files in place of its own (python/ and app/data/doom64/static are only in the zip).
+WHEEL: packages for its Python (cp312, win_amd64) that it doesn't have yet: pip download --no-deps --only-binary=:all: --platform win_amd64 --python-version 3.12 pillow etcpak"""
 import os, subprocess, sys, zipfile
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def git(*a): return [f for f in subprocess.run(['git', '-C', root] + list(a), capture_output=True, text=True, check=True).stdout.split('\0') if f]
@@ -22,6 +23,13 @@ with zipfile.ZipFile(sys.argv[1]) as a, zipfile.ZipFile(sys.argv[2], 'w', zipfil
             b.writestr(i, d)
         elif (f in ever and f and ours(f)) or dropped(f): gone += 1; print('gone  ', f)
         else: b.writestr(i, a.read(i))
+    had = {n[len(top) + 1:] for n in names}
+    for w in sys.argv[3:]:
+        for i in zipfile.ZipFile(w).infolist():
+            f = 'python/Lib/site-packages/' + i.filename
+            # (etcpak: the plain variant alone, which hdpack.py loads itself; the others need one more package to choose between them)
+            if f in had or i.filename.endswith(('/', '.iobj', '.ipdb')) or ('_etcpak_' in i.filename and '_etcpak_none' not in i.filename): continue
+            b.writestr(top + '/' + f, zipfile.ZipFile(w).read(i), zipfile.ZIP_DEFLATED); print('package', f)
     for f in sorted(new - done):
         i = zipfile.ZipInfo.from_file(os.path.join(root, f), top + '/' + f); i.compress_type = zipfile.ZIP_DEFLATED; b.writestr(i, open(os.path.join(root, f), 'rb').read()); print('added ', f)
 print(put, 'replaced,', gone, 'removed,', os.path.getsize(sys.argv[2]), 'bytes')

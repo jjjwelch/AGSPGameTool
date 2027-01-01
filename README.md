@@ -2,7 +2,7 @@
 
 A Windows program that turns **your own game ROMs** into native game folders for the AGSP, an RK3036 retro console (two Cortex-A7 cores at 1.2 GHz, Mali-400 graphics, 32-bit ARM Linux). The games run as programs of their own from the console's Native Launcher, not in an emulator.
 
-You need your own ROM of every game. The tool checks it, reads what it needs from it on your PC, offline, and writes the finished folder to your SD card.
+You need your own ROM of every game. The tool checks it, reads what it needs from it on your PC, and writes the finished folder to your SD card.
 
 ## The games
 
@@ -24,12 +24,26 @@ The checksums of the ROMs are in [README.txt](README.txt).
 ## Using it
 
 1. Unzip the release somewhere with a short path, and start `Convert.bat` (Windows 10 or 11, 64-bit).
-2. **Games**: pick your ROMs and the SD card.
+2. **Games**: pick your ROMs and the SD card, and tick **HD textures** for the games you want them in.
 3. **Controls** (optional): move any button of any game, for PlayStation, Xbox, Switch Pro and the console's own pads. The layout goes into a `buttons.txt` next to the game.
 4. **Convert**: press the button and wait. Most games take seconds to a few minutes.
 5. In the console, start the game from `Games/Native/`. Hold **Home** for about a second to leave it.
 
 There is a command line too: `Convert-CLI.bat --rom GAME.z64 --out E:\`. [README.txt](README.txt) is the full manual, and [Controls.txt](Controls.txt) lists every game's buttons.
+
+## HD textures
+
+Eight of the games can have their textures replaced by those of a texture pack made for emulators. No pack is included: the tool downloads it from its author's page when you convert, or uses a zip or folder you already have, and makes a file of it that the console's graphics chip reads directly. The packs belong to the people who drew them; the result is for your own use.
+
+| Game | Pack |
+| --- | --- |
+| Super Mario 64 | [SM64 Reloaded](https://github.com/GhostlyDark/SM64-Reloaded) |
+| Super Smash Bros., Smash Remix | [SSB Reloaded](https://github.com/GhostlyDark/SSB-Reloaded) |
+| Banjo-Kazooie | [BK Reloaded](https://github.com/GhostlyDark/BK-Reloaded) (letters, icons, menus, collectables) |
+| Mario Kart 64 | [MK64 Reloaded](https://github.com/GhostlyDark/MK64-Reloaded) |
+| Ocarina of Time | [OoT Reloaded](https://github.com/GhostlyDark/OoT-Reloaded) (an 11.7 GB download) |
+| Majora's Mask | [MM Reloaded](https://github.com/GhostlyDark/MM-Reloaded) (5.7 GB) |
+| Star Fox 64 | the pack by Razius, from a file you have |
 
 ## This repository
 

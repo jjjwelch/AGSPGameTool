@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 DATA = os.path.join(HERE, 'data')
 import webbrowser
-import sm64_conv, ssbx_conv, dkr_conv, bk_conv, mk64_conv, oot_conv, doom64_conv, mm_conv, sf64_conv, remix_conv
+import sm64_conv, ssbx_conv, dkr_conv, bk_conv, mk64_conv, oot_conv, doom64_conv, mm_conv, sf64_conv, remix_conv, hdpacks
 
 LINKS = {
     'sm64': 'https://github.com/sm64-port/sm64-port',
@@ -148,10 +148,20 @@ def run_jobs(jobs, out_root, log, cancel=None, opts=None):
                 log("  custom button mapping written: buttons.txt")
             elif (opts or {}).get('pads') is not None and os.path.exists(bpath):
                 os.remove(bpath)                      # (our own earlier output) back to the built-in layout
+            hd = (opts or {}).get('hd')               # {game: '' (the pack's own page) or where the user has it}; None: not asked
+            if hd is not None and kind in hdpacks.PACKS:
+                dest = os.path.join(out_root, 'Games', 'Native', GAMES[kind][0])
+                if kind in hd:
+                    try: hdpacks.install(kind, hd[kind], rom, dest, log, cancel)
+                    except Exception as e:
+                        hdpacks.leave_out(kind, dest, lambda m: None)
+                        raise RuntimeError("the HD textures (the game itself is done, and works with its own textures): %s" % e)
+                else: hdpacks.leave_out(kind, dest, log)
         except Exception as e:
             ok = False
             log("  FAILED: %s" % e)
             if os.environ.get('CONVERTER_DEBUG'): log(traceback.format_exc())
+    if ok and (opts or {}).get('hd'): hdpacks.tidy(log)
     log("All finished." if ok else "Finished with errors.")
     return ok
 
@@ -163,6 +173,8 @@ def cli(argv):
     ap.add_argument('--custom-buttons', '--custom-joymap', dest='custom_buttons', action='store_true', help="write the button mappings saved by the Controls tab (buttons.txt) into the converted games")
     ap.add_argument('--camera', choices=['free', 'stock'], help="ignored (Super Mario 64's camera is chosen in its pause menu)")
     ap.add_argument('--bk-camera', dest='bk_camera', choices=['free', 'stock'], help="ignored (Banjo-Kazooie's camera is chosen in the game: tap Select)")
+    ap.add_argument('--hd', action='store_true', help="HD textures in the games that there is a texture pack for: it is downloaded from its author's page (see --hd-pack)")
+    ap.add_argument('--hd-pack', action='append', default=[], metavar='GAME=PATH', help="HD textures in this game, from a pack that you have (a zip file, a folder, or a *hd.dat file that is ready); GAME: " + ", ".join(hdpacks.PACKS))
     ap.add_argument('--out', required=True, help="output folder, e.g. the SD card root (creates Games/Native/...)")
     a = ap.parse_args(argv)
     jobs = []
@@ -183,6 +195,11 @@ def cli(argv):
     if not jobs: ap.error("give at least one ROM")
     opts = {}
     if a.custom_buttons: opts['pads'] = {k: v for k, v in load_settings().get('pads', {}).items() if k in GAMES}
+    opts['hd'] = {k: '' for k, _ in jobs if k in hdpacks.PACKS and (hdpacks.PACKS[k]['page'] or hdpacks.kept(k, ''))} if a.hd else {}
+    for x in a.hd_pack:
+        k, _, path = x.partition('=')
+        if k not in hdpacks.PACKS or not path: ap.error("--hd-pack %s: GAME=PATH, with GAME one of %s" % (x, ", ".join(hdpacks.PACKS)))
+        opts['hd'][k] = path
     return 0 if run_jobs(jobs, a.out, print, opts=opts) else 1
 
 def gui():

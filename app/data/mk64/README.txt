@@ -11,6 +11,8 @@ built-in layout).
 Exit the game: hold Home ~1 second.
 
 All the game's data (the program and the dc_data folder) was made from your own ROM on your own PC; do not share it.
+mk64hd.dat holds finer textures, made from GhostlyDark's MK64 Reloaded pack (https://github.com/GhostlyDark/MK64-Reloaded). It is for your
+own use; without the file, or with hdtextures=0, the game has its own textures.
 Saves are in the save folder: mk64.eep (cups, records, options), mk64.gho (time trial ghosts).
 
 mk64.ini:
@@ -18,6 +20,7 @@ renderheight=720   lines the picture is drawn with: 720 is the sharpest, 480 is 
 renderwidth=0      how wide it is drawn, 0 = as the picture's shape asks for
 widescreen=1       1 = the race fills a 16:9 screen, with more to see at the sides; 0 = the game's own 4:3 picture
 fps60=1            1 = 60 pictures a second with one player (the original has 30); 0 = 30
+hdtextures=1       1 = the finer textures, if mk64hd.dat is there; 0 = the game's own
 audioahead=90      sound made ahead, in milliseconds (the game raises it by itself when the sound runs out)
 audiolatency=60    the sound chip's own buffer, in milliseconds
 renderthread=1     draw on the second processor core; 0 = everything on one

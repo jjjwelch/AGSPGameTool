@@ -13,5 +13,8 @@ Camera: pause the game and press R (or Z on the console's own pad) for the PUPPY
 With a pad that has a right stick, that stick turns the Puppycam camera; with the console's own joystick, C-left
 and C-right turn it.
 
+HD textures: sm64hd.dat, made from GhostlyDark's SM64 Reloaded pack (https://github.com/GhostlyDark/SM64-Reloaded), is for your own use; without the
+file, or with hdtextures=0 in sm64.ini, the game has its own textures.
+
 All of the game's pictures, animations and sounds were made from your own ROM on your own PC; do not share this folder.
 Settings: sm64.ini.  Saves: sm64_save_file.bin.

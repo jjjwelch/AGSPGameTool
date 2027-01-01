@@ -2,7 +2,8 @@ AGSP Game Tool
 ==============
 Turns YOUR OWN game ROMs into the folders the console's "Native Launcher" runs.
 You need your own ROM of every game: the program checks it and makes the game's
-data from it on your PC, offline. What it writes is for you only; do not share it.
+data from it on your PC. Only an HD texture pack, if you ask for one, is downloaded.
+What it writes is for you only; do not share it.
 
 Games supported (US releases):
   - Super Mario 64 (US, 8 MB, SHA-1 9bef1128717f958171a4afac3ed78ee2bb4e86ce)  - Puppycam 2 build
@@ -45,6 +46,7 @@ How to use (Windows 10/11, 64-bit)
   2. Double-click  Convert.bat
   3. Games tab: pick your Super Mario 64, Banjo-Kazooie, Diddy Kong Racing, Mario Kart 64, Star Fox 64, Legend of Zelda Ocarina of Time,
      Legend of Zelda Majora's Mask, Doom 64 and/or Super Smash Bros. ROM and the output folder (the SD card root, e.g. E:\ ).
+     HD textures: tick them for the games you want them in (see below).
      Convert tab: press Convert.  (Controls tab: optional button remapping, see below.)
      Super Mario 64, Diddy Kong Racing and Mario Kart 64 take a couple of seconds, Smash a few minutes (about 1 GB of free disk during the run).
   4. Put the SD card in the console. Games appear under  Games\Native\<game>\
@@ -53,6 +55,34 @@ How to use (Windows 10/11, 64-bit)
 
 Command line (same thing, no window; Smash Remix is  --remix "C:\roms\smash.z64"):
   Convert-CLI.bat --rom "C:\roms\sm64.z64" --rom "C:\roms\smash.z64" --out E:\
+
+HD textures
+  On the Games tab each game with a texture pack has an "HD textures" box. Tick it before you convert, and the game's own textures are replaced by
+  the pack's wherever the pack has one. No pack is part of this program: they belong to the people who drew them, and what is made of them is for
+  your own use. "Pack..." says where the pictures come from:
+    - Download it when I convert: the tool fetches the pack from its author's page on GitHub. The download is removed once it has been used.
+    - I have it, a .zip file: the pack as you downloaded it ("Code > Download ZIP" on its page), or the Star Fox 64 pack.
+    - I have it, a ready ...hd.dat file: one that this tool made before, or one from a console test package. Quickest: nothing is made again.
+    - I have it, an unpacked folder.
+
+    Game                 Pack (author)                   Download   File next to the game
+    Super Mario 64       SM64 Reloaded (GhostlyDark)     1.3 GB     sm64hd.dat     81 MB
+    Super Smash Bros.    SSB Reloaded (GhostlyDark)      230 MB     ssbhd.dat      99 MB
+    Smash Remix          SSB Reloaded (GhostlyDark)      230 MB     remixhd.dat    86 MB
+    Banjo-Kazooie        BK Reloaded (GhostlyDark)       550 MB     bkhd.dat       54 MB   letters, icons, menus, collectables
+    Mario Kart 64        MK64 Reloaded (GhostlyDark)     3.4 GB     mk64hd.dat    159 MB
+    Ocarina of Time      OoT Reloaded (GhostlyDark)     11.7 GB     oothd.dat     564 MB
+    Majora's Mask        MM Reloaded (GhostlyDark)       5.7 GB     mmhd.dat      291 MB
+    Star Fox 64          by Razius                       choose the file yourself   sf64hd.dat  52 MB   ships, portraits, letters, displays
+    (none for Diddy Kong Racing and Doom 64)
+
+  The first time takes from a few minutes to half an hour for a game (Ocarina of Time the longest). The result stays in the tool's "hd-textures"
+  folder, so converting the game again only copies it; delete that folder to have the room back.
+  Without the tick a game is made with its own textures; an ...hd.dat file that is already in its folder stays there, switched off. You can switch them
+  on and off in the game's .ini too: hdtextures=1 or 0 (Smash: hdtextures 1 or 0).
+  If the HD textures fail (no connection, not enough room), the game itself is finished and works; the log says what was wrong.
+  Command line: --hd for all the games that have a pack to download; --hd-pack GAME=PATH for one that you have, e.g. --hd-pack sf64="C:\packs\sf64.zip".
+  (GAME: sm64, ssb, remix, bk, mk64, oot, mm, sf64.)
 
 What the games draw at (each game's .ini and README.txt say more)
   1280x720          Super Mario 64, Diddy Kong Racing, Mario Kart 64, Star Fox 64, Super Smash Bros., Doom 64,
@@ -110,7 +140,9 @@ How it works
          the result is checked against a known SHA-1 before it is written.
          The program itself (code, level geometry and scripts compiled from the sm64 decompilation) is
          part of the shipped template, as in any decomp-based port.
-  A portable Python 3.12 runtime is bundled in the "python" folder; nothing is installed on your PC.
+  HD textures: the pack's pictures carry a sum of the texture they replace. They are made as large as is of use on the console, and put in a form
+         its graphics chip reads as it is (ETC1, or 16 bits a texel); the game looks the sums up while it runs.
+  A portable Python 3.12 runtime (with numpy, pygfxd, Pillow and etcpak) is bundled in the "python" folder; nothing is installed on your PC.
 
 Troubleshooting
   - "not the US release": your dump is another region/revision or modified.
@@ -120,7 +152,7 @@ Troubleshooting
 Controls.txt (next to this file) lists every game's built-in layout for each kind of pad.
 
 The window
-  Games    your ROMs and the output folder.
+  Games    your ROMs, the output folder, and for each game whether it gets HD textures.
   Controls full button remapping for every game.  Pick the game and the pad (the console's own pad, a PlayStation 4/5
            pad, an Xbox pad, a Switch Pro pad; the console's own stock joystick has A, B, Menu (left bumper),
            Trigger (right bumper), Start, Select and the stick, and Home leaves the game), click a game button in the list (for the N64 games A, B, Z, L, R, Start, the C buttons,

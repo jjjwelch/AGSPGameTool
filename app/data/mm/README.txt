@@ -9,6 +9,8 @@ built-in layout).
 Exit the game: hold Home ~1 second. (Save first, the game's own way: the Song of Time, or an owl statue.)
 
 mm.o2r was made from your own ROM on your own PC; do not share it. 2ship.o2r is the port's own.
+mmhd.dat holds finer textures, made from GhostlyDark's MM Reloaded pack, which is Nerrel's MMHD (https://github.com/GhostlyDark/MM-Reloaded). It is for your
+own use; without the file, or with hdtextures=0, the game has its own textures.
 Saves are in save/saves; the game's settings in 2ship2harkinian.json.
 
 mm.ini:
@@ -16,6 +18,7 @@ renderheight=720   lines the picture is drawn with: 720 is the sharpest, 480 is 
 renderwidth=0      how wide it is drawn, 0 = as the picture's shape asks for
 widescreen=1       1 = the picture fills a 16:9 screen, with more to see at the sides; 0 = the game's own 4:3 picture
 fps=0              pictures a second: 0 = 60 where the console manages it, else 30; or always 60, 30 or 20
+hdtextures=1       1 = the finer textures, if mmhd.dat is there; 0 = the game's own
 audiolatency=60    the sound chip's own buffer, in milliseconds
 novsync=0          1 = don't wait for the television (the picture can tear)
 Delete a line to get the standard value.

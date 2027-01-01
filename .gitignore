@@ -6,3 +6,5 @@ app/data/doom64/static/
 *.n64
 *.v64
 *.wad
+hd-textures/
+*hd.dat
